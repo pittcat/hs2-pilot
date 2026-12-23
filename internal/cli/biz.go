@@ -423,6 +423,28 @@ func (c *cliCtx) cmdDev(args []string) int {
 			return c.output(nil, protocol.E("INVALID_ARGUMENT", "dev rollback requires --build-id <verified-ID>", "see dev --help"))
 		}
 		return c.output(c.callTool("hs2_dev_rollback", map[string]any{"buildId": *bid}, "dev"))
+	case "capabilities":
+		return c.callAndPrint(args[1:], "dev capabilities", "hs2_capabilities", map[string]any{}, "inspect")
+	case "templates":
+		fs := newFlagSet("dev templates")
+		if err := fs.Parse(args[1:]); err != nil || fs.NArg() > 0 {
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "dev templates takes no arguments", ""))
+		}
+		return c.output(devcfg.ListTemplatesForConfig(config.LoadOrDefault(c.dir)), nil)
+	case "template":
+		fs := newFlagSet("dev template")
+		if err := fs.Parse(args[1:]); err != nil || fs.NArg() != 1 {
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "dev template requires exactly one <name>", ""))
+		}
+		return c.output(devcfg.TemplateByNameForConfig(config.LoadOrDefault(c.dir), fs.Arg(0)))
+	case "scaffold":
+		fs := newFlagSet("dev scaffold")
+		tpl := fs.String("template", "", "")
+		target := fs.String("target", "", "")
+		if err := fs.Parse(args[1:]); err != nil || *tpl == "" || *target == "" || fs.NArg() > 0 {
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "dev scaffold requires --template <name> and --target <relative.ts>", "see dev --help"))
+		}
+		return c.output(c.callTool("hs2_dev_scaffold", map[string]any{"template": *tpl, "target": *target}, "dev"))
 	}
 	return c.output(nil, protocol.E("INVALID_ARGUMENT", "unknown dev subcommand", ""))
 }

@@ -175,6 +175,16 @@ func subHelp(group string) string {
       并重新验证新 runtimeId、目标 buildId、ready 和真实窗口查询。失败时恢复回滚前版本并读回验证（details.previousRestoredFromDisk / rollbackReloadVerified）。
       输出 {rolledBack:true, fromBuildId, buildId, previousBuildId, runtimeId, verifiedWindowQuery:true}。
       未收录版本 VERSION_NOT_FOUND；包缺失 VERSION_PACKAGE_MISSING；内容被篡改 VERSION_PACKAGE_CORRUPT；超时/IPC 断开且恢复不可信时报告 outcomeUnknown —— 先查 dev status 读回，禁止盲目重试。
+  hs2-pilot dev capabilities [--json]   # hs2_capabilities（inspect scope 即可，无需 devEnabled=true）
+      返回 hs2Version、bundleId（内嵌运行层哈希）、dtsVersion/dtsSha256、apiIndex（present/stale/symbolCount）、dev 配置布尔项、
+      buildTool 可用性（node/build-config.mjs/typescript/esbuild 静态检查）、features 各开关、templates 及声明过期 stale、diagnostics 能力边界（unhandledAsyncErrors=unavailable 等）与 SDK 覆盖说明。不含令牌或凭据哈希。
+  hs2-pilot dev templates [--json]      # 只读本地列出 5 个嵌入模板摘要与 MCP Resource URI（hs2://templates/<name>），无需服务运行
+  hs2-pilot dev template <name> [--json] # 只读输出单个模板完整内容：purpose、apis、code、registration、cleanup、verify、dtsVersion/dtsSha256、stale
+      MCP 对应入口为 Resources：hs2://templates/hotkey-focus、hs2://templates/split-layout、hs2://templates/application-watcher、hs2://templates/window-watcher、hs2://templates/timer（application/json 文本与 dev template 输出字段一致）。
+      模板均在构建时通过本机 hammerspoon.d.ts 的 tsc 严格类型检查与 API 符号核对；stale:true 表示模板声明哈希与本机 HS2 hammerspoon.d.ts 不一致。
+  hs2-pilot dev scaffold --template <name> --target <相对.ts> [--json]   # hs2_dev_scaffold（dev scope + devEnabled=true）
+      只允许在 devProjectDir 内创建新的 .ts 文件（可用子目录如 src/focus.ts，不存在子目录自动以 0700 创建）；拒绝覆盖已有文件（SCAFFOLD_TARGET_EXISTS）、
+      路径穿越（..、绝对路径，INVALID_ARGUMENT）与任何路径组件符号链接。不自动构建或重载；输出 next 步骤命令。
 `
 	case "notify":
 		return `hs2-pilot notify — P5 本地 Agent 通知与常驻回调模块

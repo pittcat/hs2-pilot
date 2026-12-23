@@ -1,0 +1,14 @@
+{
+  "name": "hotkey-focus",
+  "title": "Hotkey window focus",
+  "purpose": "Bind ctrl-alt-shift-o to cycle focus to the next standard window and count triggers via the SDK resource registry.",
+  "apis": ["hs.hotkey.bind", "hs.window.focusedWindow", "hs.window.orderedWindows", "HSWindow.focus"],
+  "registration": "Registers hotkey resource id 'focus-next-window' via registerResource('hotkey', ...) and marks each callback with markTriggered.",
+  "cleanup": "sdk.stop() / exported stop() destroys the hotkey handle via handle.destroy() and marks the resource inactive.",
+  "verify": [
+    "Open at least two standard windows; scaffold or build this entry and reload it with expectedBuildId.",
+    "Query hs2_runtime_inventory and confirm counts.hotkey == 1.",
+    "Trigger ctrl-alt-shift-o (or run the fixed template scenario) and confirm exactly one semantic event and focusedWindow change."
+  ],
+  "scenario": "hotkey-single-fire"
+}

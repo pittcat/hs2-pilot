@@ -18,6 +18,9 @@ var skillMD string
 //go:embed notify-module.js
 var notifyModuleJS string
 
+//go:embed templates.json
+var templatesJSON []byte
+
 type Manifest struct {
 	ProtocolVersion int      `json:"protocolVersion"`
 	BundleID        string   `json:"bundleId"`
@@ -28,9 +31,10 @@ type Manifest struct {
 	Files           []string `json:"files"`
 }
 
-func PilotJS() string { return pilotJS }
+func PilotJS() string        { return pilotJS }
 func NotifyModuleJS() string { return notifyModuleJS }
-func Skill() string   { return skillMD }
+func Skill() string          { return skillMD }
+func TemplatesJSON() []byte  { return append([]byte(nil), templatesJSON...) }
 
 func ManifestInfo() (Manifest, error) {
 	var m Manifest

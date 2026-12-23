@@ -424,6 +424,31 @@ func (a *App) runToolInner(ctx context.Context, p policy.Principal, name string,
 			return nil, protocol.E("INVALID_ARGUMENT", "buildId must be a non-empty version identifier (no paths or whitespace)", "")
 		}
 		return a.Dev.Rollback(ctx, in.BuildID)
+	case "hs2_capabilities":
+		var in struct{}
+		if err := decodeArgs(raw, &in); err != nil {
+			return nil, err
+		}
+		bid := ""
+		if a.Bridge != nil {
+			bid = a.Bridge.BundleID
+		}
+		return devcfg.BuildCapabilities(ctx, a.Config, a.Dir, bid), nil
+	case "hs2_dev_scaffold":
+		if !a.Config.DevEnabled {
+			return nil, protocol.E("DEV_DISABLED", "dev scaffold requires devEnabled=true", "set devEnabled=true and restart service")
+		}
+		var in struct {
+			Template string `json:"template"`
+			Target   string `json:"target"`
+		}
+		if err := decodeArgs(raw, &in); err != nil {
+			return nil, err
+		}
+		if in.Template == "" || in.Target == "" {
+			return nil, protocol.E("INVALID_ARGUMENT", "template and target are required", "")
+		}
+		return devcfg.ScaffoldTarget(a.Config, in.Template, in.Target)
 	case "hs2_notify_history":
 		if a.Notify == nil {
 			return map[string]any{"items": []any{}, "count": 0}, nil

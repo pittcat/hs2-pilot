@@ -130,6 +130,11 @@ hs2-pilot notify module load --path ~/.config/hs2-pilot-notify/notify-module.js
 
 - 已验证版本与手动回滚（D4，均 `dev` scope + `devEnabled=true`）：`hs2_dev_versions` ↔ `hs2-pilot dev versions --json` 只列出经过完整重载验证（新 `runtimeId`、匹配 `buildId`、`ready`、真实窗口查询）的版本（最多 5 个，当前 `active` 与 `previous` 保护版本不被清理）；只构建未加载或验证失败的版本不会进入列表。`hs2_dev_rollback` ↔ `hs2-pilot dev rollback --build-id <ID> --json` 回滚到版本库中的已验证版本，回滚前备份当前运行包并校验版本文件 SHA-256 与语法，失败自动恢复回滚前版本并验证。`VERSION_STORE_CORRUPT` / `VERSION_METADATA_CORRUPT` 表示磁盘元数据损坏，不会覆盖运行包；带 `outcomeUnknown` 的超时必须先 `dev status` 读回，禁止盲目重试。
 
+- 能力发现、模板与脚手架（D5）：
+  - `hs2_capabilities` ↔ `hs2-pilot dev capabilities --json`（`inspect` scope 即可，无需 `devEnabled`）：查 HS2 版本、运行层 `bundleId`、声明版本与 API 索引 `stale`、dev 配置与固定构建工具可用性、功能开关、已验证模板列表、`unhandledAsyncErrors:"unavailable"` 等诊断边界。
+  - 模板以 MCP Resources 提供（`hs2://templates/hotkey-focus`、`split-layout`、`application-watcher`、`window-watcher`、`timer`，MIME `application/json`），CLI 对应 `hs2-pilot dev templates --json` 与 `hs2-pilot dev template <name> --json`（只读本地命令，输出与 Resource 文本字段一致，含 `code`、`apis`、`registration`、`cleanup`、`verify`、`dtsVersion`、`stale`）。模板全部经本机 `hammerspoon.d.ts` 的 tsc 严格类型检查；`stale:true` 时先 `hs2-pilot api index` 核对本机声明，不要盲目复制代码。
+  - 脚手架：`hs2_dev_scaffold` ↔ `hs2-pilot dev scaffold --template <name> --target <src/new.ts> --json`（`dev` scope + `devEnabled=true`），只创建 `devProjectDir` 内的新 `.ts` 文件，拒绝覆盖、路径穿越和符号链接。写入后用 `dev build --entry <target>` 与 `dev reload --expected-build-id` 部署，不会自动重载。
+
 ### 脚本开发故障诊断决策树（每条路径均有测试覆盖）
 
 1. **先看构建是否成功**：`dev build` 失败且 `code=CONFIG_BUILD_FAILED` → 读 `details.diagnostics[]`（`file/line/column/stage`）修复 TS 源码；此时 `deployed:false`，旧候选与运行包未变，禁止重载。超时为 `BUILD_TIMEOUT`；路径/未知参数为 `INVALID_ARGUMENT`（退出码 2）。对应测试：`TestBuilderBuildSuccessAndFailurePreserveCandidate`、`TestDiagnoseRulesAndReadOnly`。

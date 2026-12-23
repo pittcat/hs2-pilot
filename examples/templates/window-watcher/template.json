@@ -1,0 +1,14 @@
+{
+  "name": "window-watcher",
+  "title": "Standard window created watcher",
+  "purpose": "Watch new standard windows using an explicit hs.windowfilter filter and record windowCreated events without relying on titles.",
+  "apis": ["hs.windowfilter.create", "HSWindowFilter.on", "HSWindowFilter.off"],
+  "registration": "Registers watcher resource id 'window-created-watcher' with a stop handle that calls filter.off and filter.pause.",
+  "cleanup": "stop() calls hs2-pilot SDK stopResources which runs filter.off('windowCreated', listener) and filter.pause().",
+  "verify": [
+    "Build and reload entry; confirm inventory counts.watcher == 1.",
+    "Open a new standard test window (testwindows helper) and verify one windowCreated semantic event and markTriggered count increase.",
+    "Close test window and run stop() to confirm active=false."
+  ],
+  "scenario": "window-watcher-create"
+}

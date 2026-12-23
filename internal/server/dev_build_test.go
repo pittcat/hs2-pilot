@@ -100,7 +100,7 @@ func TestDevToolsScopeAndFlagGates(t *testing.T) {
 	devP := policy.Principal{Name: "d", Scopes: []string{"dev"}}
 	inspectP := policy.Principal{Name: "i", Scopes: []string{"inspect"}}
 
-	for _, tool := range []string{"hs2_dev_build", "hs2_diagnostics_tail", "hs2_dev_diagnose", "hs2_dev_debug_export", "hs2_runtime_inventory", "hs2_event_tail", "hs2_dev_versions", "hs2_dev_rollback"} {
+	for _, tool := range []string{"hs2_dev_build", "hs2_diagnostics_tail", "hs2_dev_diagnose", "hs2_dev_debug_export", "hs2_runtime_inventory", "hs2_event_tail", "hs2_dev_versions", "hs2_dev_rollback", "hs2_dev_scaffold"} {
 		_, err := app.RunTool(context.Background(), inspectP, tool, json.RawMessage(`{}`))
 		if ce, ok := err.(*protocol.CodedError); !ok || ce.Code != "FORBIDDEN" {
 			t.Fatalf("%s: expected FORBIDDEN for inspect principal, got %v", tool, err)

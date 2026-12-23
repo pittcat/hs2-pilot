@@ -103,6 +103,10 @@ func toolSpecs() []toolSpec {
 		{"hs2_dev_rollback", "Transactionally roll back to a verified buildId from the version store, verifying new runtimeId, target buildId, ready and window query. Restores pre-rollback version on failure. Write operation; on unknown timeout read status first, never blind-retry.", objSchema(map[string]any{
 			"buildId": map[string]any{"type": "string"},
 		}, "buildId")},
+		{"hs2_capabilities", "Report HS2 version, embedded runtime bundleId, declaration/index version and staleness, dev configuration, fixed build tool availability, feature flags, verified templates and diagnostic capability limits. Requires inspect scope only (no devEnabled needed).", objSchema(nil)},
+		{"hs2_dev_scaffold", "Create a new TypeScript file from a named template inside devProjectDir. Never overwrites existing files and rejects path traversal and symlinks. Requires devEnabled=true.", objSchema(map[string]any{
+			"template": map[string]any{"type": "string"}, "target": map[string]any{"type": "string"},
+		}, "template", "target")},
 		{"hs2_notify_history", "Query local Agent notification history (works without notification permission).", objSchema(map[string]any{
 			"limit": intSchema,
 		})},
@@ -114,7 +118,7 @@ func toolSpecs() []toolSpec {
 
 func isReadOnlyTool(name string) bool {
 	switch name {
-	case "hs2_health", "hs2_window_list", "hs2_window_focused", "hs2_screen_list", "hs2_api_search", "hs2_api_inspect", "hs2_config_status", "hs2_diagnostics_tail", "hs2_dev_diagnose", "hs2_runtime_inventory", "hs2_event_tail", "hs2_dev_versions", "hs2_notify_history":
+	case "hs2_health", "hs2_window_list", "hs2_window_focused", "hs2_screen_list", "hs2_api_search", "hs2_api_inspect", "hs2_config_status", "hs2_diagnostics_tail", "hs2_dev_diagnose", "hs2_runtime_inventory", "hs2_event_tail", "hs2_dev_versions", "hs2_capabilities", "hs2_notify_history":
 		return true
 	}
 	return false
@@ -154,6 +158,23 @@ func (a *App) serverFor(p policy.Principal) *mcp.Server {
 			ctx = devcfg.WithRequestID(ctx, reqID)
 			data, err := a.RunTool(ctx, p, toolName, args)
 			return makeToolResult(data, err, reqID), nil
+		})
+	}
+	for _, name := range devcfg.TemplateNames() {
+		tplName := name
+		uri := "hs2://templates/" + tplName
+		full, err := devcfg.TemplateByNameForConfig(a.Config, tplName)
+		if err != nil {
+			continue
+		}
+		desc, _ := full["purpose"].(string)
+		s.AddResource(&mcp.Resource{URI: uri, Name: tplName, Description: desc, MIMEType: "application/json"}, func(ctx context.Context, req *mcp.ReadResourceRequest) (*mcp.ReadResourceResult, error) {
+			full, err := devcfg.TemplateByNameForConfig(a.Config, tplName)
+			if err != nil {
+				return nil, mcp.ResourceNotFoundError(uri)
+			}
+			b, _ := json.Marshal(full)
+			return &mcp.ReadResourceResult{Contents: []*mcp.ResourceContents{{URI: uri, MIMEType: "application/json", Text: string(b)}}}, nil
 		})
 	}
 	a.servers[key] = s
