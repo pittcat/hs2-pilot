@@ -27,7 +27,7 @@ func (t bearerTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 func HTTPClient(token string) *http.Client {
 	tr := &http.Transport{Proxy: nil, MaxIdleConns: 4, IdleConnTimeout: 30 * time.Second}
 	return &http.Client{
-		Timeout:   40 * time.Second,
+		Timeout:   10 * time.Minute,
 		Transport: bearerTransport{base: tr, token: token},
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
 			return http.ErrUseLastResponse
@@ -39,7 +39,7 @@ func CallTool(ctx context.Context, cfg config.Config, token, tool string, args m
 	if args == nil {
 		args = map[string]any{}
 	}
-	cctx, cancel := context.WithTimeout(ctx, 35*time.Second)
+	cctx, cancel := context.WithTimeout(ctx, 9*time.Minute)
 	defer cancel()
 	hc := HTTPClient(token)
 	cl := mcp.NewClient(&mcp.Implementation{Name: "hs2-pilot-cli", Version: "1"}, nil)

@@ -46,6 +46,7 @@ type Config struct {
 	PreviewEnabled    bool     `json:"previewEnabled"`
 	DevProjectDir     string   `json:"devProjectDir,omitempty"`
 	DevCandidatePath  string   `json:"devCandidatePath,omitempty"`
+	DevEntry          string   `json:"devEntry,omitempty"`
 	DevTestConfigDir  string   `json:"devTestConfigDir,omitempty"`
 	DevNodePath       string   `json:"devNodePath,omitempty"`
 	DevBuildIDPrefix  string   `json:"devBuildIdPrefix,omitempty"`

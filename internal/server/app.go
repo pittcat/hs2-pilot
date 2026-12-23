@@ -34,6 +34,7 @@ type APIReader interface {
 type DevController interface {
 	Status(ctx context.Context) (map[string]any, error)
 	Reload(ctx context.Context, expectedBuildID string) (map[string]any, error)
+	Build(ctx context.Context, entry string) (map[string]any, error)
 	Diagnostics(ctx context.Context, limit int) (map[string]any, error)
 }
 
@@ -298,6 +299,17 @@ func (a *App) runToolInner(ctx context.Context, p policy.Principal, name string,
 			return nil, protocol.E("INVALID_ARGUMENT", "expectedBuildId has invalid format", "")
 		}
 		return a.Dev.Reload(ctx, in.ExpectedBuildID)
+	case "hs2_dev_build":
+		if !a.Config.DevEnabled || a.Dev == nil {
+			return nil, protocol.E("DEV_DISABLED", "dev build requires devEnabled=true and configured dev test paths", "run hs2-pilot dev setup and enable devEnabled then restart the service")
+		}
+		var in struct {
+			Entry string `json:"entry"`
+		}
+		if err := decodeArgs(raw, &in); err != nil {
+			return nil, err
+		}
+		return a.Dev.Build(ctx, in.Entry)
 	case "hs2_diagnostics_tail":
 		if a.Dev == nil {
 			return nil, protocol.E("DEV_DISABLED", "diagnostics not configured", "")
@@ -311,8 +323,8 @@ func (a *App) runToolInner(ctx context.Context, p policy.Principal, name string,
 		if in.Limit == 0 {
 			in.Limit = 20
 		}
-		if in.Limit < 1 || in.Limit > 50 {
-			return nil, protocol.E("INVALID_ARGUMENT", "limit must be in [1,50]", "")
+		if in.Limit < 1 || in.Limit > 100 {
+			return nil, protocol.E("INVALID_ARGUMENT", "limit must be in [1,100]", "")
 		}
 		return a.Dev.Diagnostics(ctx, in.Limit)
 	case "hs2_notify_history":

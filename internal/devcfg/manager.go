@@ -57,6 +57,14 @@ func (m *Manager) fetchStatus(ctx context.Context) (*statusPayload, error) {
 	return &sp, nil
 }
 
+func (m *Manager) Build(ctx context.Context, entry string) (map[string]any, error) {
+	if !m.Cfg.DevEnabled {
+		return nil, protocol.E("DEV_DISABLED", "dev build disabled in config", "run hs2-pilot config set --dev-enabled=true and restart the service")
+	}
+	b := &Builder{Cfg: m.Cfg}
+	return b.Build(ctx, entry)
+}
+
 func (m *Manager) Status(ctx context.Context) (map[string]any, error) {
 	out := map[string]any{
 		"enabled": m.Cfg.DevEnabled, "configured": m.Cfg.DevTestConfigDir != "",

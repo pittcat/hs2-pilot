@@ -76,6 +76,9 @@ func toolSpecs() []toolSpec {
 		{"hs2_config_reload", "Reload the prebuilt candidate test bundle with expectedBuildId and roll back on failure.", objSchema(map[string]any{
 			"expectedBuildId": map[string]any{"type": "string"},
 		}, "expectedBuildId")},
+		{"hs2_dev_build", "Build the isolated dev project TypeScript entry into the fixed candidate bundle using the fixed server-side tool. Does not deploy or reload; returns structured diagnostics and a server-generated buildId.", objSchema(map[string]any{
+			"entry": map[string]any{"type": "string"},
+		})},
 		{"hs2_diagnostics_tail", "Read bounded redacted bootstrap/business diagnostic events from the test config.", objSchema(map[string]any{
 			"limit": intSchema,
 		})},
@@ -281,7 +284,7 @@ func (a *App) HTTPServer() *http.Server {
 		Handler:           a.HTTPHandler(),
 		ReadHeaderTimeout: 5 * time.Second,
 		IdleTimeout:       60 * time.Second,
-		WriteTimeout:      45 * time.Second,
+		WriteTimeout:      10 * time.Minute,
 		MaxHeaderBytes:    16 * 1024,
 	}
 }

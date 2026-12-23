@@ -250,19 +250,45 @@ func (c *cliCtx) cmdDev(args []string) int {
 		cfg.DevTestConfigDir = *testDir
 		cfg.DevProjectDir = *projDir
 		cfg.DevCandidatePath = candidate
+		cfg.DevEntry = devcfg.DefaultDevEntry
+		cfg.DevBuildCommand = nil
 		cfg.DevNodePath = nodePath
 		cfg.DevToolsDir = td
+		srcDir := filepath.Join(*projDir, "src")
+		if err := config.EnsurePrivateDir(srcDir); err != nil {
+			return c.output(nil, err)
+		}
+		templateSrc := filepath.Join(td, "..", "examples", "test-config", "src")
+		if entries, rerr := os.ReadDir(templateSrc); rerr == nil {
+			for _, ent := range entries {
+				if ent.IsDir() || !strings.HasSuffix(ent.Name(), ".ts") {
+					continue
+				}
+				dst := filepath.Join(srcDir, ent.Name())
+				if _, statErr := os.Stat(dst); statErr == nil {
+					continue
+				}
+				b, readErr := os.ReadFile(filepath.Join(templateSrc, ent.Name()))
+				if readErr != nil {
+					return c.output(nil, readErr)
+				}
+				if werr := config.AtomicWrite(dst, b, 0600); werr != nil {
+					return c.output(nil, werr)
+				}
+			}
+		}
 		if err := config.Save(c.dir, cfg); err != nil {
 			return c.output(nil, err)
 		}
 		if _, err := config.CreateToken(c.dir, "dev", []string{"inspect", "dev"}, false); err != nil && !strings.Contains(err.Error(), "already exists") {
 			return c.output(nil, err)
 		}
-		buildID := "init-" + strconv.FormatInt(time.Now().UnixNano(), 36)
-		text, runErr := runLocalTool(context.Background(), nodePath, []string{filepath.Join(td, "build-config.mjs"), "--build-id", buildID, "--out", candidate}, *projDir, 60*time.Second)
+		builder := &devcfg.Builder{Cfg: cfg, ToolsDir: td}
+		built, runErr := builder.Build(context.Background(), devcfg.DefaultDevEntry)
 		if runErr != nil {
-			return c.output(nil, protocol.E("CONFIG_BUILD_FAILED", "initial test bundle build failed: "+redactSnippet(text), ""))
+			return c.output(nil, runErr)
 		}
+		buildID := built["buildId"].(string)
 		data, err := os.ReadFile(candidate)
 		if err != nil {
 			return c.output(nil, err)
@@ -270,9 +296,12 @@ func (c *cliCtx) cmdDev(args []string) int {
 		if err := config.AtomicWrite(filepath.Join(*testDir, "bundle.js"), data, 0600); err != nil {
 			return c.output(nil, err)
 		}
+		if mapData, merr := os.ReadFile(candidate + ".map"); merr == nil {
+			_ = config.AtomicWrite(filepath.Join(*testDir, "bundle.js.map"), mapData, 0600)
+		}
 		return c.output(map[string]any{
 			"ok": true, "initPath": initPath, "activeBundle": filepath.Join(*testDir, "bundle.js"),
-			"candidatePath": candidate, "buildId": buildID, "devTokenFile": config.TokenFilePath(c.dir, "dev"),
+			"candidatePath": candidate, "entry": devcfg.DefaultDevEntry, "buildId": buildID, "devTokenFile": config.TokenFilePath(c.dir, "dev"),
 			"next": []string{
 				"hs2-pilot config set --dev-enabled=true",
 				"hs2-pilot service install (or service restart)",
@@ -281,36 +310,15 @@ func (c *cliCtx) cmdDev(args []string) int {
 		}, nil)
 	case "build":
 		fs := newFlagSet("dev build")
-		buildID := fs.String("build-id", "b-"+strconv.FormatInt(time.Now().UnixNano(), 36), "")
-		entry := fs.String("entry", "", "")
-		out := fs.String("out", "", "")
-		if err := fs.Parse(args[1:]); err != nil {
-			return c.output(nil, protocol.E("INVALID_ARGUMENT", err.Error(), ""))
+		entry := fs.String("entry", "", "relative .ts entry inside devProjectDir")
+		if err := fs.Parse(args[1:]); err != nil || fs.NArg() > 0 {
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "dev build accepts only optional --entry <relative.ts>", "see dev --help"))
 		}
-		cfg := config.LoadOrDefault(c.dir)
-		if *out == "" {
-			*out = cfg.DevCandidatePath
-		}
-		if *out == "" || !filepath.IsAbs(*out) {
-			return c.output(nil, protocol.E("INVALID_ARGUMENT", "candidate output path not configured; pass --out or run dev setup", ""))
-		}
-		td, terr := findToolsDir(cfg, "")
-		if terr != nil {
-			return c.output(nil, terr)
-		}
-		nodePath := cfg.DevNodePath
-		if nodePath == "" {
-			nodePath, _ = exec.LookPath("node")
-		}
-		argsList := []string{filepath.Join(td, "build-config.mjs"), "--build-id", *buildID, "--out", *out}
+		m := map[string]any{}
 		if *entry != "" {
-			argsList = append(argsList, "--entry", *entry)
+			m["entry"] = *entry
 		}
-		text, runErr := runLocalTool(context.Background(), nodePath, argsList, cfg.DevProjectDir, 60*time.Second)
-		if runErr != nil {
-			return c.output(nil, &protocol.CodedError{Code: "CONFIG_BUILD_FAILED", Message: "candidate build failed; previous candidate and running bundle untouched", Data: map[string]any{"buildId": *buildID, "detail": redactSnippet(text)}})
-		}
-		return c.output(lastJSONMap(text), nil)
+		return c.output(c.callTool("hs2_dev_build", m, "dev"))
 	case "status":
 		return c.callAndPrint(args[1:], "dev status", "hs2_config_status", map[string]any{}, "inspect")
 	case "reload":
@@ -323,8 +331,8 @@ func (c *cliCtx) cmdDev(args []string) int {
 	case "diagnostics":
 		fs := newFlagSet("dev diagnostics")
 		limit := fs.Int("limit", 20, "")
-		if err := fs.Parse(args[1:]); err != nil || *limit < 1 || *limit > 50 {
-			return c.output(nil, protocol.E("INVALID_ARGUMENT", "limit must be in [1,50]", ""))
+		if err := fs.Parse(args[1:]); err != nil || *limit < 1 || *limit > 100 || fs.NArg() > 0 {
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "limit must be in [1,100]", ""))
 		}
 		return c.output(c.callTool("hs2_diagnostics_tail", map[string]any{"limit": *limit}, "dev"))
 	}

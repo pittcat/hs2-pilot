@@ -135,12 +135,18 @@ func subHelp(group string) string {
 	case "skill":
 		return skillInstallHelp
 	case "dev":
-		return `hs2-pilot dev — P4 隔离测试配置开发（MCP 不接受调用方构建命令）
+		return `hs2-pilot dev — 隔离测试配置脚本开发闭环（dev scope + devEnabled=true，除非特别注明；默认读 credentials/dev.token）
   hs2-pilot dev setup --test-dir <隔离目录> [--project-dir <项目目录>]
-      写入稳定 bootstrap init.js（先 hs.ipc.start() 再 require bundle.js），建立初始包并记录路径；创建 dev.token（inspect,dev）。
-  hs2-pilot dev build [--build-id <ID>] [--entry <ts 文件>]   # 本地构建候选包（先语法检查再原子替换候选，编译失败不动线上包）
-  hs2-pilot dev status [--json]                              # hs2_config_status（inspect scope）
-  hs2-pilot dev reload --expected-build-id <ID> [--json]     # hs2_config_reload（dev scope + devEnabled=true；默认读 credentials/dev.token）
+      离线初始化：写入先 hs.ipc.start() 再 require bundle.js 的 bootstrap init.js，复制初始 TypeScript 项目源码到 <project>/src，
+      用共享 Builder 构建并部署首个包、记录默认入口 src/bundle.ts 与 tools 目录；创建 dev.token（inspect,dev）。
+      配置中的 devBuildCommand 不再执行（清空），MCP/CLI 只调用服务端配置的固定 tools/build-config.mjs。
+  hs2-pilot dev build [--entry src/bundle.ts] [--json]
+      通过常驻服务串行队列调用 hs2_dev_build（60 秒上限，固定 Node 与 build-config.mjs）。--entry 必须是 devProjectDir 内相对 .ts 路径，
+      拒绝绝对路径、..、符号链接与未知字段；--build-id 与 --out 已移除（buildId 由服务端生成，输出固定为候选路径）。
+      输出 {built:true, buildId, entry, candidatePath, bytes, diagnostics:[], deployed:false}；deployed:false 表示不隐式重载，下一步用 dev reload --expected-build-id <buildId>。
+      失败码：CONFIG_BUILD_FAILED（details.diagnostics[] 含 file/line/column/code/message/stage，旧候选与运行包不变）、INVALID_ARGUMENT（退出码 2）、DEV_DISABLED、BUILD_TIMEOUT。
+  hs2-pilot dev status [--json]                              # hs2_config_status（inspect scope，无需 devEnabled）
+  hs2-pilot dev reload --expected-build-id <ID> [--json]     # hs2_config_reload（dev scope + devEnabled=true）
   hs2-pilot dev diagnostics [--limit 20] [--json]            # hs2_diagnostics_tail（dev scope）
 `
 	case "notify":

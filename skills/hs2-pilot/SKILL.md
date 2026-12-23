@@ -117,4 +117,6 @@ hs2-pilot notify module load --path ~/.config/hs2-pilot-notify/notify-module.js
 ## 6. P3 API 检索与 P4 测试配置（开发者）
 
 - `hs2-pilot api index --dts <hammerspoon.d.ts 路径>`（仅建索引需要本机 Node；查询离线运行）：之后 `hs2-pilot api search "<query>" --json` 或 MCP `hs2_api_search` / `hs2_api_inspect`。短名歧义时返回 `candidates`，改用完整名。声明摘要变化会返回 `stale:true`，重新 `api index` 即可；索引更新绝不改变工具权限。
-- P4 只在显式配置的隔离测试目录运行：`dev setup` / `dev build` / `dev reload --expected-build-id` / `dev status` / `dev diagnostics`。`buildId` 是测试配置版本，与内嵌运行层 `bundleId` 分开。重载失败自动从进程外磁盘文件恢复上一包，不要依赖损坏的配置自救。
+- P4/D1 只在显式配置的隔离测试目录运行：`dev setup`（离线初始化项目 `src/bundle.ts`、bootstrap 与首个包）/ `dev build [--entry <相对.ts>]` / `dev reload --expected-build-id` / `dev status` / `dev diagnostics`。
+- MCP `hs2_dev_build`（scope `dev` + `devEnabled=true`）与 `hs2-pilot dev build --json` 走同一常驻服务与串行队列：只调用服务端固定 `tools/build-config.mjs`，`buildId` 由服务端生成（不接受调用方 `--build-id`/`--out` 或任意命令，配置项 `devBuildCommand` 已废弃清空），`entry` 必须是 `devProjectDir` 内相对 `.ts` 路径（拒绝绝对路径、`..`、符号链接）。返回 `deployed:false` 表示构建不隐式部署；用 `hs2_config_reload(expectedBuildId)` / `dev reload --expected-build-id <buildId>` 部署。类型/语法失败返回 `CONFIG_BUILD_FAILED` 与 `details.diagnostics[]`（`file/line/column/code/message/stage`），旧候选包与运行包均保持不变。
+- `buildId` 是测试配置版本，与内嵌运行层 `bundleId` 分开。重载失败自动从进程外磁盘文件恢复上一包，不要依赖损坏的配置自救。
