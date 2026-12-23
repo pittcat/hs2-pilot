@@ -103,7 +103,7 @@ p4_ok = p4.get('pass') is True or (
     and (p4.get('WrongBuildIdRollback') or {}).get('code') == 'BUILD_ID_MISMATCH'
     and (p4.get('IPCDisconnect') or {}).get('code') == 'IPC_UNREACHABLE'
     and p4.get('IPCRecoveredBuildId') == 'p4-good-10' and p4.get('dailyInitUnchanged') is True
-    and (p4.get('P2AfterP4Recovery') or {}).get('restoreStatus') == 'restored'
+    and (p4.get('P2AfterP4Recovery') or {}).get('status') == 'restored'
 )
 p5_auto = p5.get('automatedPass') is True or (
     (p5.get('security') == {'noAuth': 401, 'inspectScopeOnEvents': 403, 'badOrigin': 403, 'badClickSecret': 401})
@@ -123,6 +123,7 @@ mem_calc = {
     'zeroQueryErrors': bool(mem_rounds) and all(r.get('errors') == 0 for r in mem_rounds),
     'hs2ConcurrencyAtMost1': bool(mem_rounds) and all(r.get('hs2ChildPeakConcurrent', 99) <= 1 for r in mem_rounds) and mem_idle.get('hs2ChildrenPeakDuringIdle') == 0,
     'singleDaemonProcess': mem_idle.get('serviceProcCount') == 1 and all(x.get('serviceProcCount') == 1 for x in mem_shared),
+    'noUnexpectedRestartOrInvalidSample': mem.get('unexpectedRestarts', 1) == 0 and mem.get('valid') is True and all(r.get('postRoundIdleMedianMiB', 0) > 0 for r in mem_rounds),
 }
 mem_pass = all(mem_calc.values()) and bool(mem)
 
@@ -179,6 +180,9 @@ summary_out = {
     'memoryChecks': mem_calc,
     'T01_T25': [{'id': tid, 'status': s, 'evidence': note} for tid, s, note in T],
 }
+json.dump({'checks': mem_calc, 'pass': mem_pass, 'memoryData': mem, 'note': '共享组每档采样 60s（草案 5min 可用参数拉长）；纯空闲完整 300s；全程核对锁文件 PID 未变。'}, open(os.path.join(RUN, 'memory', 'results.json'), 'w'), ensure_ascii=False, indent=2)
+if not os.path.exists(os.path.join(RUN, 'memory', 'memory.json')) and mem:
+    json.dump(mem, open(os.path.join(RUN, 'memory', 'memory.json'), 'w'), indent=2)
 json.dump(summary_out, open(os.path.join(RUN, 'results.json'), 'w'), ensure_ascii=False, indent=2)
 
 # Geometry before/after summary from P2 rounds.
@@ -239,7 +243,7 @@ if t_counts['blocked']:
     for tid, s, note in T:
         if s == 'blocked':
             lines.append(f'  - **{tid}**：{note}')
-lines.append(f"- **P5 物理人工点击门槛**：状态 **{phase_summary['P5_physical_human_tap_gate']}**——{(p5.get('physicalHumanTapGate') or {}).get('reason', '')}。真实系统通知投递与 Codex 原生 `notify` Hook 完成事件均已实测成功，回调 HTTP 端点交替跳转也实测通过，但未把模拟 HTTP 调用冒充人工物理点击。")
+lines.append(f"- **P5 物理人工点击门槛**：状态 **{phase_summary['P5_physical_human_tap_gate']}**——系统通知权限实测已授予（首轮 `checkNotifications` 返回缓存 false，实际发送后刷新为 true），真实通知投递成功；但验收门槛要求人工亲自点击真实 macOS 通知并在 10 次交替后独立核对 tmux 目标，自动化 Agent 不伪造人工点击。真实系统通知投递、Codex 原生 `notify` Hook 完成事件与回调 HTTP 端点交替跳转均已实测通过。")
 lines.append('- **Git 状态**：' + env['gitNote'] + '\n')
 
 lines.append('## 2. 实测环境与验证范围边界\n')

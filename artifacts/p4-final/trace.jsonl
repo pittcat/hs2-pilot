@@ -1,0 +1,42 @@
+{"cmd": ["dev", "setup", "--test-dir", "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-devtest-qca5j8ke"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["config", "set", "--dev-enabled=true"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "p4-good-01"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "p4-good-01"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "p4-good-02"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "p4-good-02"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "p4-good-03"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "p4-good-03"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "p4-good-04"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "p4-good-04"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "p4-good-05"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "p4-good-05"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "p4-good-06"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "p4-good-06"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "p4-good-07"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "p4-good-07"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "p4-good-08"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "p4-good-08"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "p4-good-09"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "p4-good-09"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "p4-good-10"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "p4-good-10"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "diagnostics", "--limit", "50"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "bad-ts-compile", "--entry", "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-devtest-qca5j8ke/project/broken.ts"], "exit": 1, "code": "CONFIG_BUILD_FAILED", "ok": false}
+{"cmd": ["dev", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "bad-syntax-js"], "exit": 1, "code": "SYNTAX_CHECK_FAILED", "ok": false}
+{"cmd": ["dev", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "runtime-fail-1"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "runtime-fail-1"], "exit": 1, "code": "RUNTIME_INIT_FAILED", "ok": false}
+{"cmd": ["dev", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "actual-other-build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "expected-build-id-X"], "exit": 1, "code": "BUILD_ID_MISMATCH", "ok": false}
+{"cmd": ["dev", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--build-id", "ipc-stop-test"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "ipc-stop-test"], "exit": 1, "code": "IPC_UNREACHABLE", "ok": false}
+{"cmd": ["dev", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "save", "--window-ids", "1730,1729"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "1730", "--right", "1729", "--ratio", "0.55", "--snapshot-id", "snp_7ac022fd6a37a43a"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_7ac022fd6a37a43a"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["config", "set", "--dev-enabled=false"], "exit": 0, "code": null, "ok": true}

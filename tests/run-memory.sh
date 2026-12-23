@@ -37,6 +37,7 @@ res = {
     'zeroQueryErrors': all(r['errors'] == 0 for r in m['sustainedRounds']),
     'hs2ConcurrencyAtMost1': all(r['hs2ChildPeakConcurrent'] <= 1 for r in m['sustainedRounds']) and idle['hs2ChildrenPeakDuringIdle'] == 0,
     'singleDaemonProcess': all(x['serviceProcCount'] == 1 for x in m['shared']) and idle['serviceProcCount'] == 1,
+    'noUnexpectedRestartOrInvalidSample': m.get('unexpectedRestarts', 1) == 0 and m.get('valid') is True and all(r['postRoundIdleMedianMiB'] > 0 for r in m['sustainedRounds']),
 }
 res['pass'] = all(res.values())
 json.dump(res, open(os.path.join(out, 'summary.json'), 'w'), indent=2)

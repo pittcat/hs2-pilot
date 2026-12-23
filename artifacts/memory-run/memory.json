@@ -1,81 +1,84 @@
 {
   "arch": "darwin/arm64",
-  "finalIdleRSSMiB": 0,
+  "finalIdleRSSMiB": 15.83,
   "idle": {
     "durationSec": 300,
-    "first1MinMedianMiB": 17.16,
+    "first1MinMedianMiB": 12.5,
     "hs2ChildrenPeakDuringIdle": 0,
-    "last1MinMedianMiB": 9.38,
+    "last1MinMedianMiB": 13.11,
     "serviceProcCount": 1,
     "targetLe30MiB": true
   },
-  "sampleTool": "macOS /bin/ps RSS (KiB) once per second",
-  "servicePid": 255,
+  "phase": "all",
+  "sampleTool": "macOS /bin/ps RSS (KiB), PID verified against service.lock on every sample",
+  "servicePid": 42417,
   "shared": [
     {
       "clients": 1,
       "deltaTargetLe10MiB": true,
-      "deltaVsIdleMiB": 0.84,
-      "medianRSSMiB": 10.22,
+      "deltaVsIdleMiB": 1.72,
+      "medianRSSMiB": 14.83,
       "sampleSec": 60,
       "serviceProcCount": 1
     },
     {
       "clients": 5,
       "deltaTargetLe10MiB": true,
-      "deltaVsIdleMiB": 7.42,
-      "medianRSSMiB": 16.8,
+      "deltaVsIdleMiB": 1.05,
+      "medianRSSMiB": 14.16,
       "sampleSec": 60,
       "serviceProcCount": 1
     },
     {
       "clients": 10,
       "deltaTargetLe10MiB": true,
-      "deltaVsIdleMiB": -9.37,
-      "medianRSSMiB": 0,
+      "deltaVsIdleMiB": -1.57,
+      "medianRSSMiB": 11.53,
       "sampleSec": 60,
       "serviceProcCount": 1
     }
   ],
   "sustainedRounds": [
     {
-      "deltaVsInitialIdleMiB": -9.37,
-      "deltaVsPrevRoundMiB": -9.37,
+      "deltaVsInitialIdleMiB": 7.13,
+      "deltaVsPrevRoundMiB": 7.13,
       "errors": 0,
       "hs2ChildPeakConcurrent": 1,
-      "p50ms": 441.26,
-      "p95ms": 621.22,
-      "postRoundIdleMedianMiB": 0,
+      "p50ms": 512.68,
+      "p95ms": 623.71,
+      "postRoundIdleMedianMiB": 20.23,
       "round": 1,
       "roundIdleSec": 20,
-      "servicePeakRSSMiB": 0,
+      "servicePeakRSSMiB": 20.23,
       "totalQueries": 1000
     },
     {
-      "deltaVsInitialIdleMiB": -9.37,
-      "deltaVsPrevRoundMiB": 0,
+      "deltaVsInitialIdleMiB": 7,
+      "deltaVsPrevRoundMiB": -0.12,
       "errors": 0,
       "hs2ChildPeakConcurrent": 1,
-      "p50ms": 428.45,
-      "p95ms": 615.04,
-      "postRoundIdleMedianMiB": 0,
+      "p50ms": 475.67,
+      "p95ms": 655.69,
+      "postRoundIdleMedianMiB": 20.11,
       "round": 2,
       "roundIdleSec": 20,
-      "servicePeakRSSMiB": 0,
+      "servicePeakRSSMiB": 20.27,
       "totalQueries": 1000
     },
     {
-      "deltaVsInitialIdleMiB": -9.37,
-      "deltaVsPrevRoundMiB": 0,
+      "deltaVsInitialIdleMiB": 6.45,
+      "deltaVsPrevRoundMiB": -0.54,
       "errors": 0,
       "hs2ChildPeakConcurrent": 1,
-      "p50ms": 474.24,
-      "p95ms": 637.25,
-      "postRoundIdleMedianMiB": 0,
+      "p50ms": 516.64,
+      "p95ms": 683.57,
+      "postRoundIdleMedianMiB": 19.56,
       "round": 3,
       "roundIdleSec": 20,
-      "servicePeakRSSMiB": 0,
+      "servicePeakRSSMiB": 20.28,
       "totalQueries": 1000
     }
-  ]
+  ],
+  "unexpectedRestarts": 0,
+  "valid": true
 }

@@ -1,0 +1,163 @@
+{
+  "search20Exact": 20,
+  "inspect20Exact": 20,
+  "perSymbol": [
+    {
+      "symbol": "hs.window.allWindows",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.window.forID",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.window.focusedWindow",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "HSWindow.moveAndResize",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "HSWindow.focus",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.screen.all",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.screen.main",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.screen.spacesAvailable",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.ipc.start",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.ipc.isListening",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.notify.show",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.notify.create",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.hotkey.bind",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.hotkey.assignable",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.permissions.checkAccessibility",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.fs.exists",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.timer.doAfter",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "HSWindow.toJSON",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "HSScreen.toJSON",
+      "searchExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.reload",
+      "searchExact": true,
+      "inspectExact": true
+    }
+  ],
+  "ambiguity": {
+    "ambiguous": true,
+    "count": 12
+  },
+  "missingFound": false,
+  "candidateSchemas": 7,
+  "needsReview": 15,
+  "checked5": [
+    {
+      "symbol": "hs.ipc.start",
+      "valid": true
+    },
+    {
+      "symbol": "hs.ipc.stop",
+      "valid": true
+    },
+    {
+      "symbol": "hs.permissions.checkAccessibility",
+      "valid": true
+    },
+    {
+      "symbol": "hs.permissions.checkScreenRecording",
+      "valid": true
+    },
+    {
+      "symbol": "hs.permissions.checkNotifications",
+      "valid": true
+    }
+  ],
+  "complexRejectReasons": {
+    "hs.window.forID": [
+      "object_handle_or_complex_return:HSWindow | null"
+    ],
+    "hs.notify.show": [
+      "callback_param:callback"
+    ],
+    "hs.hotkey.bind": [
+      "complex_param_type:mods",
+      "complex_param_type:key",
+      "callback_param:onPressed",
+      "callback_param:onReleased",
+      "callback_param:onRepeat",
+      "object_handle_or_complex_return:HSHotkey | null"
+    ]
+  },
+  "T12_diff": {
+    "changed": true,
+    "previousSha256": "f522813ae3264bdd8458579ce7abc5a4025c35ed8d53d5f4e5132cf14cdbc3ef",
+    "currentSha256": "b441dc9e64734f1f4bb8b2b6e84ac9c4ae8f46f9c45df456353ecec5d49dbef8",
+    "added": [],
+    "removed": [],
+    "changedSignatures": [
+      "hs.ipc.start"
+    ]
+  },
+  "toolsAndPermissionsUnchanged": true,
+  "pass": true
+}

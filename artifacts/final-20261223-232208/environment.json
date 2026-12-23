@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-23 23:23:36 +0800",
+  "go": "go version go1.27.5 darwin/arm64",
+  "sw_vers": "ProductName:\t\tmacOS; ProductVersion:\t\t27.3.1; BuildVersion:\t\t26C91",
+  "arch": "arm64",
+  "hs2": "hs2 2.0.0-rc.1 (build 1488)",
+  "kaku": "kaku 0.28.0",
+  "nvim": "NVIM v0.13.0",
+  "chrome": "159.0.8154.113",
+  "tmux": "tmux 3.6a",
+  "codex": "codex-cli 0.180.0",
+  "mcpSdk": "github.com/modelcontextprotocol/go-sdk v1.9.1",
+  "typescript": "5.9.3",
+  "esbuild": "0.28.2",
+  "bundleId": "8bbd13ea0e651b16bf1a4effd1e335fbf78a162699a5e9c3fe4d6970222002b7",
+  "dtsSha256": "f522813ae3264bdd8458579ce7abc5a4025c35ed8d53d5f4e5132cf14cdbc3ef",
+  "gitCommit": "6f33b33aec442b0a3f7a9bcb29b148192d7a8f15",
+  "gitNote": "仓库初始没有任何 commit，未擅自执行 git commit；交付当前工作区源码与证据。"
+}

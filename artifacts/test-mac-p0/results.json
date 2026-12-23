@@ -1,0 +1,46 @@
+{
+  "groups": {
+    "empty_expression": {
+      "bytes": 32,
+      "count": 100,
+      "errors": 0,
+      "p50_ms": 9.364,
+      "p95_ms": 19.656,
+      "min_ms": 8.064,
+      "max_ms": 28.939
+    },
+    "minimal_ts_probe": {
+      "bytes": 45,
+      "count": 100,
+      "errors": 0,
+      "p50_ms": 9.385,
+      "p95_ms": 20.219,
+      "min_ms": 7.812,
+      "max_ms": 43.21
+    },
+    "full_bundle_readonly": {
+      "bytes": 10646,
+      "count": 100,
+      "errors": 0,
+      "p50_ms": 12.31,
+      "p95_ms": 19.238,
+      "min_ms": 8.077,
+      "max_ms": 29.368
+    }
+  },
+  "consecutive42": 30,
+  "t02Roundtrip": true,
+  "injectionMarkerType": "\"undefined\"",
+  "exceptionsExitCode": 65,
+  "unknownOpRejected": true,
+  "versionMismatchRejected": true,
+  "appOfflineProbe": {
+    "exit": 1,
+    "ms": 8.64,
+    "nonZero": true
+  },
+  "reopenedIPC": true,
+  "afterReloadOK": true,
+  "leftoverGlobals": "[]",
+  "pass": true
+}

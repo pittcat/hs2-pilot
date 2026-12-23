@@ -1,0 +1,28 @@
+{
+  "sameNameWindows": {
+    "count": 2,
+    "distinct": 2
+  },
+  "focusRoundtripOK": true,
+  "inspectNoTitle": true,
+  "mcp100AndTwoClients": {
+    "concurrentErrors": 0,
+    "errSamples": [],
+    "errors": 0,
+    "ok": true,
+    "p50ms": 68.472,
+    "p95ms": 106.588,
+    "persistentClients": 2,
+    "sequentialCalls": 100
+  },
+  "hiddenToolRejected": true,
+  "titlesForbiddenOnInspect": true,
+  "httpSecurity": {
+    "none": 401,
+    "bad": 401,
+    "host": 403,
+    "origin": 403
+  },
+  "doctorOK": true,
+  "pass": true
+}

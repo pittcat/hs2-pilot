@@ -1,0 +1,70 @@
+{
+  "checks": {
+    "T23_artifacts": {
+      "baselineCheckOK": true,
+      "tamperedRejected": true,
+      "restoredCheckOK": true,
+      "sourceChangeChangedBundleId": true,
+      "rebuildReproducible": true
+    },
+    "T18_helpOfflineExact": true,
+    "T18_doctorBeforeInstall": {
+      "exit": 1,
+      "codes": [
+        "CONFIG_MISSING",
+        "OK",
+        "SERVICE_OFFLINE"
+      ]
+    },
+    "configPrivateModes": {
+      "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-clean-release-a5jf2hns/home/Library/Application Support/hs2-pilot": "0o700",
+      "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-clean-release-a5jf2hns/home/Library/Application Support/hs2-pilot/config.json": "0o600"
+    },
+    "T25_cleanBinaryNoNode": {
+      "windowCount": 9,
+      "layoutWorkflow": {
+        "splitOk": true,
+        "restoreStatus": "restored",
+        "secondAlreadyRestored": true
+      },
+      "serviceUninstalledKeptConfigSnapshots": true
+    },
+    "skillExport": {
+      "contentNonEmpty": true,
+      "modifiedRejectedPreserved": true
+    },
+    "mcpConfigAndRealClient": {
+      "url": "http://127.0.0.1:17321/mcp",
+      "envName": "HS2_PILOT_TOKEN",
+      "noTokenInOutput": true,
+      "mcpHealthOK": true
+    },
+    "T21_parity": {
+      "cliCode": "FORBIDDEN",
+      "mcpCode": "FORBIDDEN",
+      "sameForbiddenCode": true,
+      "healthBundleMatch": true,
+      "healthHs2PathMatch": true
+    },
+    "apiToolchainMissingIsolated": {
+      "apiIndexExit": 1,
+      "code": "TOOLS_NOT_FOUND",
+      "windowListStillWorks": true
+    },
+    "T24_reloadHS2WithoutDaemonRestart": {
+      "restoreExit": 0,
+      "restoreStatus": "restored",
+      "daemonPidUnchanged": true
+    },
+    "T17_multiClientLifecycle": {
+      "ok": true,
+      "reconnectErr": "<nil>",
+      "s2AfterPeerCloseOK": true,
+      "s3CallErr": "<nil>",
+      "processCountAfterRepeatInstall": 1,
+      "uninstallDone": true
+    }
+  },
+  "mainServiceRestored": true,
+  "pass": true
+}

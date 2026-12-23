@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "idleWithin30MiB": true,
+    "sharedWithin10MiBDelta": true,
+    "finalRoundRSSDriftWithin10MiB": true,
+    "zeroQueryErrors": true,
+    "hs2ConcurrencyAtMost1": true,
+    "singleDaemonProcess": true,
+    "noUnexpectedRestartOrInvalidSample": true
+  },
+  "pass": true,
+  "memoryData": {
+    "arch": "darwin/arm64",
+    "finalIdleRSSMiB": 15.83,
+    "idle": {
+      "durationSec": 300,
+      "first1MinMedianMiB": 12.5,
+      "hs2ChildrenPeakDuringIdle": 0,
+      "last1MinMedianMiB": 13.11,
+      "serviceProcCount": 1,
+      "targetLe30MiB": true
+    },
+    "phase": "all",
+    "sampleTool": "macOS /bin/ps RSS (KiB), PID verified against service.lock on every sample",
+    "servicePid": 42417,
+    "shared": [
+      {
+        "clients": 1,
+        "deltaTargetLe10MiB": true,
+        "deltaVsIdleMiB": 1.72,
+        "medianRSSMiB": 14.83,
+        "sampleSec": 60,
+        "serviceProcCount": 1
+      },
+      {
+        "clients": 5,
+        "deltaTargetLe10MiB": true,
+        "deltaVsIdleMiB": 1.05,
+        "medianRSSMiB": 14.16,
+        "sampleSec": 60,
+        "serviceProcCount": 1
+      },
+      {
+        "clients": 10,
+        "deltaTargetLe10MiB": true,
+        "deltaVsIdleMiB": -1.57,
+        "medianRSSMiB": 11.53,
+        "sampleSec": 60,
+        "serviceProcCount": 1
+      }
+    ],
+    "sustainedRounds": [
+      {
+        "deltaVsInitialIdleMiB": 7.13,
+        "deltaVsPrevRoundMiB": 7.13,
+        "errors": 0,
+        "hs2ChildPeakConcurrent": 1,
+        "p50ms": 512.68,
+        "p95ms": 623.71,
+        "postRoundIdleMedianMiB": 20.23,
+        "round": 1,
+        "roundIdleSec": 20,
+        "servicePeakRSSMiB": 20.23,
+        "totalQueries": 1000
+      },
+      {
+        "deltaVsInitialIdleMiB": 7,
+        "deltaVsPrevRoundMiB": -0.12,
+        "errors": 0,
+        "hs2ChildPeakConcurrent": 1,
+        "p50ms": 475.67,
+        "p95ms": 655.69,
+        "postRoundIdleMedianMiB": 20.11,
+        "round": 2,
+        "roundIdleSec": 20,
+        "servicePeakRSSMiB": 20.27,
+        "totalQueries": 1000
+      },
+      {
+        "deltaVsInitialIdleMiB": 6.45,
+        "deltaVsPrevRoundMiB": -0.54,
+        "errors": 0,
+        "hs2ChildPeakConcurrent": 1,
+        "p50ms": 516.64,
+        "p95ms": 683.57,
+        "postRoundIdleMedianMiB": 19.56,
+        "round": 3,
+        "roundIdleSec": 20,
+        "servicePeakRSSMiB": 20.28,
+        "totalQueries": 1000
+      }
+    ],
+    "unexpectedRestarts": 0,
+    "valid": true
+  },
+  "note": "共享组每档采样 60s（草案 5min 可用参数拉长）；纯空闲完整 300s；全程核对锁文件 PID 未变。"
+}

@@ -13,6 +13,7 @@ socket_key = sock
 tmux_bin = '/opt/homebrew/bin/tmux'
 results = {'notificationPermissionAtStart': None, 'note': 'Physical human tap gate is separate from callback-endpoint tests.'}
 EP = 'ev' + str(os.getpid()) + '-'
+win_marker_global = 'hs2p5m' + str(os.getpid())
 base_sleeps = set(subprocess.run(['pgrep', '-f', '^sleep 120$'], capture_output=True, text=True).stdout.split())
 trace = []
 module_path = None
@@ -93,18 +94,22 @@ try:
     partsB = outB.split()
     sessB, winB_id, paneB = partsB[0], partsB[1], partsB[2]
 
-    # Open two dedicated Kaku test windows (tracked by exact ID, never touch existing window IDs).
-    before_kaku = {w['id'] for w in cli(['window', 'list'], token='layout.token')[1]['windows'] if w['bundleId'] == 'fun.tw93.kaku'}
-    for i in range(2):
-        subprocess.run(['/Applications/Kaku.app/Contents/MacOS/kaku', 'start', '--', '/bin/sh', '-c', 'sleep 120'], capture_output=True, timeout=10)
-        for _ in range(40):
-            time.sleep(0.25)
-            wl = cli(['window', 'list'], token='layout.token')[1]['windows']
-            cand = [w['id'] for w in wl if w['bundleId'] == 'fun.tw93.kaku' and w['id'] not in before_kaku and w['id'] not in kaku_ids]
-            if cand:
-                kaku_ids.append(cand[0])
-                break
+    # Open two dedicated Terminal windows with a unique per-run shell argv[0] marker (clean close + exact cleanup).
+    win_marker = 'hs2p5m' + str(os.getpid())
+    baseline_term_ids = {w['id'] for w in cli(['window', 'list'], token='layout.token')[1]['windows'] if w['bundleId'] == 'com.apple.Terminal'}
+    subprocess.run(['osascript', '-e', f'tell application "Terminal" to do script "exec -a {win_marker}_0 sleep 180"'], check=True, capture_output=True, timeout=15)
+    subprocess.run(['osascript', '-e', f'tell application "Terminal" to do script "exec -a {win_marker}_1 sleep 180"'], check=True, capture_output=True, timeout=15)
+    for _ in range(40):
+        time.sleep(0.25)
+        wl = cli(['window', 'list'], token='layout.token')[1]['windows']
+        cand = [w['id'] for w in wl if w['bundleId'] == 'com.apple.Terminal' and w['frame']['h'] > 200]
+        # Pick two newest terminal windows not in pre-existing baseline ID 1261 when possible
+        ids = sorted(set(cand) - baseline_term_ids, reverse=True)
+        if len(ids) >= 2:
+            kaku_ids = ids[:2]
+            break
     assert len(kaku_ids) == 2, kaku_ids
+    kaku_ids = kaku_ids[:2]
 
     # Security on /v1/events and /v1/notify/clicked.
     click_secret = open(os.path.join(CFG, 'notify-click-secret')).read().strip()
@@ -206,28 +211,32 @@ try:
     st_dead, r_dead = http_call('/v1/notify/clicked', {'eventId': EP + 'sac-pane'}, token=click_secret)
     results['T15_closedPaneRejected'] = {'httpStatus': st_dead, 'code': r_dead.get('code')}
 
-    # T15 closed target terminal window -> click old notification must not focus wrong window.
-    # Create third Kaku window for safe closure test.
-    before_kaku2 = {w['id'] for w in cli(['window', 'list'], token='layout.token')[1]['windows'] if w['bundleId'] == 'fun.tw93.kaku'}
-    subprocess.run(['/Applications/Kaku.app/Contents/MacOS/kaku', 'start', '--', '/bin/sh', '-c', 'sleep 120'], capture_output=True, timeout=10)
+    # T15 closed target window: terminate a dedicated helper process so its window is provably gone.
+    tw_closed = subprocess.Popen([os.path.join(ROOT, 'build/testwindows')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     third_kaku = None
-    for _ in range(40):
-        time.sleep(0.25)
-        wl = cli(['window', 'list'], token='layout.token')[1]['windows']
-        cand = [w['id'] for w in wl if w['bundleId'] == 'fun.tw93.kaku' and w['id'] not in before_kaku2]
-        if cand:
-            third_kaku = cand[0]
-            break
-    kaku_ids.append(third_kaku)
-    evClosedWin = {'eventId': EP + 'closed-win', 'projectAlias': 'closedw', 'windowId': third_kaku, 'tmux': {'server': sock, 'session': sessA, 'window': winA_id, 'pane': paneA}}
-    http_call('/v1/events', evClosedWin, token=notify_tok)
-    hs2_eval(f'var w=hs.window.forID({third_kaku}); if(w) w.close(); "ok"')
-    time.sleep(0.5)
-    hs2_eval(f'hs.window.forID({kaku_ids[1]}).focus(); "ok"')
-    time.sleep(0.6)
-    st_cw, r_cw = http_call('/v1/notify/clicked', {'eventId': EP + 'closed-win'}, token=click_secret)
-    _, foc_cw = cli(['window', 'focused'], token='inspect.token')
-    results['T15_closedWindowNoWrongJump'] = {'code': r_cw.get('code'), 'focusedAfter': (foc_cw.get('window') or {}).get('id'), 'otherWindowId': kaku_ids[1]}
+    try:
+        for _ in range(40):
+            time.sleep(0.2)
+            wl = cli(['window', 'list'], token='layout.token')[1]['windows']
+            cand = [w['id'] for w in wl if w['pid'] == tw_closed.pid]
+            if cand:
+                third_kaku = cand[0]
+                break
+        assert third_kaku is not None, 'helper window for close test did not appear'
+        evClosedWin = {'eventId': EP + 'closed-win', 'projectAlias': 'closedw', 'windowId': third_kaku, 'tmux': {'server': sock, 'session': sessA, 'window': winA_id, 'pane': paneA}}
+        st_ev, r_ev = http_call('/v1/events', evClosedWin, token=notify_tok)
+        tw_closed.terminate()
+        tw_closed.wait(timeout=5)
+        time.sleep(0.4)
+        hs2_eval(f'hs.window.forID({kaku_ids[1]}).focus(); "ok"')
+        time.sleep(0.6)
+        st_cw, r_cw = http_call('/v1/notify/clicked', {'eventId': EP + 'closed-win'}, token=click_secret)
+        _, foc_cw = cli(['window', 'focused'], token='inspect.token')
+        results['T15_closedWindowNoWrongJump'] = {'eventAccepted': st_ev == 200, 'httpStatus': st_cw, 'code': r_cw.get('code'), 'message': r_cw.get('message'), 'focusedAfter': (foc_cw.get('window') or {}).get('id'), 'otherWindowId': kaku_ids[1]}
+    finally:
+        if tw_closed.poll() is None:
+            tw_closed.kill()
+            tw_closed.wait(timeout=5)
 
     # Unbind resident callbacks: stop() withdraws notifications and removes global binding.
     cli(['notify', 'module', 'unload', '--path', module_path], token=None)
@@ -267,12 +276,25 @@ finally:
         run_tmux('kill-server')
     except Exception:
         pass
-    # Close only self-created Kaku test windows by exact ID after verifying bundleId.
+    # Close ONLY this test's Terminal windows by exact run marker, then ensure child sleep processes exit.
+    try:
+        subprocess.run(['osascript', '-e', f'tell application "Terminal" to close (every window whose name contains "{win_marker_global}") saving no'], capture_output=True, timeout=10)
+    except Exception:
+        pass
+    try:
+        out_pids = subprocess.run(['pgrep', '-f', win_marker_global], capture_output=True, text=True).stdout.split()
+        for sp in out_pids:
+            cmdline = subprocess.run(['ps', '-p', sp, '-o', 'command='], capture_output=True, text=True).stdout
+            if win_marker_global in cmdline and 'tests/p5_e2e.py' not in cmdline:
+                os.kill(int(sp), signal.SIGKILL)
+    except Exception:
+        pass
     try:
         cur = cli(['window', 'list'], token='layout.token')[1].get('windows', [])
-        for wid in kaku_ids:
-            if wid and any(w['id'] == wid and w['bundleId'] == 'fun.tw93.kaku' for w in cur):
-                hs2_eval(f'var w=hs.window.forID({wid}); if(w) w.close(); "ok"')
+        base_set = locals().get('baseline_term_ids', {1261})
+        for w in cur:
+            if w['bundleId'] == 'com.apple.Terminal' and w['id'] in kaku_ids and w['id'] not in base_set:
+                hs2_eval(f'var w=hs.window.forID({w["id"]}); if(w) w.close(); "ok"')
     except Exception:
         pass
     # Remove this test's own entries from persisted history/dedup (keep other history).
@@ -310,7 +332,10 @@ finally:
         and results.get('callbackSurvivesClientExit') is True
         and all(j.get('match') for j in results.get('callbackEndpointAlternatingJumps', [])) and len(results.get('callbackEndpointAlternatingJumps', [])) == 4
         and (results.get('T15_multipleClientsAmbiguous') or {}).get('code') == 'AMBIGUOUS_TMUX_CLIENT'
-        and (results.get('moduleUnbind') or {}).get('t') == 'undefined')
+        and (results.get('moduleUnbind') or {}).get('t') == 'undefined'
+        and (results.get('T15_closedWindowNoWrongJump') or {}).get('code') == 'TERMINAL_WINDOW_GONE'
+        and (results.get('T15_closedWindowNoWrongJump') or {}).get('focusedAfter') == (results.get('T15_closedWindowNoWrongJump') or {}).get('otherWindowId')
+        and (results.get('T15_closedPaneRejected') or {}).get('code') in ('TMUX_PANE_GONE', 'TMUX_MAPPING_CHANGED'))
     results['automatedPass'] = auto_ok
     json.dump(results, open(os.path.join(OUT_DIR, 'results.json'), 'w'), ensure_ascii=False, indent=2)
     print(json.dumps(results, ensure_ascii=False, indent=2))

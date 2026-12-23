@@ -197,7 +197,7 @@ def _p4_ok():
         and (r.get('IPCDisconnect') or {}).get('code') == 'IPC_UNREACHABLE'
         and (r.get('IPCDisconnect') or {}).get('previousRestoredFromDisk') is True
         and r.get('IPCRecoveredBuildId') == 'p4-good-10'
-        and (r.get('P2AfterP4Recovery') or {}).get('restoreStatus') == 'restored'
+        and (r.get('P2AfterP4Recovery') or {}).get('status') == 'restored'
         and r.get('dailyInitUnchanged') is True and r.get('dailyHs2Restarted') is True)
 results['pass'] = _p4_ok()
 json.dump(results, open(os.path.join(OUT_DIR, 'results.json'), 'w'), ensure_ascii=False, indent=2)

@@ -1,0 +1,20 @@
+[
+  {
+    "phase": "P2",
+    "exitCode": 0,
+    "status": "pass",
+    "outputDir": "/Users/pittcat/Dev/lua/hs2-pilot/artifacts/workflow-20261223-230654/p2"
+  },
+  {
+    "phase": "P3",
+    "exitCode": 0,
+    "status": "pass",
+    "outputDir": "/Users/pittcat/Dev/lua/hs2-pilot/artifacts/workflow-20261223-230654/p3"
+  },
+  {
+    "phase": "P4",
+    "exitCode": 1,
+    "status": "fail",
+    "outputDir": "/Users/pittcat/Dev/lua/hs2-pilot/artifacts/workflow-20261223-230654/p4"
+  }
+]

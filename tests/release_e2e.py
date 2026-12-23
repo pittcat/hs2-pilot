@@ -4,7 +4,7 @@
 Runs a clean binary in a synthetic HOME with a minimal PATH that contains hs2 (via symlink) but NO Node
 and NO repository/source files. Main LaunchAgent is stopped before and restored afterwards.
 """
-import json, os, shutil, signal, subprocess, sys, time
+import json, os, shutil, signal, subprocess, sys, tempfile, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAIN_BIN = os.path.join(ROOT, 'hs2-pilot')
@@ -12,7 +12,7 @@ CFG_REAL = os.path.join(os.path.expanduser('~'), 'Library', 'Application Support
 CRED_REAL = os.path.join(CFG_REAL, 'credentials')
 RESULTS_DIR = os.path.join(ROOT, 'artifacts/release-e2e')
 os.makedirs(RESULTS_DIR, exist_ok=True)
-CLEAN = shutil.mkdtemp(prefix='hs2p-clean-release-')
+CLEAN = tempfile.mkdtemp(prefix='hs2p-clean-release-')
 FAKE_HOME = os.path.join(CLEAN, 'home')
 WORK = os.path.join(CLEAN, 'work')
 HS2BIN_DIR = os.path.join(CLEAN, 'hs2bin')

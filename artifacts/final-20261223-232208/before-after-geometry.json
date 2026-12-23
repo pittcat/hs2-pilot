@@ -1,0 +1,163 @@
+{
+  "source": "独立 Swift AXUIElement 探针 tests/axprobe（不经 Hammerspoon）",
+  "tolerancePt": 2,
+  "sampleRounds": [
+    {
+      "round": 1,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusAfterRestore": 1662
+    },
+    {
+      "round": 2,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusAfterRestore": 1662
+    },
+    {
+      "round": 3,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusAfterRestore": 1662
+    },
+    {
+      "round": 4,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusAfterRestore": 1662
+    },
+    {
+      "round": 5,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusAfterRestore": 1662
+    }
+  ],
+  "all20Summary": {
+    "rounds": 20,
+    "splitExitOk": 20,
+    "restoreExitOk": 20,
+    "dryNoSideEffectCount": 20,
+    "axSplitLe2pt": {
+      "left": 20,
+      "right": 20
+    },
+    "axRestoreLe2pt": {
+      "left": 20,
+      "right": 20
+    },
+    "focusRestoredExact": 20,
+    "splitP50ms": 575.1,
+    "restoreP50ms": 789.5
+  }
+}

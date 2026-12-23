@@ -1,0 +1,154 @@
+{
+  "phaseStatus": {
+    "P0": "pass",
+    "P1": "pass",
+    "P2": "pass",
+    "P3": "pass",
+    "P4": "pass",
+    "P5_automated": "pass",
+    "P5_physical_human_tap_gate": "blocked",
+    "memory_draft_targets": "pass",
+    "release_T16_T17_T18_T21_T23_T24_T25": "pass"
+  },
+  "regressionCounts": {
+    "pass": 24,
+    "blocked": 1,
+    "fail": 0
+  },
+  "memoryChecks": {
+    "idleWithin30MiB": true,
+    "sharedWithin10MiBDelta": true,
+    "finalRoundRSSDriftWithin10MiB": true,
+    "zeroQueryErrors": true,
+    "hs2ConcurrencyAtMost1": true,
+    "singleDaemonProcess": true,
+    "noUnexpectedRestartOrInvalidSample": true
+  },
+  "T01_T25": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "evidence": "单测 TestT01OnlyHS2Selected：同时存在假 hs/hs2 时只选 hs2；PATH 仅有 hs 或显式传 hs 路径均拒绝。证据：go test ./internal/config。"
+    },
+    {
+      "id": "T02",
+      "status": "pass",
+      "evidence": "中文/引号/反斜杠/换行/U+2028/U+2029/JS 注入片段经完整包 echo 原样往返，globalThis.__pilotPwned 未创建。证据：P0 实测与 Node 共享样例。"
+    },
+    {
+      "id": "T03",
+      "status": "pass",
+      "evidence": "ParseOutput 对抗单测覆盖无关日志、错误 ID、附加错误 ID、重复帧、截断 JSON、exit 65/1；真实 console.log 不混入结果。证据：internal/bridge/bridge_test.go。"
+    },
+    {
+      "id": "T04",
+      "status": "blocked",
+      "evidence": "已实测 App 退出与 P4 hs.ipc.stop() 在有限时间非零返回且恢复后正常；撤销用户辅助功能授权（TCC）子项为避免破坏机器授权未执行，标 BLOCKED。证据：P0/P4 记录与人工恢复步骤。"
+    },
+    {
+      "id": "T05",
+      "status": "pass",
+      "evidence": "inspect 凭据 tools/list 不含写工具，直接 SDK CallTool 隐藏 layout 工具被拒，窗口几何前后完全一致。"
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "evidence": "两个真实 CLI 并发对同一对窗口分屏：一方 ok、另一方 CONFLICT，无交叉覆盖。"
+    },
+    {
+      "id": "T07",
+      "status": "pass",
+      "evidence": "同名两窗口 ID 不同且按 ID 切焦读回一致；重复目标 ID/非法比例返回 INVALID_ARGUMENT 且零写入。"
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "evidence": "单测 TestT08SecondWindowClosesAfterFirstAppliedRollsBack：第二步窗口消失后第一步恢复原 frame，报告 restored 明细。"
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "evidence": "分屏后重启 Go 服务，第一次恢复成功，第二次 alreadyRestored=true。"
+    },
+    {
+      "id": "T10",
+      "status": "pass",
+      "evidence": "快照/分屏后手动移动窗口再恢复返回 CONFLICT 且现场坐标不变；拓扑变化单测拒绝。"
+    },
+    {
+      "id": "T11",
+      "status": "pass",
+      "evidence": "单测 TestT11UnknownWriteOutcomeDoesNotBlindRetry：模拟写入已执行但回传丢失，返回 OUTCOME_UNKNOWN 且 applyCalls 不增加，dryRun 零写。"
+    },
+    {
+      "id": "T12",
+      "status": "pass",
+      "evidence": "修改声明副本增加复杂回调重载：索引 diff 报告 hs.ipc.start 签名变化，tools/list 与权限快照前后完全一致。"
+    },
+    {
+      "id": "T13",
+      "status": "pass",
+      "evidence": "纯 TS 类型错误（tsc --noEmit）与坏 JS 均在部署前拒绝；运行时异常与错误 buildId 自动从磁盘恢复并验证；IPC 断开后磁盘恢复+外部重启恢复。"
+    },
+    {
+      "id": "T14",
+      "status": "pass",
+      "evidence": "真实 10 次重载后触发一次 ctrl+alt+shift+p 合成击键（keycodes.map.p=35），仅产生 1 条业务事件，无重复绑定。"
+    },
+    {
+      "id": "T15",
+      "status": "pass",
+      "evidence": "真实 pty.fork 挂载两个 tmux client：AMBIGUOUS_TMUX_CLIENT 且焦点不变；关闭 pane/窗口均失败不乱跳；5 次重放只记 1 次历史。"
+    },
+    {
+      "id": "T16",
+      "status": "pass",
+      "evidence": "发布验收从干净复制二进制启动，真实 MCP 客户端列工具并完成窗口/分屏主流程（见 release/results.json）。"
+    },
+    {
+      "id": "T17",
+      "status": "pass",
+      "evidence": "重复 install/start 单进程；两客户端连接关闭一个后另一个继续；kickstart 重启后重连可用。"
+    },
+    {
+      "id": "T18",
+      "status": "pass",
+      "evidence": "仅发布二进制 + --help 在隔离 HOME 无源码环境完成 doctor/config/service/skill/mcp config 与窗口查询/分屏；Codex 0.180.0 真实客户端亦调用 hs2_health 成功。"
+    },
+    {
+      "id": "T19",
+      "status": "pass",
+      "evidence": "过载队列（16 容量）返回 BUSY，取消排队请求后执行数 0（队列单测）；内存/子进程并发结果见内存章节。"
+    },
+    {
+      "id": "T20",
+      "status": "pass",
+      "evidence": "无令牌/伪令牌 401、伪造 Host/Origin 403、inspect 越权、跨身份快照隔离、help/mcp config/skill 无令牌。"
+    },
+    {
+      "id": "T21",
+      "status": "pass",
+      "evidence": "相同 inspect 凭据下 CLI 与直接 MCP 越权错误码同为 FORBIDDEN，health 核心字段一致；隔离环境执行 help/Skill 示例。"
+    },
+    {
+      "id": "T22",
+      "status": "pass",
+      "evidence": "Go 与 Node 跑同一 protocol/fixtures.json 全部一致；真实 HS2 对未知 op 与错误版本返回 ok:false。"
+    },
+    {
+      "id": "T23",
+      "status": "pass",
+      "evidence": "--check 拒绝篡改产物；修改 TS 源码 bundleId 改变；还原源码重建逐字节复现 bundleId。"
+    },
+    {
+      "id": "T24",
+      "status": "pass",
+      "evidence": "分屏后真实 hs.reload()，Go 守护进程 PID 不变，随后窗口查询与快照恢复成功。"
+    },
+    {
+      "id": "T25",
+      "status": "pass",
+      "evidence": "仅复制二进制到伪 HOME、无源码、PATH 无 Node（只链接 hs2）环境：help/Skill/service/MCP/分屏恢复可用；Node 缺失只阻塞 api index。"
+    }
+  ]
+}
