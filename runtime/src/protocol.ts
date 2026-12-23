@@ -18,6 +18,7 @@ const OPS: Record<string, string[]> = {
   'notify.enqueue': ['item', 'url', 'token'],
   'config.reload': [],
   'dev.status': [],
+  'dev.scenario': ['action', 'params'],
 };
 
 export function checkKeys(obj: Record<string, unknown>, allowed: string[], code: string): void {
@@ -163,6 +164,37 @@ export function validateArgs(op: string, args: Record<string, unknown>): void {
         if ('source' in args) throw new PilotError('INVALID_ARGUMENT', 'source is only allowed for preview open');
       }
       break;
+    case 'dev.scenario': {
+      const act = args.action;
+      if (act !== 'discover' && act !== 'preflight' && act !== 'arrange' && act !== 'act' && act !== 'restore') {
+        throw new PilotError('INVALID_ARGUMENT', 'invalid dev.scenario action');
+      }
+      const hasP = 'params' in args;
+      if (act === 'act' && !hasP) throw new PilotError('INVALID_ARGUMENT', 'params required for dev.scenario act');
+      if (hasP) {
+        if (!isPlainObject(args.params)) throw new PilotError('INVALID_ARGUMENT', 'dev.scenario params must be object');
+        const pm = args.params;
+        if (Object.keys(pm).length > 8) throw new PilotError('INVALID_ARGUMENT', 'dev.scenario params too large');
+        checkKeys(pm, ['scenario', 'runToken', 'subAction', 'windowId'], 'INVALID_ARGUMENT');
+        for (const k of ['scenario', 'runToken']) {
+          if (k in pm && (typeof pm[k] !== 'string' || (pm[k] as string).length === 0 || (pm[k] as string).length > 80)) {
+            throw new PilotError('INVALID_ARGUMENT', 'invalid dev.scenario ' + k);
+          }
+        }
+        if ('subAction' in pm) {
+          const sub = pm.subAction;
+          if (sub !== 'hotkey-direct' && sub !== 'hotkey-physical' && sub !== 'close-test-window' && sub !== 'noop') {
+            throw new PilotError('INVALID_ARGUMENT', 'unsupported dev.scenario subAction');
+          }
+        }
+        if ('windowId' in pm) requireInt(pm.windowId, 'windowId', 1, 2147483647);
+        if (act === 'act' && !('subAction' in pm)) throw new PilotError('INVALID_ARGUMENT', 'subAction required for dev.scenario act');
+        if (pm.subAction === 'close-test-window' && !('windowId' in pm)) {
+          throw new PilotError('INVALID_ARGUMENT', 'windowId required for close-test-window');
+        }
+      }
+      break;
+    }
     case 'notify.enqueue':
       if (!isPlainObject(args.item) || typeof args.url !== 'string' || typeof args.token !== 'string') {
         throw new PilotError('INVALID_ARGUMENT', 'invalid notify arguments');

@@ -44,6 +44,7 @@ var toolScope = map[string]string{
 	"hs2_dev_versions":      ScopeDev,
 	"hs2_dev_rollback":      ScopeDev,
 	"hs2_dev_scaffold":      ScopeDev,
+	"hs2_dev_test":          ScopeDev,
 	"hs2_diagnostics_tail":  ScopeDev,
 	"hs2_notify_history":    ScopeNotify,
 	"hs2_notify_test":       ScopeNotify,

@@ -1,0 +1,60 @@
+npm ci --no-audit --no-fund
+
+added 3 packages in 490ms
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+node tools/build-runtime.mjs
+built bundleId=5b69580447b8521cc6ee89cb5daa943f41444bd8e72779a7161ec2098bd19686 bytes=13361
+go build -trimpath -o hs2-pilot ./cmd/hs2-pilot
+mkdir -p build
+go build -o build/e2ehelper ./tests/e2ehelper
+go build -o build/memrunner ./tests/memrunner
+xcrun swiftc -warnings-as-errors tests/windows/main.swift -o build/testwindows
+xcrun swiftc -warnings-as-errors tests/axprobe/main.swift -o build/axprobe
+python3 tests/run_workflow.py
+{
+  "runId": "workflow-20261224-013328",
+  "counts": {
+    "pass": 5,
+    "fail": 0
+  },
+  "steps": [
+    {
+      "phase": "P2",
+      "exitCode": 0,
+      "status": "pass",
+      "outputDir": "/Users/pittcat/Dev/lua/hs2-pilot/artifacts/workflow-20261224-013328/p2"
+    },
+    {
+      "phase": "P2-preview",
+      "exitCode": 0,
+      "status": "pass",
+      "outputDir": "/Users/pittcat/Dev/lua/hs2-pilot/artifacts/workflow-20261224-013328/p2-preview"
+    },
+    {
+      "phase": "P3",
+      "exitCode": 0,
+      "status": "pass",
+      "outputDir": "/Users/pittcat/Dev/lua/hs2-pilot/artifacts/workflow-20261224-013328/p3"
+    },
+    {
+      "phase": "P4",
+      "exitCode": 0,
+      "status": "pass",
+      "outputDir": "/Users/pittcat/Dev/lua/hs2-pilot/artifacts/workflow-20261224-013328/p4"
+    },
+    {
+      "phase": "P5",
+      "exitCode": 0,
+      "status": "pass",
+      "outputDir": "/Users/pittcat/Dev/lua/hs2-pilot/artifacts/workflow-20261224-013328/p5"
+    }
+  ],
+  "notIncludedInGate": {
+    "systemBannerPhysicalClick": "manual_observation",
+    "attachedTmuxClientSwitch": "not_run (Go unit tests cover multi-client selection)",
+    "neovimLeaderFm": "not_run (Neovim entry belongs to Space-Vim tests)"
+  }
+}

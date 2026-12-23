@@ -98,5 +98,34 @@
     "valid": false,
     "expectCode": "INVALID_ARGUMENT",
     "json": "{\"protocolVersion\":1,\"requestId\":\"req-16\",\"op\":\"preview.bridge\",\"args\":{\"action\":\"exit\",\"uri\":\"file:///tmp/x.html\"}}"
+  },
+  {
+    "name": "valid_dev_scenario_act_noop",
+    "valid": true,
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-ds1\",\"op\":\"dev.scenario\",\"args\":{\"action\":\"act\",\"params\":{\"scenario\":\"hotkey-single-fire\",\"runToken\":\"tok-1\",\"subAction\":\"noop\"}}}"
+  },
+  {
+    "name": "reject_dev_scenario_unknown_action",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-ds2\",\"op\":\"dev.scenario\",\"args\":{\"action\":\"eval\",\"params\":{}}}"
+  },
+  {
+    "name": "reject_dev_scenario_extra_arg",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-ds3\",\"op\":\"dev.scenario\",\"args\":{\"action\":\"act\",\"code\":\"return 1\",\"params\":{\"subAction\":\"noop\"}}}"
+  },
+  {
+    "name": "reject_dev_scenario_bad_subaction",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-ds4\",\"op\":\"dev.scenario\",\"args\":{\"action\":\"act\",\"params\":{\"subAction\":\"shell\"}}}"
+  },
+  {
+    "name": "reject_dev_scenario_close_without_window",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-ds5\",\"op\":\"dev.scenario\",\"args\":{\"action\":\"act\",\"params\":{\"subAction\":\"close-test-window\"}}}"
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "test-mac": {
+    "exit": 0,
+    "elapsedSec": 23
+  },
+  "test-workflow": {
+    "exit": 0,
+    "elapsedSec": 145
+  },
+  "test-memory": {
+    "exit": 0,
+    "elapsedSec": 682
+  },
+  "test-release": {
+    "exit": 0,
+    "elapsedSec": 22
+  }
+}

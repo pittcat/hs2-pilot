@@ -46,11 +46,6 @@ func makeStatus(rt string, seqs []int, opts DiagnosticsOpts) *statusPayload {
 	return &statusPayload{RuntimeID: rt, BuildID: &bid, Ready: true, Stage: "ready", Events: evs}
 }
 
-func jsonInt(n int) string {
-	b, _ := json.Marshal(n)
-	return string(b)
-}
-
 func TestDiagnosticsCursorsFiltersResetAndDropped(t *testing.T) {
 	st := makeStatus("rt-1", []int{10, 11, 12, 13, 14, 15}, DiagnosticsOpts{})
 	// Initial tail limit 3 -> returns seq 13,14,15.

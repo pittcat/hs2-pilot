@@ -1,0 +1,10 @@
+{
+  "idleWithin30MiB": true,
+  "sharedWithin10MiBDelta": true,
+  "finalRoundRSSDriftWithin10MiB": true,
+  "zeroQueryErrors": true,
+  "hs2ConcurrencyAtMost1": true,
+  "singleDaemonProcess": true,
+  "noUnexpectedRestartOrInvalidSample": true,
+  "pass": true
+}

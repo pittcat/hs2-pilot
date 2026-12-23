@@ -107,6 +107,12 @@ func toolSpecs() []toolSpec {
 		{"hs2_dev_scaffold", "Create a new TypeScript file from a named template inside devProjectDir. Never overwrites existing files and rejects path traversal and symlinks. Requires devEnabled=true.", objSchema(map[string]any{
 			"template": map[string]any{"type": "string"}, "target": map[string]any{"type": "string"},
 		}, "template", "target")},
+		{"hs2_dev_test", "Run fixed script development test scenarios with lifecycle, standard assertions, readback, restore and verdict (pass/fail/blocked/inconclusive). suite=unit runs pure Node node:test in fixed <devProjectDir>/test without touching live HS2; suite=integration runs allowlisted scenarios only (never caller code). CLI exits 0 only on pass (except --list).", objSchema(map[string]any{
+			"suite":    map[string]any{"type": "string", "enum": []string{"unit", "integration"}},
+			"scenario": map[string]any{"type": "string"}, "repeat": map[string]any{"type": "integer", "minimum": 1, "maximum": 10},
+			"stopOnFailure": map[string]any{"type": "boolean"}, "traceId": map[string]any{"type": "string"},
+			"list": map[string]any{"type": "boolean"}, "triggerSource": map[string]any{"type": "string", "enum": []string{"direct", "physical"}},
+		})},
 		{"hs2_notify_history", "Query local Agent notification history (works without notification permission).", objSchema(map[string]any{
 			"limit": intSchema,
 		})},

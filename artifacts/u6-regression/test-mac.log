@@ -1,0 +1,91 @@
+npm ci --no-audit --no-fund
+
+added 3 packages in 492ms
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+node tools/build-runtime.mjs
+built bundleId=5b69580447b8521cc6ee89cb5daa943f41444bd8e72779a7161ec2098bd19686 bytes=13361
+go build -trimpath -o hs2-pilot ./cmd/hs2-pilot
+mkdir -p build
+go build -o build/e2ehelper ./tests/e2ehelper
+go build -o build/memrunner ./tests/memrunner
+xcrun swiftc -warnings-as-errors tests/windows/main.swift -o build/testwindows
+xcrun swiftc -warnings-as-errors tests/axprobe/main.swift -o build/axprobe
+python3 tests/p0_probe.py artifacts/test-mac-p0
+{
+  "groups": {
+    "empty_expression": {
+      "bytes": 32,
+      "count": 100,
+      "errors": 0,
+      "p50_ms": 8.294,
+      "p95_ms": 11.925,
+      "min_ms": 7.16,
+      "max_ms": 14.545
+    },
+    "minimal_ts_probe": {
+      "bytes": 45,
+      "count": 100,
+      "errors": 0,
+      "p50_ms": 8.475,
+      "p95_ms": 15.041,
+      "min_ms": 7.326,
+      "max_ms": 16.936
+    },
+    "full_bundle_readonly": {
+      "bytes": 13660,
+      "count": 100,
+      "errors": 0,
+      "p50_ms": 8.564,
+      "p95_ms": 10.85,
+      "min_ms": 7.697,
+      "max_ms": 12.815
+    }
+  },
+  "consecutive42": 30,
+  "t02Roundtrip": true,
+  "injectionMarkerType": "\"undefined\"",
+  "exceptionsExitCode": 65,
+  "unknownOpRejected": true,
+  "versionMismatchRejected": true,
+  "appOfflineProbe": {
+    "exit": 1,
+    "ms": 10.443,
+    "nonZero": true
+  },
+  "reopenedIPC": true,
+  "afterReloadOK": true,
+  "leftoverGlobals": "[]",
+  "pass": true
+}
+python3 tests/p1_e2e.py artifacts/test-mac-p1
+{
+  "sameNameWindows": {
+    "count": 2,
+    "distinct": 2
+  },
+  "focusRoundtripOK": true,
+  "inspectNoTitle": true,
+  "mcp100AndTwoClients": {
+    "concurrentErrors": 0,
+    "errSamples": [],
+    "errors": 0,
+    "ok": true,
+    "p50ms": 73.475,
+    "p95ms": 93.428,
+    "persistentClients": 2,
+    "sequentialCalls": 100
+  },
+  "hiddenToolRejected": true,
+  "titlesForbiddenOnInspect": true,
+  "httpSecurity": {
+    "none": 401,
+    "bad": 401,
+    "host": 403,
+    "origin": 403
+  },
+  "doctorOK": true,
+  "pass": true
+}

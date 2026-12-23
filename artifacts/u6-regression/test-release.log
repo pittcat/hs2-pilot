@@ -1,0 +1,86 @@
+npm ci --no-audit --no-fund
+
+added 3 packages in 596ms
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+node tools/build-runtime.mjs
+built bundleId=5b69580447b8521cc6ee89cb5daa943f41444bd8e72779a7161ec2098bd19686 bytes=13361
+go build -trimpath -o hs2-pilot ./cmd/hs2-pilot
+mkdir -p build
+go build -o build/e2ehelper ./tests/e2ehelper
+go build -o build/memrunner ./tests/memrunner
+xcrun swiftc -warnings-as-errors tests/windows/main.swift -o build/testwindows
+xcrun swiftc -warnings-as-errors tests/axprobe/main.swift -o build/axprobe
+python3 tests/release_e2e.py
+{
+  "checks": {
+    "T23_artifacts": {
+      "baselineCheckOK": true,
+      "tamperedRejected": true,
+      "restoredCheckOK": true,
+      "sourceChangeChangedBundleId": true,
+      "rebuildReproducible": true
+    },
+    "T18_helpOfflineExact": true,
+    "T18_doctorBeforeInstall": {
+      "exit": 1,
+      "codes": [
+        "CONFIG_MISSING",
+        "OK",
+        "SERVICE_OFFLINE"
+      ]
+    },
+    "configPrivateModes": {
+      "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-clean-release-u1bgu0wm/home/Library/Application Support/hs2-pilot": "0o700",
+      "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-clean-release-u1bgu0wm/home/Library/Application Support/hs2-pilot/config.json": "0o600"
+    },
+    "T25_cleanBinaryNoNode": {
+      "windowCount": 3,
+      "layoutWorkflow": {
+        "splitOk": true,
+        "restoreStatus": "restored",
+        "secondAlreadyRestored": true
+      },
+      "serviceUninstalledKeptConfigSnapshots": true
+    },
+    "skillExport": {
+      "contentNonEmpty": true,
+      "modifiedRejectedPreserved": true
+    },
+    "mcpConfigAndRealClient": {
+      "url": "http://127.0.0.1:17321/mcp",
+      "envName": "HS2_PILOT_TOKEN",
+      "noTokenInOutput": true,
+      "mcpHealthOK": true
+    },
+    "T21_parity": {
+      "cliCode": "FORBIDDEN",
+      "mcpCode": "FORBIDDEN",
+      "sameForbiddenCode": true,
+      "healthBundleMatch": true,
+      "healthHs2PathMatch": true
+    },
+    "apiToolchainMissingIsolated": {
+      "apiIndexExit": 1,
+      "code": "TOOLS_NOT_FOUND",
+      "windowListStillWorks": true
+    },
+    "T24_reloadHS2WithoutDaemonRestart": {
+      "restoreExit": 0,
+      "restoreStatus": "restored",
+      "daemonPidUnchanged": true
+    },
+    "T17_multiClientLifecycle": {
+      "ok": true,
+      "reconnectErr": "<nil>",
+      "s2AfterPeerCloseOK": true,
+      "s3CallErr": "<nil>",
+      "processCountAfterRepeatInstall": 1,
+      "uninstallDone": true
+    }
+  },
+  "mainServiceRestored": true,
+  "pass": true
+}

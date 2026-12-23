@@ -299,6 +299,16 @@ func (c *cliCtx) cmdDev(args []string) int {
 		if mapData, merr := os.ReadFile(candidate + ".map"); merr == nil {
 			_ = config.AtomicWrite(filepath.Join(*testDir, "bundle.js.map"), mapData, 0600)
 		}
+		unitDir := filepath.Join(*projDir, "test")
+		if uerr := config.EnsurePrivateDir(unitDir); uerr != nil {
+			return c.output(nil, uerr)
+		}
+		unitFile := filepath.Join(unitDir, "split-math.test.mjs")
+		if _, statErr := os.Stat(unitFile); os.IsNotExist(statErr) {
+			if werr := config.AtomicWrite(unitFile, []byte(devcfg.StarterUnitTestJS), 0600); werr != nil {
+				return c.output(nil, werr)
+			}
+		}
 		return c.output(map[string]any{
 			"ok": true, "initPath": initPath, "activeBundle": filepath.Join(*testDir, "bundle.js"),
 			"candidatePath": candidate, "entry": devcfg.DefaultDevEntry, "buildId": buildID, "devTokenFile": config.TokenFilePath(c.dir, "dev"),
@@ -445,6 +455,48 @@ func (c *cliCtx) cmdDev(args []string) int {
 			return c.output(nil, protocol.E("INVALID_ARGUMENT", "dev scaffold requires --template <name> and --target <relative.ts>", "see dev --help"))
 		}
 		return c.output(c.callTool("hs2_dev_scaffold", map[string]any{"template": *tpl, "target": *target}, "dev"))
+	case "test":
+		fs := newFlagSet("dev test")
+		suite := fs.String("suite", "integration", "")
+		scenario := fs.String("scenario", "", "")
+		repeat := fs.Int("repeat", 1, "")
+		stopOnFailure := fs.Bool("stop-on-failure", true, "")
+		traceID := fs.String("trace-id", "", "")
+		list := fs.Bool("list", false, "")
+		trigSrc := fs.String("trigger-source", "", "")
+		if err := fs.Parse(args[1:]); err != nil || fs.NArg() > 0 {
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "invalid dev test flags", "see dev --help"))
+		}
+		if (*suite != "unit" && *suite != "integration") || *repeat < 1 || *repeat > 10 || (*trigSrc != "" && *trigSrc != "direct" && *trigSrc != "physical") {
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "suite must be unit|integration, repeat in [1,10], trigger-source direct|physical", "see dev --help"))
+		}
+		m := map[string]any{"suite": *suite, "repeat": *repeat, "stopOnFailure": *stopOnFailure}
+		if *scenario != "" {
+			m["scenario"] = *scenario
+		}
+		if *traceID != "" {
+			m["traceId"] = *traceID
+		}
+		if *list {
+			m["list"] = true
+		}
+		if *trigSrc != "" {
+			m["triggerSource"] = *trigSrc
+		}
+		data, err := c.callTool("hs2_dev_test", m, "dev")
+		if err != nil {
+			return c.output(nil, err)
+		}
+		enc := json.NewEncoder(c.stdout)
+		enc.SetIndent("", "  ")
+		_ = enc.Encode(data)
+		if *list {
+			return 0
+		}
+		if v, ok := data["verdict"].(string); ok && v == "pass" {
+			return 0
+		}
+		return 1
 	}
 	return c.output(nil, protocol.E("INVALID_ARGUMENT", "unknown dev subcommand", ""))
 }

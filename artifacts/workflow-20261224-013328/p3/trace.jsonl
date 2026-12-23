@@ -1,0 +1,42 @@
+{"args": ["api", "search", "hs.window.allWindows", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.window.allWindows"], "exit": 0}
+{"args": ["api", "search", "hs.window.forID", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.window.forID"], "exit": 0}
+{"args": ["api", "search", "hs.window.focusedWindow", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.window.focusedWindow"], "exit": 0}
+{"args": ["api", "search", "HSWindow.moveAndResize", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "HSWindow.moveAndResize"], "exit": 0}
+{"args": ["api", "search", "HSWindow.focus", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "HSWindow.focus"], "exit": 0}
+{"args": ["api", "search", "hs.screen.all", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.screen.all"], "exit": 0}
+{"args": ["api", "search", "hs.screen.main", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.screen.main"], "exit": 0}
+{"args": ["api", "search", "hs.screen.spacesAvailable", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.screen.spacesAvailable"], "exit": 0}
+{"args": ["api", "search", "hs.ipc.start", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.ipc.start"], "exit": 0}
+{"args": ["api", "search", "hs.ipc.isListening", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.ipc.isListening"], "exit": 0}
+{"args": ["api", "search", "hs.notify.show", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.notify.show"], "exit": 0}
+{"args": ["api", "search", "hs.notify.create", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.notify.create"], "exit": 0}
+{"args": ["api", "search", "hs.hotkey.bind", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.hotkey.bind"], "exit": 0}
+{"args": ["api", "search", "hs.hotkey.assignable", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.hotkey.assignable"], "exit": 0}
+{"args": ["api", "search", "hs.permissions.checkAccessibility", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.permissions.checkAccessibility"], "exit": 0}
+{"args": ["api", "search", "hs.fs.exists", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.fs.exists"], "exit": 0}
+{"args": ["api", "search", "hs.timer.doAfter", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.timer.doAfter"], "exit": 0}
+{"args": ["api", "search", "HSWindow.toJSON", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "HSWindow.toJSON"], "exit": 0}
+{"args": ["api", "search", "HSScreen.toJSON", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "HSScreen.toJSON"], "exit": 0}
+{"args": ["api", "search", "hs.reload", "--limit", "5"], "exit": 0}
+{"args": ["api", "inspect", "hs.reload"], "exit": 0}
+{"args": ["api", "inspect", "start"], "exit": 0}
+{"args": ["api", "inspect", "hs.definitelyMissingSymbolXYZ123"], "exit": 0}

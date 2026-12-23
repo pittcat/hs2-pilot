@@ -1,0 +1,84 @@
+{
+  "arch": "darwin/arm64",
+  "finalIdleRSSMiB": 23.03,
+  "idle": {
+    "durationSec": 300,
+    "first1MinMedianMiB": 22.25,
+    "hs2ChildrenPeakDuringIdle": 0,
+    "last1MinMedianMiB": 22.28,
+    "serviceProcCount": 1,
+    "targetLe30MiB": true
+  },
+  "phase": "all",
+  "sampleTool": "macOS /bin/ps RSS (KiB), PID verified against service.lock on every sample",
+  "servicePid": 42124,
+  "shared": [
+    {
+      "clients": 1,
+      "deltaTargetLe10MiB": true,
+      "deltaVsIdleMiB": 0,
+      "medianRSSMiB": 22.28,
+      "sampleSec": 60,
+      "serviceProcCount": 1
+    },
+    {
+      "clients": 5,
+      "deltaTargetLe10MiB": true,
+      "deltaVsIdleMiB": 0.02,
+      "medianRSSMiB": 22.3,
+      "sampleSec": 60,
+      "serviceProcCount": 1
+    },
+    {
+      "clients": 10,
+      "deltaTargetLe10MiB": true,
+      "deltaVsIdleMiB": 0.09,
+      "medianRSSMiB": 22.38,
+      "sampleSec": 60,
+      "serviceProcCount": 1
+    }
+  ],
+  "sustainedRounds": [
+    {
+      "deltaVsInitialIdleMiB": 0.5,
+      "deltaVsPrevRoundMiB": 0.5,
+      "errors": 0,
+      "hs2ChildPeakConcurrent": 1,
+      "p50ms": 393.36,
+      "p95ms": 433.94,
+      "postRoundIdleMedianMiB": 22.78,
+      "round": 1,
+      "roundIdleSec": 20,
+      "servicePeakRSSMiB": 22.78,
+      "totalQueries": 1000
+    },
+    {
+      "deltaVsInitialIdleMiB": 0.66,
+      "deltaVsPrevRoundMiB": 0.16,
+      "errors": 0,
+      "hs2ChildPeakConcurrent": 1,
+      "p50ms": 392.66,
+      "p95ms": 429.85,
+      "postRoundIdleMedianMiB": 22.94,
+      "round": 2,
+      "roundIdleSec": 20,
+      "servicePeakRSSMiB": 22.94,
+      "totalQueries": 1000
+    },
+    {
+      "deltaVsInitialIdleMiB": 0.75,
+      "deltaVsPrevRoundMiB": 0.09,
+      "errors": 0,
+      "hs2ChildPeakConcurrent": 1,
+      "p50ms": 391.5,
+      "p95ms": 431.16,
+      "postRoundIdleMedianMiB": 23.03,
+      "round": 3,
+      "roundIdleSec": 20,
+      "servicePeakRSSMiB": 23.03,
+      "totalQueries": 1000
+    }
+  ],
+  "unexpectedRestarts": 0,
+  "valid": true
+}

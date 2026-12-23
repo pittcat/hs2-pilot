@@ -4,7 +4,7 @@ NODE ?= node
 PYTHON ?= python3
 BIN ?= hs2-pilot
 
-.PHONY: all runtime e2e-helpers check build test test-mac test-workflow test-memory test-release clean
+.PHONY: all runtime e2e-helpers check build test test-mac test-workflow test-memory test-release test-script-dev clean
 
 all: build
 
@@ -47,6 +47,10 @@ test-memory: build e2e-helpers
 # Only the final binary is exercised for T18, T21 and T25 in a clean environment without Node/source.
 test-release: build e2e-helpers
 	$(PYTHON) tests/release_e2e.py
+
+# Real HS2 script-dev loop acceptance: build/diagnostics/inventory/events/rollback/scenarios/soak/cancel/cleanup (writes artifacts/script-dev/).
+test-script-dev: build e2e-helpers
+	$(PYTHON) tests/script_dev_e2e.py artifacts/script-dev-release
 
 clean:
 	rm -rf build hs2-pilot

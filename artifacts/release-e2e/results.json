@@ -17,11 +17,11 @@
       ]
     },
     "configPrivateModes": {
-      "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-clean-release-a5jf2hns/home/Library/Application Support/hs2-pilot": "0o700",
-      "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-clean-release-a5jf2hns/home/Library/Application Support/hs2-pilot/config.json": "0o600"
+      "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-clean-release-u1bgu0wm/home/Library/Application Support/hs2-pilot": "0o700",
+      "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-clean-release-u1bgu0wm/home/Library/Application Support/hs2-pilot/config.json": "0o600"
     },
     "T25_cleanBinaryNoNode": {
-      "windowCount": 9,
+      "windowCount": 3,
       "layoutWorkflow": {
         "splitOk": true,
         "restoreStatus": "restored",

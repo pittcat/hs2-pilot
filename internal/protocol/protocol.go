@@ -42,6 +42,7 @@ var opFields = map[string][]string{
 	"preview.bridge":      {"action", "uri", "source"},
 	"config.reload":       {},
 	"dev.status":          {},
+	"dev.scenario":        {"action", "params"},
 	"notify.enqueue":      {"item", "url", "token"},
 }
 
@@ -311,6 +312,57 @@ func validateArgs(op string, a map[string]any) error {
 			}
 			if _, ok := a["source"]; ok {
 				return E("INVALID_ARGUMENT", "source is only allowed for preview open", "")
+			}
+		}
+	case "dev.scenario":
+		act, _ := a["action"].(string)
+		switch act {
+		case "discover", "preflight", "arrange", "act", "restore":
+		default:
+			return E("INVALID_ARGUMENT", "invalid dev.scenario action", "")
+		}
+		pv, hasP := a["params"]
+		if act == "act" && !hasP {
+			return E("INVALID_ARGUMENT", "params required for dev.scenario act", "")
+		}
+		if hasP {
+			pm, ok := pv.(map[string]any)
+			if !ok || len(pm) > 8 {
+				return E("INVALID_ARGUMENT", "dev.scenario params must be a small object", "")
+			}
+			for k, v := range pm {
+				switch k {
+				case "scenario", "runToken":
+					s, ok := v.(string)
+					if !ok || len(s) == 0 || len(s) > 80 {
+						return E("INVALID_ARGUMENT", "dev.scenario "+k+" must be 1..80 char string", "")
+					}
+				case "subAction":
+					s, ok := v.(string)
+					if !ok {
+						return E("INVALID_ARGUMENT", "subAction must be string", "")
+					}
+					switch s {
+					case "hotkey-direct", "hotkey-physical", "close-test-window", "noop":
+					default:
+						return E("INVALID_ARGUMENT", "unsupported dev.scenario subAction", "")
+					}
+				case "windowId":
+					if _, err := intNumber(v, "windowId", 1, 2147483647); err != nil {
+						return err
+					}
+				default:
+					return E("INVALID_ARGUMENT", "unknown dev.scenario params field: "+k, "")
+				}
+			}
+			sub, _ := pm["subAction"].(string)
+			if act == "act" && sub == "" {
+				return E("INVALID_ARGUMENT", "subAction is required for dev.scenario act", "")
+			}
+			if sub == "close-test-window" {
+				if _, ok := pm["windowId"]; !ok {
+					return E("INVALID_ARGUMENT", "windowId is required for close-test-window", "")
+				}
 			}
 		}
 	case "notify.enqueue":

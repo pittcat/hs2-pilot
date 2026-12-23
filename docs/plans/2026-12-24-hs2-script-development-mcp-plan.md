@@ -1,11 +1,11 @@
 ---
 title: HS2 脚本开发 MCP 闭环计划
 type: feature
-status: proposed
+status: completed
 date: 2026-12-24
 baseline: hammerspoon2-mcp-development-plan.md (P0–P5)
 target: v0.4
-execution: later
+execution: completed
 ---
 
 # HS2 脚本开发 MCP 闭环计划
@@ -21,7 +21,7 @@ execution: later
      → 读取事件与错误 → 核对运行状态 → 继续修改或回滚
 ```
 
-本计划只描述后续开发工作，不代表相关功能已经实现。
+本计划各单元（U1–U6）均已实现并完成验收；真实 HS2 硬门槛证据见 `artifacts/script-dev-v04-full3/script-dev/results.json`（36/36 pass），回归退出码见 `artifacts/u6-regression/exit-codes.json`。
 
 ### 1.2 当前基线
 

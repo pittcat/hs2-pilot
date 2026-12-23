@@ -41,22 +41,24 @@ type Manager struct {
 	obsOrder    []string
 	lastTraceID string
 	lastTest    map[string]any
+	Hooks       *TestHooks
 }
 
 type statusPayload struct {
-	RuntimeID    string           `json:"runtimeId"`
-	BuildID      *string          `json:"buildId"`
-	Ready        bool             `json:"ready"`
-	Listeners    int              `json:"listeners"`
-	Stage        string           `json:"stage"`
-	TS           int64            `json:"ts"`
-	Events       []map[string]any `json:"events"`
-	Dropped      int              `json:"dropped"`
-	Traces       []map[string]any `json:"traces"`
-	Resources    []map[string]any `json:"resources"`
-	BizEvents    []map[string]any `json:"bizEvents"`
-	BizDropped   int              `json:"bizDropped"`
-	Capabilities map[string]any   `json:"capabilities"`
+	RuntimeID       string           `json:"runtimeId"`
+	BuildID         *string          `json:"buildId"`
+	Ready           bool             `json:"ready"`
+	Listeners       int              `json:"listeners"`
+	Stage           string           `json:"stage"`
+	TS              int64            `json:"ts"`
+	Events          []map[string]any `json:"events"`
+	ScenarioCatalog []map[string]any `json:"scenarioCatalog"`
+	Dropped         int              `json:"dropped"`
+	Traces          []map[string]any `json:"traces"`
+	Resources       []map[string]any `json:"resources"`
+	BizEvents       []map[string]any `json:"bizEvents"`
+	BizDropped      int              `json:"bizDropped"`
+	Capabilities    map[string]any   `json:"capabilities"`
 }
 
 type DiagnosticsOpts struct {

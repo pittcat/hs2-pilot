@@ -1,0 +1,744 @@
+{
+  "startedAt": 1798047208.492488,
+  "nonce": "hs2p17980472087897",
+  "targets": {
+    "leftId": 4376,
+    "leftPid": 57901,
+    "rightId": 4377,
+    "rightPid": 37925
+  },
+  "candidateCacheOriginalUsed": true,
+  "snapshotFileMode": "0o600",
+  "pendingStatusAfterAppend": "saved",
+  "axBaselineCount": 2,
+  "T09_restartThenRestoreTwice": {
+    "first": {
+      "alreadyRestored": false,
+      "focusRestored": true,
+      "ok": true,
+      "requestId": "mcp_516e0f1d97254b90",
+      "restored": [
+        4376,
+        4377
+      ],
+      "skipped": [],
+      "snapshotId": "snp_b237c8d984b6e455",
+      "status": "restored"
+    },
+    "secondAlready": true
+  },
+  "T10_manualMoveConflict": {
+    "exitCode": 1,
+    "code": "CONFLICT",
+    "scenePreserved": true
+  },
+  "T06_concurrentSplit": {
+    "aCode": "ok",
+    "bCode": "CONFLICT"
+  },
+  "thirdWindowFrameDiffCount": {
+    "missingCount": 0,
+    "addedCount": 0
+  },
+  "summary": {
+    "rounds": 20,
+    "splitExitOk": 20,
+    "restoreExitOk": 20,
+    "dryNoSideEffectCount": 20,
+    "axSplitLe2pt": {
+      "left": 20,
+      "right": 20
+    },
+    "axRestoreLe2pt": {
+      "left": 20,
+      "right": 20
+    },
+    "focusRestoredExact": 20,
+    "splitP50ms": 542.9,
+    "restoreP50ms": 744.4
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 2,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 3,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 4,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 5,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 6,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 7,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 8,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 9,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 10,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 11,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 12,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 13,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 14,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 15,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 16,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 17,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 18,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 19,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    },
+    {
+      "round": 20,
+      "splitExit": 0,
+      "splitCode": null,
+      "restoreExit": 0,
+      "dryReady": true,
+      "dryNoSideEffect": true,
+      "axLeftDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightDiffOnSplit": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axLeftRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "axRightRestoreDiff": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "focusExpectedOriginal": 4377,
+      "focusAfterRestore": 4377
+    }
+  ],
+  "finishedAt": 1798047263.922539,
+  "pass": true
+}

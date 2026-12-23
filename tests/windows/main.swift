@@ -13,6 +13,7 @@ for w in [w1, w2] {
     w.contentView = NSView(frame: NSRect(x: 0, y: 0, width: 760, height: 480))
 }
 w1.makeKeyAndOrderFront(nil)
-w2.orderFront(nil)
+w1.orderFrontRegardless()
+w2.orderFrontRegardless()
 app.activate(ignoringOtherApps: true)
 app.run()

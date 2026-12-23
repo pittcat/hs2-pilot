@@ -2,13 +2,17 @@
   "name": "application-watcher",
   "title": "Application launch watcher",
   "purpose": "Observe application launch events via hs.application.on('didLaunch') and record them as bounded SDK resource events.",
-  "apis": ["hs.application.on", "hs.application.off"],
+  "apis": [
+    "hs.application.on",
+    "hs.application.off"
+  ],
   "registration": "Registers watcher resource id 'app-launch-watcher' with a stop handle whose stop() calls hs.application.off('didLaunch', listener).",
   "cleanup": "Exported stop() or sdk.stop() invokes hs.application.off('didLaunch', listener) so the listener is removed cleanly.",
   "verify": [
     "Build and reload template entry; check hs2_runtime_inventory shows counts.watcher == 1 and id app-launch-watcher.",
     "Launch a test app (or run fixed scenario) and verify business events of type watcher arrive on hs2_event_tail cursor stream.",
-    "Call exported stop() and verify active becomes false and subsequent launches produce no new watcher events."
+    "Call exported stop() and verify active becomes false and subsequent launches produce no new watcher events.",
+    "Static verification: make runtime tsc template check plus TestTemplatesBuildWithSharedBuilder full bundle build"
   ],
-  "scenario": "application-watcher-event"
+  "scenario": null
 }

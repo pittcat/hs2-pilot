@@ -4,28 +4,28 @@
       "bytes": 32,
       "count": 100,
       "errors": 0,
-      "p50_ms": 8.604,
-      "p95_ms": 12.07,
-      "min_ms": 7.649,
-      "max_ms": 17.007
+      "p50_ms": 8.294,
+      "p95_ms": 11.925,
+      "min_ms": 7.16,
+      "max_ms": 14.545
     },
     "minimal_ts_probe": {
       "bytes": 45,
       "count": 100,
       "errors": 0,
-      "p50_ms": 8.641,
-      "p95_ms": 13.997,
-      "min_ms": 7.603,
-      "max_ms": 24.102
+      "p50_ms": 8.475,
+      "p95_ms": 15.041,
+      "min_ms": 7.326,
+      "max_ms": 16.936
     },
     "full_bundle_readonly": {
-      "bytes": 11215,
+      "bytes": 13660,
       "count": 100,
       "errors": 0,
-      "p50_ms": 8.83,
-      "p95_ms": 11.732,
-      "min_ms": 7.703,
-      "max_ms": 15.898
+      "p50_ms": 8.564,
+      "p95_ms": 10.85,
+      "min_ms": 7.697,
+      "max_ms": 12.815
     }
   },
   "consecutive42": 30,
@@ -36,7 +36,7 @@
   "versionMismatchRejected": true,
   "appOfflineProbe": {
     "exit": 1,
-    "ms": 7.561,
+    "ms": 10.443,
     "nonZero": true
   },
   "reopenedIPC": true,

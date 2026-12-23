@@ -2,13 +2,17 @@
   "name": "timer",
   "title": "Repeating timer heartbeat",
   "purpose": "Run a repeating interval timer via hs.timer.doEvery and track its trigger count and lastTriggeredAt via the SDK.",
-  "apis": ["hs.timer.doEvery", "HSTimer.stop"],
+  "apis": [
+    "hs.timer.doEvery",
+    "HSTimer.stop"
+  ],
   "registration": "Registers timer resource id 'heartbeat-timer' with the HSTimer handle (stop() cleanup).",
   "cleanup": "stop() calls SDK stopResources which invokes HSTimer.stop() and marks resource inactive; wrapCallback captures callback errors.",
   "verify": [
     "Build and reload entry; confirm inventory shows counts.timer == 1.",
     "After a bounded poll of hs2_runtime_inventory (no fixed blind sleep pass), verify triggerCount increases and lastTriggeredAt advances.",
-    "Run stop() (or reload) and confirm timer stops producing semantic events."
+    "Run stop() (or reload) and confirm timer stops producing semantic events.",
+    "Static verification: make runtime tsc template check plus TestTemplatesBuildWithSharedBuilder full bundle build"
   ],
-  "scenario": "timer-increments"
+  "scenario": null
 }

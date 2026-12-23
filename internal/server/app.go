@@ -43,6 +43,7 @@ type DevController interface {
 	Events(ctx context.Context, opts devcfg.EventOpts) (map[string]any, error)
 	Versions(ctx context.Context) (map[string]any, error)
 	Rollback(ctx context.Context, buildID string) (map[string]any, error)
+	Test(ctx context.Context, opts devcfg.TestOpts) (map[string]any, error)
 }
 
 type App struct {
@@ -449,6 +450,38 @@ func (a *App) runToolInner(ctx context.Context, p policy.Principal, name string,
 			return nil, protocol.E("INVALID_ARGUMENT", "template and target are required", "")
 		}
 		return devcfg.ScaffoldTarget(a.Config, in.Template, in.Target)
+	case "hs2_dev_test":
+		if !a.Config.DevEnabled || a.Dev == nil {
+			return nil, protocol.E("DEV_DISABLED", "dev test requires devEnabled=true and configured dev test directory", "set devEnabled=true and restart service")
+		}
+		var in struct {
+			Suite         string `json:"suite"`
+			Scenario      string `json:"scenario"`
+			Repeat        int    `json:"repeat"`
+			StopOnFailure *bool  `json:"stopOnFailure"`
+			TraceID       string `json:"traceId"`
+			List          bool   `json:"list"`
+			TriggerSource string `json:"triggerSource"`
+		}
+		if err := decodeArgs(raw, &in); err != nil {
+			return nil, err
+		}
+		if in.Suite != "" && in.Suite != "unit" && in.Suite != "integration" {
+			return nil, protocol.E("INVALID_ARGUMENT", "suite must be unit or integration", "")
+		}
+		if in.Repeat < 0 || in.Repeat > 10 {
+			return nil, protocol.E("INVALID_ARGUMENT", "repeat must be in [1,10]", "")
+		}
+		if in.TriggerSource != "" && in.TriggerSource != "direct" && in.TriggerSource != "physical" {
+			return nil, protocol.E("INVALID_ARGUMENT", "triggerSource must be direct or physical", "")
+		}
+		if strings.ContainsAny(in.TraceID, "\r\n\t ") || len(in.TraceID) > 100 {
+			return nil, protocol.E("INVALID_ARGUMENT", "traceId has invalid format", "")
+		}
+		return a.Dev.Test(ctx, devcfg.TestOpts{
+			Suite: in.Suite, Scenario: in.Scenario, Repeat: in.Repeat, StopOnFailure: in.StopOnFailure,
+			TraceID: in.TraceID, List: in.List, TriggerSource: in.TriggerSource, Scopes: p.Scopes,
+		})
 	case "hs2_notify_history":
 		if a.Notify == nil {
 			return map[string]any{"items": []any{}, "count": 0}, nil

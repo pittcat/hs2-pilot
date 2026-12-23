@@ -185,6 +185,23 @@ func subHelp(group string) string {
   hs2-pilot dev scaffold --template <name> --target <相对.ts> [--json]   # hs2_dev_scaffold（dev scope + devEnabled=true）
       只允许在 devProjectDir 内创建新的 .ts 文件（可用子目录如 src/focus.ts，不存在子目录自动以 0700 创建）；拒绝覆盖已有文件（SCAFFOLD_TARGET_EXISTS）、
       路径穿越（..、绝对路径，INVALID_ARGUMENT）与任何路径组件符号链接。不自动构建或重载；输出 next 步骤命令。
+  hs2-pilot dev test --list [--json]   # 列出固定场景、四层测试说明、生命周期阶段；来自 dev scope + devEnabled=true
+  hs2-pilot dev test --suite unit [--json]
+      运行固定目录 <devProjectDir>/test 内的纯逻辑 Node 内置 node:test（node --test，固定目录发现，MCP/CLI 不能指定测试文件或命令）。
+      不访问真实 HS2（报告 layer="unit"、accessesRealHS2=false），不计入 GUI 验收。目录缺失/无测试文件为 blocked。
+  hs2-pilot dev test --suite integration --scenario <name> [--repeat 10] [--stop-on-failure=true] [--trigger-source direct|physical] [--trace-id <ID>] [--json]
+      只运行测试包 allowlist 中的固定场景（默认 repeat=1，1–10，stopOnFailure=true）。不接受调用方脚本、命令或回调。
+      固定场景：build-error-no-deploy（构建错误不部署）、init-error-recovery（初始化异常恢复）、hotkey-single-fire（热键单次触发）、
+      reload-no-duplicate-resources（连续重载无重复资源）、app-focus（应用/窗口聚焦）、window-split（双窗口分屏）、layout-restore（布局恢复）、
+      target-window-closed（目标窗口关闭）、version-rollback（手动版本回滚）、unknown-write-readback（未知写结果读回）。
+      窗口类场景只操作测试自建的 build/testwindows 窗口并在 restore 清理，不碰用户窗口；移动窗口场景额外要求调用方具备 layout scope（缺 scope 判 blocked 而非执行）。
+      生命周期：discover → preflight → arrange → act → wait/readback → assert → restore（stages 记录实际执行阶段）。
+      标准断言：eventCount、eventOrder、noDiagnostic、inventoryCount、focusedWindow、windowFrame（含容差与屏幕 UUID）、applicationState、versionLoaded、unchangedState、restoredState；支持有界 eventually 轮询。
+      --trigger-source direct 为直接调用测试热键回调（事件 source=direct），physical 发送真实物理按键事件（source=physical），证据绝不混淆两者。
+      verdict：pass（所有业务断言与恢复通过）、fail（确定性断言或恢复失败；任一轮 fail 整体即 fail）、blocked（前置能力/权限缺失未执行，列缺失条件）、
+      inconclusive（写结果未知、取消、单场景硬超时或证据不完整）。取消/超时仍用全新有界后台 context 执行 restore，不遗留后台写动作。
+      报告含 runId、traceId（各轮 evidence 另有 attemptTraceId）、buildId、layer、每轮 verdict/assertions/restore/stateReadback，以及 debugBundle="diagnostics/<runId>"（结束自动导出脱敏证据包）。
+      退出码：仅整体 verdict=="pass" 或 --list 成功时退出 0；参数错误（INVALID_ARGUMENT）退出 2；fail/blocked/inconclusive 均退出 1 且 JSON 保留原始 verdict。
 `
 	case "notify":
 		return `hs2-pilot notify — P5 本地 Agent 通知与常驻回调模块

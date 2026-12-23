@@ -1,0 +1,181 @@
+{"cmd": ["window", "list"], "exit": 0, "ms": 180.0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 58.4, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 66.1, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 110.6, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 145.4, "code": null, "ok": true}
+{"cmd": ["layout", "save", "--window-ids", "4376"], "exit": 0, "ms": 125.4, "code": null, "ok": true}
+{"cmd": ["layout", "save", "--window-ids", "4377", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 181.6, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 538.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 67.0, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 74.1, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 53.7, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 734.6, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 66.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 66.4, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 48.1, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 562.8, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 75.5, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 72.6, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 62.7, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 734.4, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 66.8, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 73.4, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 47.4, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 514.2, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 75.2, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 70.9, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 58.6, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 754.6, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 74.7, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 68.5, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 45.3, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 529.7, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 79.4, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 76.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 67.2, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 761.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 76.7, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 71.4, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 43.4, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 531.1, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 67.6, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 67.1, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 62.2, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 775.8, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 77.9, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 74.6, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 47.0, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 532.4, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 63.3, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 72.6, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 63.9, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 736.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 67.1, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 65.7, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 48.6, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 564.6, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 82.8, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 72.7, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 65.4, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 741.8, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 79.8, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 66.8, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 53.5, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 550.8, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 83.7, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 76.4, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 68.9, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 731.4, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 80.9, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 74.6, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 54.0, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 499.2, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 70.6, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 71.0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 60.3, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 738.2, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 71.7, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 75.0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 49.0, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 569.2, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 81.0, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 78.0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 66.5, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 787.9, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 72.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 79.7, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 50.2, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 578.2, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 72.4, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 67.0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 64.3, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 785.3, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 66.4, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 84.7, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 51.1, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 579.9, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 71.5, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 73.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 73.7, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 773.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 65.6, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 69.6, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 56.1, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 564.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 66.2, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 64.0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 68.9, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 781.2, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 67.4, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 69.2, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 45.5, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 539.3, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 71.9, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 67.7, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 68.0, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 736.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 82.7, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 77.8, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 56.7, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 542.7, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 70.5, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 71.8, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 75.4, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 769.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 68.8, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 77.0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 46.1, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 521.6, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 73.2, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 69.0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 73.4, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 730.6, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 75.7, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 67.1, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 46.2, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 500.2, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 66.6, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 70.8, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 61.4, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 744.3, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 73.1, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 64.5, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 50.3, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 611.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 73.3, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 84.1, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 59.0, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 733.0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 74.6, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 79.0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 52.1, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 532.0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 73.7, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 72.1, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 77.0, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 740.9, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 76.9, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 69.5, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 45.9, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 582.7, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 81.4, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455", "--dry-run"], "exit": 0, "ms": 75.3, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 75.8, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 746.0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 65.5, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 71.9, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "ms": 46.9, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 502.8, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 852.5, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 88.7, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "4376", "--right", "4377", "--ratio", "0.55", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 501.2, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 141.2, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 1, "ms": 66.1, "code": "CONFLICT", "ok": false}
+{"cmd": ["window", "list"], "exit": 0, "ms": 79.9, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 799.3, "code": null, "ok": true}
+{"cmd": ["layout", "save", "--window-ids", "4376,4377"], "exit": 0, "ms": 223.7, "code": null, "ok": true}
+{"cmd": ["layout", "save", "--window-ids", "4376,4377"], "exit": 0, "ms": 209.6, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_55ea8673859a2520"], "exit": 0, "ms": 720.1, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_057d2640efb52c1a"], "exit": 0, "ms": 122.8, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_b237c8d984b6e455"], "exit": 0, "ms": 89.1, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "ms": 74.7, "code": null, "ok": true}

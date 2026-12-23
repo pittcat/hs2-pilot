@@ -117,18 +117,37 @@ hs2-pilot api inspect HSWindow.moveAndResize --json
 `buildId` 是用户测试配置版本，与内嵌运行层 `bundleId` 分开管理：
 
 ```bash
-hs2-pilot dev setup --test-dir /tmp/hs2p-dev --json   # 写独立 bootstrap init.js（先 hs.ipc.start()，再加载 bundle.js）并创建 dev.token
+hs2-pilot dev setup --test-dir /tmp/hs2p-dev --json   # 写独立 bootstrap init.js（先 hs.ipc.start()，再加载 bundle.js）、复制 src/*.ts 与单测、构建首个包并创建 dev.token
 hs2-pilot config set --dev-enabled=true
 hs2-pilot service restart
-hs2-pilot dev build --build-id b-001                  # 本地受信构建，先 node --check 再原子替换候选，编译失败不动线上包
-hs2-pilot dev reload --expected-build-id b-001 --json # 需 dev scope（默认 credentials/dev.token）
+# 以下业务命令均经常驻服务 MCP + 串行队列执行，默认读 credentials/dev.token（dev scope + devEnabled=true）：
+hs2-pilot dev capabilities --json                     # inspect scope 即可，查看构建工具/声明索引 stale/诊断边界
+hs2-pilot dev build --json                            # MCP hs2_dev_build：服务端生成 buildId、固定候选路径、结构化 tsc 诊断，deployed:false 不隐式部署
+hs2-pilot dev build --entry src/bundle.ts --json      # entry 必须是 devProjectDir 内相对 .ts（拒绝绝对路径、..、符号链接；--build-id/--out 已移除）
+# 从 dev build 输出取 buildId：
+hs2-pilot dev reload --expected-build-id <buildId> --json
 hs2-pilot dev status --json
-hs2-pilot dev diagnostics --limit 20 --json
+hs2-pilot dev diagnostics --after <cursor> --limit 50 --level error --stage callback --json
+hs2-pilot dev events --limit 50 --type hotkey --json  # hs2_event_tail：source 区分 physical（物理按键）与 direct（直接测试触发）
+hs2-pilot dev inventory --json                        # hs2_runtime_inventory：仅 SDK 登记的热键/watcher/timer 计数
+hs2-pilot dev diagnose --include-state --json         # hs2_dev_diagnose：只读证据化故障定位（confirmed/hypothesis/inconclusive）
+hs2-pilot dev debug export --run-id <runId> --json    # 导出脱敏、带 SHA-256 manifest 的证据包到私有 diagnostics/<runId>/
+hs2-pilot dev versions --json                         # 只列出经完整重载验证的版本（capacity 5）
+hs2-pilot dev rollback --build-id <已验证ID> --json    # 事务式回滚并读回验证，失败恢复回滚前版本
+hs2-pilot dev templates --json                        # 另可通过 MCP Resources hs2://templates/<name> 读取
+hs2-pilot dev template timer --json
+hs2-pilot dev scaffold --template timer --target src/timer2.ts --json
+hs2-pilot dev test --suite unit --json                # 纯 Node node:test（固定 <project>/test 目录，不访问真实 HS2）
+hs2-pilot dev test --list --json
+hs2-pilot dev test --suite integration --scenario hotkey-single-fire --repeat 10 --json
+python3 tests/script_dev_e2e.py artifacts/script-dev/run-001  # 真实 HS2 集成、故障注入、50/20/10 soak 与恢复验收
 ```
+
+说明：`dev build` 失败返回 `CONFIG_BUILD_FAILED`（`details.diagnostics[]` 含 `file/line/column/code/message/stage`）与旧候选不变，路径/参数错误为 `INVALID_ARGUMENT`（退出码 2），超时为 `BUILD_TIMEOUT`。`dev test` 仅整体 `verdict=pass`（或 `--list` 成功）退出 0，`fail/blocked/inconclusive` 退出 1 且保留原始 `verdict`，参数错误退出 2。配置项 `devBuildCommand` 不再执行（`dev setup` 会清空），服务端只运行固定 `tools/build-config.mjs`。
 
 启用测试配置：把 macOS `defaults write net.tenshu.Hammerspoon-2 configLocation -string /tmp/hs2p-dev/init.js` 后重启 HS2（实测运行中 `hs.reload()` 不会重读外部 defaults 改动，需重启进程；测试脚本 `tests/p4_e2e.py` 会自动切换并恢复原配置路径、重启校验且校验日常 init.js 哈希不变）。
 
-重载后按新 `runtimeId`、期望 `buildId`、`ready=true` 同时满足轮询（15 秒上限），再做一次真实 `window.list` 验证。失败阶段区分 `SYNTAX_CHECK_FAILED`、`RUNTIME_INIT_FAILED`、`BUILD_ID_MISMATCH`、`IPC_UNREACHABLE`、`RELOAD_TIMEOUT`，回滚先从进程外磁盘文件恢复上一包，IPC 不可达时给出人工恢复路径而不依赖损坏配置自救。诊断只读取引导层/业务包自有事件缓冲（上限 50 条、脱敏），不声称抓取系统控制台。
+重载后按新 `runtimeId`、期望 `buildId`、`ready=true` 同时满足轮询（15 秒上限），再做一次真实 `window.list` 验证。失败阶段区分 `SYNTAX_CHECK_FAILED`、`RUNTIME_INIT_FAILED`、`BUILD_ID_MISMATCH`、`IPC_UNREACHABLE`、`RELOAD_TIMEOUT`，回滚先从进程外磁盘文件恢复上一包，IPC 不可达时给出人工恢复路径而不依赖损坏配置自救。诊断只读取引导层/SDK 埋点的事件缓冲（每运行上限 200 条、约 256 KiB 软上限、溢出如实报 `dropped`、消息脱敏、游标 `<runtimeId>:<seq>` 增量读取，跨重载旧游标返回 `reset:true`），不声称抓取系统控制台；全局未处理 Promise rejection 无可靠全局钩子，明确报告 `unhandledAsyncErrors:"unavailable"`，SDK 包装回调可捕获同步异常与可观察的 Promise rejection 并生成 source map 映射 TS 位置。版本库存于 `<devTestConfigDir>/versions/`（目录 0700、文件 0600，保留 5 个已验证版本并保护当前与上一版），回滚前校验磁盘 SHA-256 与语法。
 
 ### P5 本地 Agent 通知与常驻回调
 

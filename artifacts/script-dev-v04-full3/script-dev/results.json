@@ -1,0 +1,3851 @@
+{
+  "runTimestamp": "20261224-012901",
+  "mode": "full-gates",
+  "soakTargets": {
+    "hotkey": 50,
+    "splitRestore": 20,
+    "buildReloadRollback": 10,
+    "coreRounds": 2
+  },
+  "fullGatesRequested": true,
+  "checks": {
+    "D6_test_list": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "count": 10,
+        "layers": [
+          "integration",
+          "release",
+          "static",
+          "unit"
+        ]
+      }
+    },
+    "R1_capabilities_inspect_scope": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "rc": 0,
+        "buildToolAvailable": true,
+        "dtsVersion": "2.0.0-rc.1 (build 1488)",
+        "stale": false
+      }
+    },
+    "R1_api_search": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "rc": 0,
+        "keys": [
+          "count",
+          "dtsSha256",
+          "ok",
+          "query",
+          "requestId",
+          "results",
+          "stale",
+          "staleHint"
+        ]
+      }
+    },
+    "R1_build_then_reload_version_verify": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "buildId": "b-20261223T172903-8b0b8b09",
+        "deployedFlag": false,
+        "runningUnchangedByBuild": true,
+        "reloadBuildId": "b-20261223T172903-8b0b8b09",
+        "newRuntimeId": "rt-my0eq5ha-7fyzox",
+        "ready": true
+      }
+    },
+    "R1_physical_hotkey_single_event": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "count": 1,
+        "sources": [
+          "physical"
+        ],
+        "sourceTag": "physical keystroke via hs.eventtap.keyStroke"
+      }
+    },
+    "R1_all_10_fixed_scenarios_pass": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "passedScenarios": 10,
+        "scenarios": {
+          "build-error-no-deploy": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172905-0e171b2d",
+            "traceId": "trace-20261223T172905-4a6aa34c",
+            "debugBundle": "diagnostics/run-20261223T172905-0e171b2d",
+            "layer": "integration"
+          },
+          "init-error-recovery": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172906-c77996a5",
+            "traceId": "trace-20261223T172906-a5a96b4a",
+            "debugBundle": "diagnostics/run-20261223T172906-c77996a5",
+            "layer": "integration"
+          },
+          "hotkey-single-fire": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172907-9b9f3de0",
+            "traceId": "trace-20261223T172907-a7120c71",
+            "debugBundle": "diagnostics/run-20261223T172907-9b9f3de0",
+            "layer": "integration"
+          },
+          "reload-no-duplicate-resources": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172908-3dd4aeb2",
+            "traceId": "trace-20261223T172908-69c04638",
+            "debugBundle": "diagnostics/run-20261223T172908-3dd4aeb2",
+            "layer": "integration"
+          },
+          "app-focus": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172910-68dd55be",
+            "traceId": "trace-20261223T172910-f6f746a6",
+            "debugBundle": "diagnostics/run-20261223T172910-68dd55be",
+            "layer": "integration"
+          },
+          "window-split": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172912-f443156d",
+            "traceId": "trace-20261223T172912-38be7cdc",
+            "debugBundle": "diagnostics/run-20261223T172912-f443156d",
+            "layer": "integration"
+          },
+          "layout-restore": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172913-1bbfa1c0",
+            "traceId": "trace-20261223T172913-5fb8e881",
+            "debugBundle": "diagnostics/run-20261223T172913-1bbfa1c0",
+            "layer": "integration"
+          },
+          "target-window-closed": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172914-3dc20e53",
+            "traceId": "trace-20261223T172914-d3e292f9",
+            "debugBundle": "diagnostics/run-20261223T172914-3dc20e53",
+            "layer": "integration"
+          },
+          "version-rollback": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172916-ba715a83",
+            "traceId": "trace-20261223T172916-a21f82d2",
+            "debugBundle": "diagnostics/run-20261223T172916-ba715a83",
+            "layer": "integration"
+          },
+          "unknown-write-readback": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172918-e19eaa47",
+            "traceId": "trace-20261223T172918-33b8ef3f",
+            "debugBundle": "diagnostics/run-20261223T172918-e19eaa47",
+            "layer": "integration"
+          }
+        }
+      }
+    },
+    "R1_unit_suite": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "exit": 0,
+        "verdict": "pass",
+        "layer": "unit",
+        "accessesRealHS2": false
+      }
+    },
+    "R1_baseline_inventory_after_restore": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "hotkeyCount": 1
+      }
+    },
+    "R2_capabilities_inspect_scope": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "rc": 0,
+        "buildToolAvailable": true,
+        "dtsVersion": "2.0.0-rc.1 (build 1488)",
+        "stale": false
+      }
+    },
+    "R2_api_search": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "rc": 0,
+        "keys": [
+          "count",
+          "dtsSha256",
+          "ok",
+          "query",
+          "requestId",
+          "results",
+          "stale",
+          "staleHint"
+        ]
+      }
+    },
+    "R2_build_then_reload_version_verify": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "buildId": "b-20261223T172920-171437ff",
+        "deployedFlag": false,
+        "runningUnchangedByBuild": true,
+        "reloadBuildId": "b-20261223T172920-171437ff",
+        "newRuntimeId": "rt-my0eqir1-69lzko",
+        "ready": true
+      }
+    },
+    "R2_physical_hotkey_single_event": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "count": 1,
+        "sources": [
+          "physical"
+        ],
+        "sourceTag": "physical keystroke via hs.eventtap.keyStroke"
+      }
+    },
+    "R2_all_10_fixed_scenarios_pass": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "passedScenarios": 10,
+        "scenarios": {
+          "build-error-no-deploy": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172922-be351979",
+            "traceId": "trace-20261223T172922-5a1db7a0",
+            "debugBundle": "diagnostics/run-20261223T172922-be351979",
+            "layer": "integration"
+          },
+          "init-error-recovery": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172923-0a0c8340",
+            "traceId": "trace-20261223T172923-4fe91b4d",
+            "debugBundle": "diagnostics/run-20261223T172923-0a0c8340",
+            "layer": "integration"
+          },
+          "hotkey-single-fire": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172924-c897c478",
+            "traceId": "trace-20261223T172924-a49865ba",
+            "debugBundle": "diagnostics/run-20261223T172924-c897c478",
+            "layer": "integration"
+          },
+          "reload-no-duplicate-resources": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172925-39d2ed8a",
+            "traceId": "trace-20261223T172925-9e6cf532",
+            "debugBundle": "diagnostics/run-20261223T172925-39d2ed8a",
+            "layer": "integration"
+          },
+          "app-focus": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172927-4d1d69b8",
+            "traceId": "trace-20261223T172927-12d016b9",
+            "debugBundle": "diagnostics/run-20261223T172927-4d1d69b8",
+            "layer": "integration"
+          },
+          "window-split": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172928-0899a3dd",
+            "traceId": "trace-20261223T172928-a616f19a",
+            "debugBundle": "diagnostics/run-20261223T172928-0899a3dd",
+            "layer": "integration"
+          },
+          "layout-restore": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172929-fe5bb26e",
+            "traceId": "trace-20261223T172929-d0225d72",
+            "debugBundle": "diagnostics/run-20261223T172929-fe5bb26e",
+            "layer": "integration"
+          },
+          "target-window-closed": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172931-dc52bd80",
+            "traceId": "trace-20261223T172931-43da739d",
+            "debugBundle": "diagnostics/run-20261223T172931-dc52bd80",
+            "layer": "integration"
+          },
+          "version-rollback": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172932-52b978ea",
+            "traceId": "trace-20261223T172932-e6fca56c",
+            "debugBundle": "diagnostics/run-20261223T172932-52b978ea",
+            "layer": "integration"
+          },
+          "unknown-write-readback": {
+            "exit": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T172935-fb4c33ed",
+            "traceId": "trace-20261223T172935-f321b458",
+            "debugBundle": "diagnostics/run-20261223T172935-fb4c33ed",
+            "layer": "integration"
+          }
+        }
+      }
+    },
+    "R2_unit_suite": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "exit": 0,
+        "verdict": "pass",
+        "layer": "unit",
+        "accessesRealHS2": false
+      }
+    },
+    "R2_baseline_inventory_after_restore": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "hotkeyCount": 1
+      }
+    },
+    "Core_rounds_no_shared_runIds": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "overlapCount": 0
+      }
+    },
+    "Inspect_token_and_unauth_denied": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "build": true,
+        "events": true,
+        "inventory": true,
+        "rollback": true,
+        "test": true,
+        "diagnose": true,
+        "debug_export": true,
+        "scaffold": true,
+        "diagnostics": true,
+        "noAuth401": true,
+        "badAuth401": true
+      }
+    },
+    "Invalid_arguments_exit_2": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "buildIdFlag": [
+          2,
+          "INVALID_ARGUMENT"
+        ],
+        "traversal": [
+          2,
+          "INVALID_ARGUMENT"
+        ],
+        "repeatOutOfRange": [
+          2,
+          "INVALID_ARGUMENT"
+        ]
+      }
+    },
+    "MCP_vs_CLI_consistency_and_tools_visibility": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "mcpBuildIdPrefix": "b-",
+        "mcpDeployFalse": false,
+        "inspectForbiddenCode": null,
+        "toolsVisibilityOK": true,
+        "cliVsMcpInvalidCode": [
+          "INVALID_ARGUMENT",
+          "INVALID_ARGUMENT"
+        ]
+      }
+    },
+    "Decision_tree_candidate_built_not_deployed": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "findingPresent": true,
+        "recovery": [
+          "If you intended to deploy, run hs2-pilot dev reload --expected-build-id b-20261223T172937-93324380",
+          "Do not rebuild again before checking whether candidate was simply not deployed"
+        ]
+      }
+    },
+    "Consecutive_10_reloads_single_event_and_reset_cursor": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "uniqueRuntimeIds": 10,
+        "details": [
+          {
+            "i": 0,
+            "eventCount": 1,
+            "hotkeyInventory": 1
+          },
+          {
+            "i": 1,
+            "eventCount": 1,
+            "hotkeyInventory": 1
+          },
+          {
+            "i": 2,
+            "eventCount": 1,
+            "hotkeyInventory": 1
+          },
+          {
+            "i": 3,
+            "eventCount": 1,
+            "hotkeyInventory": 1
+          },
+          {
+            "i": 4,
+            "eventCount": 1,
+            "hotkeyInventory": 1
+          },
+          {
+            "i": 5,
+            "eventCount": 1,
+            "hotkeyInventory": 1
+          },
+          {
+            "i": 6,
+            "eventCount": 1,
+            "hotkeyInventory": 1
+          },
+          {
+            "i": 7,
+            "eventCount": 1,
+            "hotkeyInventory": 1
+          },
+          {
+            "i": 8,
+            "eventCount": 1,
+            "hotkeyInventory": 1
+          },
+          {
+            "i": 9,
+            "eventCount": 1,
+            "hotkeyInventory": 1
+          }
+        ],
+        "oldCursorReset": true
+      }
+    },
+    "Ring_buffer_overflow_reports_dropped": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "dropped": 71,
+        "retainedItems": 50
+      }
+    },
+    "TS_build_failure_diagnose_and_unchanged": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "exit": 1,
+        "code": "CONFIG_BUILD_FAILED",
+        "diagKeys": [
+          "code",
+          "column",
+          "file",
+          "line",
+          "message",
+          "stage"
+        ],
+        "diagFindings": [
+          "TYPECHECK_FAILED",
+          "HOTKEY_REGISTERED_NOT_TRIGGERED"
+        ],
+        "diagnoseUnchangedScene": true
+      }
+    },
+    "Init_failure_recovery_and_diagnose": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "code": "RUNTIME_INIT_FAILED",
+        "rollbackVerified": true,
+        "runningRestoredBuildId": "b-20261223T172952-c44989bb",
+        "expectedBuildId": "b-20261223T172952-c44989bb",
+        "diagVerdict": "failed",
+        "diagStage": "runtime_init"
+      }
+    },
+    "Callback_exception_diagnose_and_failing_test_debug_bundle": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "sourceMapped": true,
+        "cbFindingRule": true,
+        "failingScenarioExit": 1,
+        "failingScenarioVerdict": "fail",
+        "exportComplete": true,
+        "manifestHashesValid": [
+          "window titles excluded (all window queries use includeTitle=false)",
+          "bearer tokens and 32+ hex secrets replaced with <redacted>",
+          "keys matching token/secret/password/credential replaced with <redacted>",
+          "home directory paths replaced with ~",
+          "environment variables and source snapshots not collected by default"
+        ],
+        "missingEvidenceDeclared": true,
+        "traceExportExit": 0
+      }
+    },
+    "Manual_rollback_between_verified_versions": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "versionsCount": 5,
+        "capacity": 5,
+        "rolledBackBuildId": "b-20261223T172952-c44989bb",
+        "postRollbackHotkeyEvents": 1
+      }
+    },
+    "Version_metadata_corruption_safe_failure": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "versionsCode": "VERSION_STORE_CORRUPT",
+        "rollbackCode": "VERSION_STORE_CORRUPT",
+        "runningUnchanged": true
+      }
+    },
+    "Candidate_corruption_rejected_untouched_runtime": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "code": "SYNTAX_CHECK_FAILED"
+      }
+    },
+    "Target_window_closed_and_layout_scope_blocked_verdict": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "targetClosedVerdict": "pass",
+        "scopeBlockExit": 1,
+        "scopeBlockVerdict": "blocked",
+        "missing": [
+          "layout"
+        ]
+      }
+    },
+    "Diagnose_trace_id_correlation_readonly": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "verdict": "degraded",
+        "missing": [
+          "no diagnostic events found with traceId trace-20261223T173001-34fbc45b"
+        ]
+      }
+    },
+    "Scaffold_and_timer_template_live": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "scaffoldExit": 0,
+        "dupCode": "SCAFFOLD_TARGET_EXISTS",
+        "travExit": 2,
+        "timerInventoryCount": 1,
+        "timerTriggered": true
+      }
+    },
+    "IPC_disconnect_injection_diagnose_and_recovery": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "reloadCode": "IPC_UNREACHABLE",
+        "previousRestoredFromDisk": true,
+        "diagnoseVerdict": "inconclusive",
+        "diagnoseFindings": [
+          "IPC_UNREACHABLE",
+          "IPC_STOPPED_OR_UNREACHABLE_AFTER_RELOAD"
+        ],
+        "recoveredBuildId": "b-20261223T173003-a4072484"
+      }
+    },
+    "Cancellation_cleanup_and_queue_recovery": {
+      "status": "pass",
+      "passed": true,
+      "details": [
+        {
+          "delaySec": 0.5,
+          "leakedHelperPids": [],
+          "postCancelHealthExit": 0
+        },
+        {
+          "delaySec": 2.0,
+          "leakedHelperPids": [],
+          "postCancelHealthExit": 0
+        },
+        {
+          "delaySec": 4.0,
+          "leakedHelperPids": [],
+          "postCancelHealthExit": 0
+        }
+      ]
+    },
+    "Soak_hotkey_single_fire_rounds": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "target": 50,
+        "source": "direct callback trigger (source=direct); physical trigger verified separately above",
+        "totals": {
+          "pass": 50,
+          "fail": 0,
+          "blocked": 0,
+          "inconclusive": 0,
+          "attempts": 50,
+          "restoreFails": 0
+        },
+        "batches": [
+          {
+            "rc": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T173045-bb7abeb0",
+            "passed": 10,
+            "failed": 0,
+            "debugBundle": "diagnostics/run-20261223T173045-bb7abeb0"
+          },
+          {
+            "rc": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T173049-7e72728b",
+            "passed": 10,
+            "failed": 0,
+            "debugBundle": "diagnostics/run-20261223T173049-7e72728b"
+          },
+          {
+            "rc": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T173053-fd4156df",
+            "passed": 10,
+            "failed": 0,
+            "debugBundle": "diagnostics/run-20261223T173053-fd4156df"
+          },
+          {
+            "rc": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T173057-4446897e",
+            "passed": 10,
+            "failed": 0,
+            "debugBundle": "diagnostics/run-20261223T173057-4446897e"
+          },
+          {
+            "rc": 0,
+            "verdict": "pass",
+            "runId": "run-20261223T173101-96c6a6b9",
+            "passed": 10,
+            "failed": 0,
+            "debugBundle": "diagnostics/run-20261223T173101-96c6a6b9"
+          }
+        ]
+      }
+    },
+    "Soak_split_and_restore_rounds": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "targetPerScenario": 20,
+        "totals": {
+          "pass": 40,
+          "fail": 0,
+          "blocked": 0,
+          "inconclusive": 0,
+          "attempts": 40,
+          "helperSpawnRetries": 0
+        },
+        "nonPassAttempts": [],
+        "leftoverHelperPidsAfterSoak": []
+      }
+    },
+    "Soak_build_reload_rollback_rounds": {
+      "status": "pass",
+      "passed": true,
+      "details": {
+        "target": 10,
+        "rounds": [
+          {
+            "round": 1,
+            "buildId": "b-20261223T173156-77548d81",
+            "reloadBuildId": "b-20261223T173156-77548d81",
+            "rollbackBuildId": "b-20261223T173155-4ff83713",
+            "ok": true
+          },
+          {
+            "round": 2,
+            "buildId": "b-20261223T173158-43d40993",
+            "reloadBuildId": "b-20261223T173158-43d40993",
+            "rollbackBuildId": "b-20261223T173156-77548d81",
+            "ok": true
+          },
+          {
+            "round": 3,
+            "buildId": "b-20261223T173159-a299d849",
+            "reloadBuildId": "b-20261223T173159-a299d849",
+            "rollbackBuildId": "b-20261223T173158-43d40993",
+            "ok": true
+          },
+          {
+            "round": 4,
+            "buildId": "b-20261223T173201-21986c54",
+            "reloadBuildId": "b-20261223T173201-21986c54",
+            "rollbackBuildId": "b-20261223T173159-a299d849",
+            "ok": true
+          },
+          {
+            "round": 5,
+            "buildId": "b-20261223T173202-e63bc80d",
+            "reloadBuildId": "b-20261223T173202-e63bc80d",
+            "rollbackBuildId": "b-20261223T173201-21986c54",
+            "ok": true
+          },
+          {
+            "round": 6,
+            "buildId": "b-20261223T173203-7a0461fc",
+            "reloadBuildId": "b-20261223T173203-7a0461fc",
+            "rollbackBuildId": "b-20261223T173202-e63bc80d",
+            "ok": true
+          },
+          {
+            "round": 7,
+            "buildId": "b-20261223T173205-690b807c",
+            "reloadBuildId": "b-20261223T173205-690b807c",
+            "rollbackBuildId": "b-20261223T173203-7a0461fc",
+            "ok": true
+          },
+          {
+            "round": 8,
+            "buildId": "b-20261223T173206-2a83bcf7",
+            "reloadBuildId": "b-20261223T173206-2a83bcf7",
+            "rollbackBuildId": "b-20261223T173205-690b807c",
+            "ok": true
+          },
+          {
+            "round": 9,
+            "buildId": "b-20261223T173208-693e16e4",
+            "reloadBuildId": "b-20261223T173208-693e16e4",
+            "rollbackBuildId": "b-20261223T173206-2a83bcf7",
+            "ok": true
+          },
+          {
+            "round": 10,
+            "buildId": "b-20261223T173209-1f950a1d",
+            "reloadBuildId": "b-20261223T173209-1f950a1d",
+            "rollbackBuildId": "b-20261223T173208-693e16e4",
+            "ok": true
+          }
+        ]
+      }
+    }
+  },
+  "traces": [
+    {
+      "args": [
+        "dev",
+        "setup",
+        "--test-dir",
+        "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-script-dev-7x0otjr0"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 485
+    },
+    {
+      "args": [
+        "token",
+        "create",
+        "--name",
+        "dev-e2e-matrix",
+        "--scopes"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 17
+    },
+    {
+      "args": [
+        "config",
+        "set",
+        "--dev-enabled=true",
+        "--layout-enabled=true"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 12
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 68
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--list"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 25
+    },
+    {
+      "args": [
+        "dev",
+        "capabilities"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 85
+    },
+    {
+      "args": [
+        "api",
+        "search",
+        "hs.hotkey.bind",
+        "--limit",
+        "3"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 23
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 35
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 447
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 24
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172903-8b0b8b09"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 746
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 43
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey",
+        "--limit"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 35
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0eq5ha-7fyzox:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 51
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0eq5ha-7fyzox:3",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 62
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 674
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 1371
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 597
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 2277
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 1465
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 1289
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 1312
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 1511
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 2718
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 555
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "unit"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 121
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 454
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172919-29d35dfb"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 408
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 38
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 30
+    },
+    {
+      "args": [
+        "dev",
+        "capabilities"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 74
+    },
+    {
+      "args": [
+        "api",
+        "search",
+        "hs.hotkey.bind",
+        "--limit",
+        "3"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 21
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 24
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 445
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 35
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172920-171437ff"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 410
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 60
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey",
+        "--limit"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 34
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0eqir1-69lzko:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 64
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0eqir1-69lzko:3",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 48
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 669
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 1387
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 529
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 2267
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 1038
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 1332
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 1378
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 1265
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 2697
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 513
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "unit"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 115
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 433
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172935-df74f51c"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 403
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 38
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 35
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 1,
+      "code": "MCP_PROTOCOL_ERROR",
+      "verdict": null,
+      "ms": 11
+    },
+    {
+      "args": [
+        "dev",
+        "events"
+      ],
+      "rc": 1,
+      "code": "MCP_PROTOCOL_ERROR",
+      "verdict": null,
+      "ms": 10
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 1,
+      "code": "MCP_PROTOCOL_ERROR",
+      "verdict": null,
+      "ms": 9
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T172901-b11d7413"
+      ],
+      "rc": 1,
+      "code": "MCP_PROTOCOL_ERROR",
+      "verdict": null,
+      "ms": 8
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--scenario",
+        "hotkey-single-fire"
+      ],
+      "rc": 1,
+      "code": "MCP_PROTOCOL_ERROR",
+      "verdict": null,
+      "ms": 9
+    },
+    {
+      "args": [
+        "dev",
+        "diagnose"
+      ],
+      "rc": 1,
+      "code": "MCP_PROTOCOL_ERROR",
+      "verdict": null,
+      "ms": 10
+    },
+    {
+      "args": [
+        "dev",
+        "debug",
+        "export"
+      ],
+      "rc": 1,
+      "code": "MCP_PROTOCOL_ERROR",
+      "verdict": null,
+      "ms": 11
+    },
+    {
+      "args": [
+        "dev",
+        "scaffold",
+        "--template",
+        "timer",
+        "--target"
+      ],
+      "rc": 1,
+      "code": "MCP_PROTOCOL_ERROR",
+      "verdict": null,
+      "ms": 11
+    },
+    {
+      "args": [
+        "dev",
+        "diagnostics"
+      ],
+      "rc": 1,
+      "code": "MCP_PROTOCOL_ERROR",
+      "verdict": null,
+      "ms": 10
+    },
+    {
+      "args": [
+        "dev",
+        "build",
+        "--build-id",
+        "forbidden-caller-bid"
+      ],
+      "rc": 2,
+      "code": "INVALID_ARGUMENT",
+      "verdict": null,
+      "ms": 7
+    },
+    {
+      "args": [
+        "dev",
+        "build",
+        "--entry",
+        "../escape.ts"
+      ],
+      "rc": 2,
+      "code": "INVALID_ARGUMENT",
+      "verdict": null,
+      "ms": 10
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--repeat",
+        "99"
+      ],
+      "rc": 2,
+      "code": "INVALID_ARGUMENT",
+      "verdict": null,
+      "ms": 7
+    },
+    {
+      "args": [
+        "dev",
+        "build",
+        "--entry",
+        "../x.ts"
+      ],
+      "rc": 2,
+      "code": "INVALID_ARGUMENT",
+      "verdict": null,
+      "ms": 12
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 439
+    },
+    {
+      "args": [
+        "dev",
+        "diagnose"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "degraded",
+      "ms": 40
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172937-93324380"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 408
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 499
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172938-6e695ae7"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 402
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 60
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 34
+    },
+    {
+      "args": [
+        "dev",
+        "diagnostics",
+        "--limit",
+        "1"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 30
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0eqwlw-349jov:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 77
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 464
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172940-7d6708c9"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 404
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 55
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 38
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0eqxne-5vpsu2:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 64
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 463
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172941-7d1e5490"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 411
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 61
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 39
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0eqynh-2zwfvv:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 65
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 470
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172942-cb5db50d"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 411
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 57
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 34
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0eqzob-uba99:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 64
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 463
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172944-e8804d04"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 416
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 65
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 49
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0er0ot-1plmwx:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 62
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 457
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172945-95b9ce34"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 403
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 41
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 28
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0er1po-lezlq:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 63
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 473
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172946-221a2eee"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 405
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 56
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 52
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0er2pe-dapy97:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 69
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 453
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172947-e4797eca"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 400
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 74
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 62
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0er3ps-3nawa5:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 48
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 456
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172949-e067350e"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 404
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 54
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 51
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0er4r5-9z79lw:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 49
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 459
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172950-e4bce678"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 416
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 55
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 35
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0er5qb-dgt3ge:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 49
+    },
+    {
+      "args": [
+        "dev",
+        "diagnostics",
+        "--after",
+        "rt-my0eqwlw-349jov:1",
+        "--limit"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 33
+    },
+    {
+      "args": [
+        "dev",
+        "build",
+        "--entry",
+        "src/burst.ts"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 447
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172951-f2f3e447"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 407
+    },
+    {
+      "args": [
+        "dev",
+        "diagnostics",
+        "--limit",
+        "50"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 67
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 468
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172952-c44989bb"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 415
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 61
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 53
+    },
+    {
+      "args": [
+        "window",
+        "list"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 61
+    },
+    {
+      "args": [
+        "window",
+        "focused"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 34
+    },
+    {
+      "args": [
+        "dev",
+        "diagnostics",
+        "--limit",
+        "1"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 33
+    },
+    {
+      "args": [
+        "dev",
+        "build",
+        "--entry",
+        "src/broken.ts"
+      ],
+      "rc": 1,
+      "code": "CONFIG_BUILD_FAILED",
+      "verdict": null,
+      "ms": 381
+    },
+    {
+      "args": [
+        "dev",
+        "diagnose"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "failed",
+      "ms": 48
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 25
+    },
+    {
+      "args": [
+        "window",
+        "list"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 55
+    },
+    {
+      "args": [
+        "window",
+        "focused"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 32
+    },
+    {
+      "args": [
+        "dev",
+        "diagnostics",
+        "--limit",
+        "1"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 26
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 26
+    },
+    {
+      "args": [
+        "dev",
+        "build",
+        "--entry",
+        "src/fail_init_e2e.ts"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 451
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 26
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172954-69915d7d"
+      ],
+      "rc": 1,
+      "code": "RUNTIME_INIT_FAILED",
+      "verdict": null,
+      "ms": 622
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 63
+    },
+    {
+      "args": [
+        "dev",
+        "diagnose"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "failed",
+      "ms": 50
+    },
+    {
+      "args": [
+        "dev",
+        "build",
+        "--entry",
+        "src/fail_cb_e2e.ts"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 450
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172956-757db4fa"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 411
+    },
+    {
+      "args": [
+        "dev",
+        "diagnostics",
+        "--level",
+        "error",
+        "--stage"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 64
+    },
+    {
+      "args": [
+        "dev",
+        "diagnose",
+        "--build-id",
+        "b-20261223T172956-757db4fa"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "failed",
+      "ms": 58
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 1,
+      "code": null,
+      "verdict": "fail",
+      "ms": 560
+    },
+    {
+      "args": [
+        "dev",
+        "debug",
+        "export",
+        "--run-id",
+        "run-20261223T172957-f2e1d3c5"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 155
+    },
+    {
+      "args": [
+        "dev",
+        "debug",
+        "export",
+        "--trace-id",
+        "trace-20261223T172957-eb2b2bff"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 186
+    },
+    {
+      "args": [
+        "dev",
+        "versions"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 51
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T172952-c44989bb"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 423
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 51
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 460
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T172959-af4de2ab"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 415
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T172959-af4de2ab"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 468
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T172952-c44989bb"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 474
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 56
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--type",
+        "hotkey"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 42
+    },
+    {
+      "args": [
+        "dev",
+        "events",
+        "--after",
+        "rt-my0erd07-59fjur:2",
+        "--type"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 61
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 32
+    },
+    {
+      "args": [
+        "dev",
+        "versions"
+      ],
+      "rc": 1,
+      "code": "VERSION_STORE_CORRUPT",
+      "verdict": null,
+      "ms": 12
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T172952-c44989bb"
+      ],
+      "rc": 1,
+      "code": "VERSION_STORE_CORRUPT",
+      "verdict": null,
+      "ms": 12
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 37
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 27
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "corrupt-cand"
+      ],
+      "rc": 1,
+      "code": "SYNTAX_CHECK_FAILED",
+      "verdict": null,
+      "ms": 59
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 25
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 1199
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 1,
+      "code": null,
+      "verdict": "blocked",
+      "ms": 175
+    },
+    {
+      "args": [
+        "dev",
+        "diagnose",
+        "--trace-id",
+        "trace-20261223T173001-34fbc45b",
+        "--include-state"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "degraded",
+      "ms": 117
+    },
+    {
+      "args": [
+        "dev",
+        "scaffold",
+        "--template",
+        "timer",
+        "--target"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 19
+    },
+    {
+      "args": [
+        "dev",
+        "scaffold",
+        "--template",
+        "timer",
+        "--target"
+      ],
+      "rc": 1,
+      "code": "SCAFFOLD_TARGET_EXISTS",
+      "verdict": null,
+      "ms": 17
+    },
+    {
+      "args": [
+        "dev",
+        "scaffold",
+        "--template",
+        "timer",
+        "--target"
+      ],
+      "rc": 2,
+      "code": "INVALID_ARGUMENT",
+      "verdict": null,
+      "ms": 16
+    },
+    {
+      "args": [
+        "dev",
+        "build",
+        "--entry",
+        "src/scaffold_timer.ts"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 439
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173003-a4072484"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 410
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 60
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 72
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 70
+    },
+    {
+      "args": [
+        "dev",
+        "inventory"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 64
+    },
+    {
+      "args": [
+        "dev",
+        "build",
+        "--entry",
+        "src/fail_ipc_e2e.ts"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 487
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 26
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173005-e1a5896a"
+      ],
+      "rc": 1,
+      "code": "IPC_UNREACHABLE",
+      "verdict": null,
+      "ms": 30208
+    },
+    {
+      "args": [
+        "dev",
+        "diagnose"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "inconclusive",
+      "ms": 69
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 62
+    },
+    {
+      "args": [
+        "health"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 143
+    },
+    {
+      "args": [
+        "health"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 137
+    },
+    {
+      "args": [
+        "health"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 190
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 449
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173044-a4527666"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 420
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 62
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 4058
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 3922
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 4011
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 3969
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 3910
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 12672
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 12706
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 12433
+    },
+    {
+      "args": [
+        "dev",
+        "test",
+        "--suite",
+        "integration",
+        "--repeat"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": "pass",
+      "ms": 12961
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 476
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173155-4ff83713"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 430
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 494
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173156-77548d81"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 417
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T173155-4ff83713"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 460
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 61
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 468
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173158-43d40993"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 394
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T173156-77548d81"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 453
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 52
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 470
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173159-a299d849"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 402
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T173158-43d40993"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 482
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 62
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 465
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173201-21986c54"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 420
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T173159-a299d849"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 479
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 58
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 474
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173202-e63bc80d"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 418
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T173201-21986c54"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 484
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 54
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 479
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173203-7a0461fc"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 426
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T173202-e63bc80d"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 497
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 64
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 460
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173205-690b807c"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 410
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T173203-7a0461fc"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 458
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 55
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 472
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173206-2a83bcf7"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 409
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T173205-690b807c"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 471
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 49
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 473
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173208-693e16e4"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 421
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T173206-2a83bcf7"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 456
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 48
+    },
+    {
+      "args": [
+        "dev",
+        "build"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 459
+    },
+    {
+      "args": [
+        "dev",
+        "reload",
+        "--expected-build-id",
+        "b-20261223T173209-1f950a1d"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 408
+    },
+    {
+      "args": [
+        "dev",
+        "rollback",
+        "--build-id",
+        "b-20261223T173208-693e16e4"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 472
+    },
+    {
+      "args": [
+        "dev",
+        "status"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 49
+    },
+    {
+      "args": [
+        "health"
+      ],
+      "rc": 0,
+      "code": null,
+      "verdict": null,
+      "ms": 358
+    }
+  ],
+  "coreRounds": [
+    {
+      "round": 1,
+      "scenarios": {
+        "build-error-no-deploy": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172905-0e171b2d",
+          "traceId": "trace-20261223T172905-4a6aa34c",
+          "debugBundle": "diagnostics/run-20261223T172905-0e171b2d",
+          "layer": "integration"
+        },
+        "init-error-recovery": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172906-c77996a5",
+          "traceId": "trace-20261223T172906-a5a96b4a",
+          "debugBundle": "diagnostics/run-20261223T172906-c77996a5",
+          "layer": "integration"
+        },
+        "hotkey-single-fire": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172907-9b9f3de0",
+          "traceId": "trace-20261223T172907-a7120c71",
+          "debugBundle": "diagnostics/run-20261223T172907-9b9f3de0",
+          "layer": "integration"
+        },
+        "reload-no-duplicate-resources": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172908-3dd4aeb2",
+          "traceId": "trace-20261223T172908-69c04638",
+          "debugBundle": "diagnostics/run-20261223T172908-3dd4aeb2",
+          "layer": "integration"
+        },
+        "app-focus": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172910-68dd55be",
+          "traceId": "trace-20261223T172910-f6f746a6",
+          "debugBundle": "diagnostics/run-20261223T172910-68dd55be",
+          "layer": "integration"
+        },
+        "window-split": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172912-f443156d",
+          "traceId": "trace-20261223T172912-38be7cdc",
+          "debugBundle": "diagnostics/run-20261223T172912-f443156d",
+          "layer": "integration"
+        },
+        "layout-restore": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172913-1bbfa1c0",
+          "traceId": "trace-20261223T172913-5fb8e881",
+          "debugBundle": "diagnostics/run-20261223T172913-1bbfa1c0",
+          "layer": "integration"
+        },
+        "target-window-closed": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172914-3dc20e53",
+          "traceId": "trace-20261223T172914-d3e292f9",
+          "debugBundle": "diagnostics/run-20261223T172914-3dc20e53",
+          "layer": "integration"
+        },
+        "version-rollback": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172916-ba715a83",
+          "traceId": "trace-20261223T172916-a21f82d2",
+          "debugBundle": "diagnostics/run-20261223T172916-ba715a83",
+          "layer": "integration"
+        },
+        "unknown-write-readback": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172918-e19eaa47",
+          "traceId": "trace-20261223T172918-33b8ef3f",
+          "debugBundle": "diagnostics/run-20261223T172918-e19eaa47",
+          "layer": "integration"
+        }
+      },
+      "runIds": [
+        "run-20261223T172905-0e171b2d",
+        "run-20261223T172906-c77996a5",
+        "run-20261223T172907-9b9f3de0",
+        "run-20261223T172908-3dd4aeb2",
+        "run-20261223T172910-68dd55be",
+        "run-20261223T172912-f443156d",
+        "run-20261223T172913-1bbfa1c0",
+        "run-20261223T172914-3dc20e53",
+        "run-20261223T172916-ba715a83",
+        "run-20261223T172918-e19eaa47"
+      ],
+      "endInventoryHotkeyCount": 1,
+      "leftoverHelperPids": []
+    },
+    {
+      "round": 2,
+      "scenarios": {
+        "build-error-no-deploy": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172922-be351979",
+          "traceId": "trace-20261223T172922-5a1db7a0",
+          "debugBundle": "diagnostics/run-20261223T172922-be351979",
+          "layer": "integration"
+        },
+        "init-error-recovery": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172923-0a0c8340",
+          "traceId": "trace-20261223T172923-4fe91b4d",
+          "debugBundle": "diagnostics/run-20261223T172923-0a0c8340",
+          "layer": "integration"
+        },
+        "hotkey-single-fire": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172924-c897c478",
+          "traceId": "trace-20261223T172924-a49865ba",
+          "debugBundle": "diagnostics/run-20261223T172924-c897c478",
+          "layer": "integration"
+        },
+        "reload-no-duplicate-resources": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172925-39d2ed8a",
+          "traceId": "trace-20261223T172925-9e6cf532",
+          "debugBundle": "diagnostics/run-20261223T172925-39d2ed8a",
+          "layer": "integration"
+        },
+        "app-focus": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172927-4d1d69b8",
+          "traceId": "trace-20261223T172927-12d016b9",
+          "debugBundle": "diagnostics/run-20261223T172927-4d1d69b8",
+          "layer": "integration"
+        },
+        "window-split": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172928-0899a3dd",
+          "traceId": "trace-20261223T172928-a616f19a",
+          "debugBundle": "diagnostics/run-20261223T172928-0899a3dd",
+          "layer": "integration"
+        },
+        "layout-restore": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172929-fe5bb26e",
+          "traceId": "trace-20261223T172929-d0225d72",
+          "debugBundle": "diagnostics/run-20261223T172929-fe5bb26e",
+          "layer": "integration"
+        },
+        "target-window-closed": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172931-dc52bd80",
+          "traceId": "trace-20261223T172931-43da739d",
+          "debugBundle": "diagnostics/run-20261223T172931-dc52bd80",
+          "layer": "integration"
+        },
+        "version-rollback": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172932-52b978ea",
+          "traceId": "trace-20261223T172932-e6fca56c",
+          "debugBundle": "diagnostics/run-20261223T172932-52b978ea",
+          "layer": "integration"
+        },
+        "unknown-write-readback": {
+          "exit": 0,
+          "verdict": "pass",
+          "runId": "run-20261223T172935-fb4c33ed",
+          "traceId": "trace-20261223T172935-f321b458",
+          "debugBundle": "diagnostics/run-20261223T172935-fb4c33ed",
+          "layer": "integration"
+        }
+      },
+      "runIds": [
+        "run-20261223T172922-be351979",
+        "run-20261223T172923-0a0c8340",
+        "run-20261223T172924-c897c478",
+        "run-20261223T172925-39d2ed8a",
+        "run-20261223T172927-4d1d69b8",
+        "run-20261223T172928-0899a3dd",
+        "run-20261223T172929-fe5bb26e",
+        "run-20261223T172931-dc52bd80",
+        "run-20261223T172932-52b978ea",
+        "run-20261223T172935-fb4c33ed"
+      ],
+      "endInventoryHotkeyCount": 1,
+      "leftoverHelperPids": []
+    }
+  ],
+  "environmentNotes": {
+    "permissionInjectionNote": "macOS TCC Accessibility permission is left granted to avoid breaking user permissions; ACCESSIBILITY_PERMISSION_MISSING rule and blocked preflight are covered by unit tests and scope-block tests above.",
+    "triggerSources": "physical checks used hs.eventtap.keyStroke (events source=physical); hotkey soak used triggerSource=direct (events source=direct); neither is conflated.",
+    "mockVsReal": "Unit tests use pure logic fakes and are marked layer=unit; integration scenarios and this script use real HS2, real windows and real IPC readback.",
+    "scenariosWithFailedRunsCoveredByUnitTests": true
+  },
+  "setupBuildId": "b-20261223T172901-b11d7413",
+  "acceptanceMatrix": {
+    "hs2_dev_build": {
+      "cli": "dev build",
+      "positive": true,
+      "argNegative": true,
+      "permissionNegative": true
+    },
+    "hs2_config_reload": {
+      "cli": "dev reload",
+      "positive": true,
+      "argNegative": true,
+      "permissionNegative": true
+    },
+    "hs2_config_status": {
+      "cli": "dev status",
+      "positive": true
+    },
+    "hs2_diagnostics_tail": {
+      "cli": "dev diagnostics",
+      "positive": true,
+      "permissionNegative": true
+    },
+    "hs2_dev_diagnose": {
+      "cli": "dev diagnose",
+      "positive": true,
+      "permissionNegative": true
+    },
+    "hs2_dev_debug_export": {
+      "cli": "dev debug export",
+      "positive": true,
+      "permissionNegative": true
+    },
+    "hs2_runtime_inventory": {
+      "cli": "dev inventory",
+      "positive": true,
+      "permissionNegative": true
+    },
+    "hs2_event_tail": {
+      "cli": "dev events",
+      "positive": true,
+      "permissionNegative": true
+    },
+    "hs2_dev_versions": {
+      "cli": "dev versions",
+      "positive": true
+    },
+    "hs2_dev_rollback": {
+      "cli": "dev rollback",
+      "positive": true,
+      "permissionNegative": true
+    },
+    "hs2_capabilities": {
+      "cli": "dev capabilities",
+      "positive": true
+    },
+    "hs2_dev_scaffold": {
+      "cli": "dev scaffold",
+      "positive": true,
+      "argNegative": true,
+      "permissionNegative": true
+    },
+    "hs2_dev_test": {
+      "cli": "dev test",
+      "positive": true,
+      "argNegative": true,
+      "permissionNegative": true
+    }
+  },
+  "dailyHs2Restarted": true,
+  "dailyInitUnchanged": true,
+  "configRestored": true,
+  "credentialsRestored": true,
+  "serviceOnlineAfterRestore": true,
+  "devEnabledRestored": true,
+  "leftoverTestWindowsPids": [],
+  "cleanupNotes": [],
+  "summary": {
+    "pass": 36,
+    "fail": 0,
+    "blocked": 0,
+    "inconclusive": 0
+  },
+  "cleanupPassed": true,
+  "hardGateComplete": true,
+  "pass": true
+}

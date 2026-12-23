@@ -1,8 +1,17 @@
 import { sdk } from './sdk';
+import { SCENARIO_CATALOG } from './scenarios';
 
 declare const __HS2PILOT_BUILD_ID__: string;
 
+export { SCENARIO_CATALOG } from './scenarios';
 export const BUILD_ID = typeof __HS2PILOT_BUILD_ID__ === 'string' ? __HS2PILOT_BUILD_ID__ : 'unversioned';
+
+let activeDirectTrigger: (() => number) | null = null;
+
+export function testTrigger(): number {
+  if (!activeDirectTrigger) throw new Error('test hotkey trigger is not initialized');
+  return activeDirectTrigger();
+}
 
 export function startWith(mode: string, opts: { buildId?: string } = {}): { buildId: string; listeners: number } {
   const g = globalThis as unknown as Record<string, unknown>;
@@ -27,7 +36,8 @@ export function startWith(mode: string, opts: { buildId?: string } = {}): { buil
   const directHandler = sdk.wrap('test-hotkey', function (): void { runAction('direct'); });
   const hk = hs.hotkey.bind(['ctrl', 'alt', 'shift'], 'p', physicalHandler);
   sdk.register('hotkey', 'test-hotkey', 'ctrl-alt-shift-p', hk);
-  g.__hs2PilotTestTrigger = function () { directHandler(); return count; };
+  activeDirectTrigger = function () { directHandler(); return count; };
+  g.__hs2PilotTestTrigger = activeDirectTrigger;
   sdk.emit('loaded', 'bundle-initialized', { buildId: buildId, mode: mode });
   if (mode === 'init-partial-fail') {
     throw new Error('injected failure after partial resource registration');

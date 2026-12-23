@@ -26,6 +26,7 @@ type RestoreResult struct {
 
 type AttemptResult struct {
 	Attempt       int               `json:"attempt"`
+	TraceID       string            `json:"traceId,omitempty"`
 	Verdict       string            `json:"verdict"`
 	Reason        string            `json:"reason,omitempty"`
 	BuildID       string            `json:"buildId,omitempty"`

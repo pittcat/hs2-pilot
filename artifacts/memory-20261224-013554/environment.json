@@ -1,0 +1,6 @@
+{
+  "sw_vers": "ProductName:\t\tmacOS\nProductVersion:\t\t27.3.1\nBuildVersion:\t\t26C91",
+  "arch": "arm64",
+  "go": "go version go1.27.5 darwin/arm64",
+  "tool": "memrunner sampling /bin/ps RSS every 1s; service-only RSS (excludes MCP client and hs2 child processes)"
+}

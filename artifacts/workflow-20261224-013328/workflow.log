@@ -1,0 +1,347 @@
+=== P2 exit=0 ===
+{
+  "targets": {
+    "leftId": 4376,
+    "leftPid": 57901,
+    "rightId": 4377,
+    "rightPid": 37925
+  },
+  "candidateCacheOriginalUsed": true,
+  "T09_restartThenRestoreTwice": {
+    "first": {
+      "alreadyRestored": false,
+      "focusRestored": true,
+      "ok": true,
+      "requestId": "mcp_516e0f1d97254b90",
+      "restored": [
+        4376,
+        4377
+      ],
+      "skipped": [],
+      "snapshotId": "snp_b237c8d984b6e455",
+      "status": "restored"
+    },
+    "secondAlready": true
+  },
+  "T10_manualMoveConflict": {
+    "exitCode": 1,
+    "code": "CONFLICT",
+    "scenePreserved": true
+  },
+  "T06_concurrentSplit": {
+    "aCode": "ok",
+    "bCode": "CONFLICT"
+  },
+  "thirdWindowFrameDiffCount": {
+    "missingCount": 0,
+    "addedCount": 0
+  },
+  "summary": {
+    "rounds": 20,
+    "splitExitOk": 20,
+    "restoreExitOk": 20,
+    "dryNoSideEffectCount": 20,
+    "axSplitLe2pt": {
+      "left": 20,
+      "right": 20
+    },
+    "axRestoreLe2pt": {
+      "left": 20,
+      "right": 20
+    },
+    "focusRestoredExact": 20,
+    "splitP50ms": 542.9,
+    "restoreP50ms": 744.4
+  },
+  "fatalError": null
+}
+
+
+=== P2-preview exit=0 ===
+{"autoPass": true, "fatalError": null, "outDir": "/Users/pittcat/Dev/lua/hs2-pilot/artifacts/workflow-20261224-013328/p2-preview"}
+
+
+=== P3 exit=0 ===
+{
+  "search20Exact": 20,
+  "inspect20Exact": 20,
+  "ambiguity": {
+    "ambiguous": true,
+    "count": 12
+  },
+  "missingFound": false,
+  "candidateSchemas": 7,
+  "needsReview": 15,
+  "checked5": [
+    {
+      "symbol": "hs.ipc.start",
+      "valid": true
+    },
+    {
+      "symbol": "hs.ipc.stop",
+      "valid": true
+    },
+    {
+      "symbol": "hs.permissions.checkAccessibility",
+      "valid": true
+    },
+    {
+      "symbol": "hs.permissions.checkScreenRecording",
+      "valid": true
+    },
+    {
+      "symbol": "hs.permissions.checkNotifications",
+      "valid": true
+    }
+  ],
+  "complexRejectReasons": {
+    "hs.window.forID": [
+      "object_handle_or_complex_return:HSWindow | null"
+    ],
+    "hs.notify.show": [
+      "callback_param:callback"
+    ],
+    "hs.hotkey.bind": [
+      "complex_param_type:mods",
+      "complex_param_type:key",
+      "callback_param:onPressed",
+      "callback_param:onReleased",
+      "callback_param:onRepeat",
+      "object_handle_or_complex_return:HSHotkey | null"
+    ]
+  },
+  "T12_diff": {
+    "changed": true,
+    "previousSha256": "f522813ae3264bdd8458579ce7abc5a4025c35ed8d53d5f4e5132cf14cdbc3ef",
+    "currentSha256": "b441dc9e64734f1f4bb8b2b6e84ac9c4ae8f46f9c45df456353ecec5d49dbef8",
+    "added": [],
+    "removed": [],
+    "changedSignatures": [
+      "hs.ipc.start"
+    ]
+  },
+  "toolsAndPermissionsUnchanged": true,
+  "pass": true
+}
+
+
+=== P4 exit=0 ===
+{
+  "originalConfigLocation": "~/.config/Hammerspoon2/init.js",
+  "dailyInitShaBefore": "605c0ac9d4f0dec107cdb808e72061283777968eeced8801988753bcd89fd769",
+  "reloads": [
+    {
+      "i": 1,
+      "exit": 0,
+      "buildId": "b-20261223T173443-b3fdc5b7",
+      "runtimeId": "rt-my0exfe0-g565gh",
+      "listeners": 1,
+      "verifiedWindowQuery": true,
+      "code": null,
+      "data": null
+    },
+    {
+      "i": 2,
+      "exit": 0,
+      "buildId": "b-20261223T173444-f75064ae",
+      "runtimeId": "rt-my0exg9w-1scmgy",
+      "listeners": 1,
+      "verifiedWindowQuery": true,
+      "code": null,
+      "data": null
+    },
+    {
+      "i": 3,
+      "exit": 0,
+      "buildId": "b-20261223T173445-b43810e1",
+      "runtimeId": "rt-my0exgzn-5elp05",
+      "listeners": 1,
+      "verifiedWindowQuery": true,
+      "code": null,
+      "data": null
+    },
+    {
+      "i": 4,
+      "exit": 0,
+      "buildId": "b-20261223T173446-a05eafa6",
+      "runtimeId": "rt-my0exhpm-d5ul23",
+      "listeners": 1,
+      "verifiedWindowQuery": true,
+      "code": null,
+      "data": null
+    },
+    {
+      "i": 5,
+      "exit": 0,
+      "buildId": "b-20261223T173446-9f24a568",
+      "runtimeId": "rt-my0exiey-4f7g3o",
+      "listeners": 1,
+      "verifiedWindowQuery": true,
+      "code": null,
+      "data": null
+    },
+    {
+      "i": 6,
+      "exit": 0,
+      "buildId": "b-20261223T173447-70102347",
+      "runtimeId": "rt-my0exj4g-al5u9h",
+      "listeners": 1,
+      "verifiedWindowQuery": true,
+      "code": null,
+      "data": null
+    },
+    {
+      "i": 7,
+      "exit": 0,
+      "buildId": "b-20261223T173448-82bc9bdc",
+      "runtimeId": "rt-my0exjts-aujv3d",
+      "listeners": 1,
+      "verifiedWindowQuery": true,
+      "code": null,
+      "data": null
+    },
+    {
+      "i": 8,
+      "exit": 0,
+      "buildId": "b-20261223T173449-1aea95cc",
+      "runtimeId": "rt-my0exkjc-6xxi1u",
+      "listeners": 1,
+      "verifiedWindowQuery": true,
+      "code": null,
+      "data": null
+    },
+    {
+      "i": 9,
+      "exit": 0,
+      "buildId": "b-20261223T173450-5052cd30",
+      "runtimeId": "rt-my0exl86-3975gp",
+      "listeners": 1,
+      "verifiedWindowQuery": true,
+      "code": null,
+      "data": null
+    },
+    {
+      "i": 10,
+      "exit": 0,
+      "buildId": "b-20261223T173451-f8518c40",
+      "runtimeId": "rt-my0exlxd-am0n8n",
+      "listeners": 1,
+      "verifiedWindowQuery": true,
+      "code": null,
+      "data": null
+    }
+  ],
+  "setupBuildId": "b-20261223T173441-40b23728",
+  "lastGoodBuildId": "b-20261223T173451-f8518c40",
+  "uniqueRuntimeIdsOver10Reloads": 10,
+  "T14_hotkeyAfter10Reloads": {
+    "eventCount": 1,
+    "events": [
+      {
+        "buildId": "b-20261223T173451-f8518c40",
+        "cursor": "rt-my0exlxd-am0n8n:2",
+        "data": {
+          "count": 1,
+          "source": "physical"
+        },
+        "level": "info",
+        "message": "test hotkey triggered via physical",
+        "runtimeId": "rt-my0exlxd-am0n8n",
+        "seq": 2,
+        "sourceMapped": false,
+        "stack": [],
+        "stage": "event",
+        "ts": 1798047292485
+      }
+    ],
+    "repeatQueryCount": 1,
+    "homePathLeakedInDiag": false
+  },
+  "U3InventoryAndEvents": {
+    "hotkeyCountAfter10Reloads": 1,
+    "coverage": "instrumented resources only",
+    "physicalCount": 1,
+    "physicalSources": [
+      "physical"
+    ],
+    "directCount": 1,
+    "directSources": [
+      "direct"
+    ],
+    "triggerDelta": 2
+  },
+  "TSCompileFailure": {
+    "exit": 1,
+    "code": "CONFIG_BUILD_FAILED",
+    "runningBuildIdStill": "b-20261223T173451-f8518c40",
+    "stillGood": true,
+    "diagCount": 1,
+    "travExit": 2,
+    "travCode": "INVALID_ARGUMENT"
+  },
+  "CandidateSyntaxFailure": {
+    "exit": 1,
+    "code": "SYNTAX_CHECK_FAILED",
+    "stage": "syntax",
+    "runningUntouched": true
+  },
+  "RuntimeFailureRollback": {
+    "exit": 1,
+    "code": "RUNTIME_INIT_FAILED",
+    "detailsStage": "runtime_init",
+    "previousRestoredFromDisk": true,
+    "rollbackReloadVerified": true,
+    "statusBuildIdAfter": "b-20261223T173451-f8518c40"
+  },
+  "WrongBuildIdRollback": {
+    "exit": 1,
+    "code": "BUILD_ID_MISMATCH",
+    "rollbackReloadVerified": true,
+    "statusBuildIdAfter": "b-20261223T173451-f8518c40"
+  },
+  "CallbackErrorDiagnosis": {
+    "items": 1,
+    "sourceMapped": true,
+    "mappedStack": [
+      "c (src/bundle.ts:32:17)",
+      "src/bundle.ts:36:69",
+      "@file:///var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-devtest-8cwlgapq/init.js:168:25",
+      "w (src/bundle.ts:39:39)",
+      "eval code@",
+      "eval@[native code]",
+      "@"
+    ],
+    "diagVerdict": "failed",
+    "diagStage": "business_callback",
+    "cbFinding": 1,
+    "evidenceCount": 2,
+    "exportComplete": true,
+    "exportManifest": "~/Library/Application Support/hs2-pilot/diagnostics/run-20261223T173501-d55e5c6c/manifest.json"
+  },
+  "preIPCBuildId": "b-20261223T173501-b31b0eb5",
+  "IPCDisconnect": {
+    "exit": 1,
+    "code": "IPC_UNREACHABLE",
+    "previousRestoredFromDisk": true,
+    "rollbackReloadVerifiedByBridge": false,
+    "manualStepsProvided": true
+  },
+  "hs2RestartedForIPCRecovery": true,
+  "IPCRecoveredBuildId": "b-20261223T173501-b31b0eb5",
+  "P2AfterP4Recovery": {
+    "saveExit": 0,
+    "splitExit": 0,
+    "restoreExit": 0,
+    "status": "restored"
+  },
+  "dailyHs2Restarted": true,
+  "dailyRuntimeCheck": "{\"ipc\":true,\"preview\":\"function\"}",
+  "dailyInitUnchanged": true,
+  "pass": true
+}
+
+
+=== P5 exit=0 ===
+{"automatedPass": true, "outDir": "/Users/pittcat/Dev/lua/hs2-pilot/artifacts/workflow-20261224-013328/p5", "fatalError": null}
+
+

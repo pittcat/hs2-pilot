@@ -210,6 +210,47 @@ export function previewBridge(args: Record<string, unknown>): unknown {
   return result;
 }
 
+export function devScenario(args: Record<string, unknown>): Record<string, unknown> {
+  const action = args.action as string;
+  const params = (args.params || {}) as Record<string, unknown>;
+  const g = globalThis as unknown as Record<string, unknown>;
+  const st = (g.__hs2PilotDev || {}) as Record<string, unknown>;
+  const mod = (g.__hs2PilotDevModule || null) as { testTrigger?: () => number; SCENARIO_CATALOG?: unknown } | null;
+  if (action === 'discover') {
+    const trig = mod && typeof mod.testTrigger === 'function' ? mod.testTrigger : (g.__hs2PilotTestTrigger as (() => number) | undefined);
+    return {
+      ok: true, runtimeId: st.runtimeId || null, buildId: st.buildId || null, ready: !!st.ready,
+      hasTestTrigger: typeof trig === 'function',
+      catalog: mod && mod.SCENARIO_CATALOG ? mod.SCENARIO_CATALOG : (st.scenarioCatalog || null),
+      capabilities: st.capabilities || null,
+    };
+  }
+  if (action === 'preflight') {
+    return { ok: true, ready: !!st.ready, runtimeId: st.runtimeId || null, scenario: params.scenario || null };
+  }
+  if (action === 'act') {
+    const sub = params.subAction as string;
+    if (sub === 'hotkey-direct') {
+      const fn = mod && typeof mod.testTrigger === 'function' ? mod.testTrigger : (g.__hs2PilotTestTrigger as (() => number) | undefined);
+      if (typeof fn !== 'function') throw new PilotError('SCENARIO_TRIGGER_UNAVAILABLE', 'test bundle does not expose a direct hotkey test trigger');
+      const count = fn.call(mod);
+      return { ok: true, source: 'direct', count: count };
+    }
+    if (sub === 'hotkey-physical') {
+      hs.eventtap.keyStroke(['ctrl', 'alt', 'shift'], 'p');
+      return { ok: true, source: 'physical', sent: true };
+    }
+    if (sub === 'close-test-window') {
+      const wid = requireInt(params.windowId, 'windowId', 1, 2147483647);
+      const w = hs.window.forID(wid);
+      if (!w) return { ok: false, closed: false, id: wid, reason: 'window_not_found' };
+      const closed = w.close();
+      return { ok: closed, closed: closed, id: wid };
+    }
+  }
+  return { ok: true, action: action };
+}
+
 export function healthData(): Record<string, unknown> {
   const f = hs.window.focusedWindow();
   return {

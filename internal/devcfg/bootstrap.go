@@ -98,7 +98,7 @@ hs.ipc.start()
   }
   var state = {
     runtimeId: runtimeId, buildId: null, ready: false, listeners: 0, stage: 'boot', ts: Date.now(),
-    events: events, dropped: 0, traces: traces, resources: resources, bizEvents: bizEvents, bizDropped: 0,
+    events: events, dropped: 0, traces: traces, resources: resources, bizEvents: bizEvents, bizDropped: 0, scenarioCatalog: null,
     capabilities: { unhandledAsyncErrors: 'unavailable', consoleCapture: false, coverage: 'SDK-registered resources and bootstrap/instrumented events only' }
   }
   function levelForStage(stage) {
@@ -317,6 +317,7 @@ hs.ipc.start()
   try {
     var mod = require(%s)
     globalThis.__hs2PilotDevModule = mod
+    if (mod && mod.SCENARIO_CATALOG) state.scenarioCatalog = mod.SCENARIO_CATALOG
     if (mod && mod.BUILD_ID) state.buildId = String(mod.BUILD_ID)
     if (mod && typeof mod.start === 'function') {
       var r = mod.start({ buildId: state.buildId || mod.BUILD_ID })

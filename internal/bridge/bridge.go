@@ -118,7 +118,7 @@ func New(hs2Path string, pilotJS, bundleID string) *Bridge {
 
 func IsWriteOp(op string) bool {
 	switch op {
-	case "windows.applyFrames", "window.focus", "preview.bridge", "notify.enqueue", "config.reload":
+	case "windows.applyFrames", "window.focus", "preview.bridge", "notify.enqueue", "config.reload", "dev.scenario":
 		return true
 	}
 	return false

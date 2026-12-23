@@ -2,13 +2,19 @@
   "name": "split-layout",
   "title": "Two-window split toggle layout",
   "purpose": "Bind ctrl-alt-shift-l to toggle a two-window left/right split on the focused window's screen usable frame, restoring saved frames on second press.",
-  "apis": ["hs.hotkey.bind", "hs.window.focusedWindow", "hs.window.orderedWindows", "HSWindow.moveAndResize"],
+  "apis": [
+    "hs.hotkey.bind",
+    "hs.window.focusedWindow",
+    "hs.window.orderedWindows",
+    "HSWindow.moveAndResize"
+  ],
   "registration": "Registers hotkey resource id 'split-toggle' via registerResource and counts toggles with markTriggered.",
   "cleanup": "stop() destroys hotkey handle and stops SDK resources; layout restore is done by toggle/restoreOriginalFrames using saved window IDs and frames.",
   "verify": [
     "Open two standard windows on the same screen; build and reload template entry.",
     "Trigger ctrl-alt-shift-l and verify windowFrame assertions on the two windows with readback.",
-    "Trigger again (or run restore scenario) and verify restoredState equals original frames."
+    "Trigger again (or run restore scenario) and verify restoredState equals original frames.",
+    "Or run fixed layout-restore scenario via hs2-pilot dev test --scenario layout-restore --json"
   ],
-  "scenario": "split-and-restore"
+  "scenario": "window-split"
 }
