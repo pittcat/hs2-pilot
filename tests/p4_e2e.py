@@ -50,6 +50,11 @@ def dev_status():
     _, d = cli(['dev', 'status'], token=os.path.join(CRED, 'dev.token'))
     return d
 
+def write_entry(name, mode):
+    path = os.path.join(test_dir, 'project', 'src', name)
+    with open(path, 'w') as f:
+        f.write("export { BUILD_ID } from './bundle';\nimport { startWith } from './bundle';\nexport function start(opts: { buildId?: string } = {}) { return startWith('" + mode + "', opts); }\n")
+
 try:
     rc, setup = cli(['dev', 'setup', '--test-dir', test_dir])
     assert rc == 0, setup
@@ -68,36 +73,56 @@ try:
         time.sleep(0.3)
     assert (st.get('runtime') or {}).get('buildId') == init_build, st
 
-    # 10 consecutive reloads with distinct expectedBuildId
+    # 10 consecutive reloads with server-generated buildIds.
     seen_runtimes = set()
+    last_good_build_id = None
     for i in range(1, 11):
-        bid = f'p4-good-{i:02d}'
-        rc, b = cli(['dev', 'build', '--build-id', bid])
-        assert rc == 0, b
+        rc, b = cli(['dev', 'build'])
+        assert rc == 0 and b.get('deployed') is False and b.get('built') is True, b
+        bid = b['buildId']
+        if i == 10:
+            last_good_build_id = bid
         rc, r = cli(['dev', 'reload', '--expected-build-id', bid], token=os.path.join(CRED, 'dev.token'))
         results['reloads'].append({'i': i, 'exit': rc, 'buildId': r.get('buildId'), 'runtimeId': r.get('runtimeId'), 'listeners': r.get('listeners'), 'verifiedWindowQuery': r.get('verifiedWindowQuery'), 'code': r.get('code'), 'data': r.get('details')})
         assert rc == 0 and r.get('reloaded') is True and r.get('verifiedWindowQuery') is True, r
         seen_runtimes.add(r['runtimeId'])
+    results['lastGoodBuildId'] = last_good_build_id
     results['uniqueRuntimeIdsOver10Reloads'] = len(seen_runtimes)
 
-    # T14: trigger real test hotkey ONCE after 10 reloads -> exactly one event.
+    # Physical hotkey once after 10 reloads -> exactly one event read via incremental cursor, no duplicate on re-poll.
+    _, d0 = cli(['dev', 'diagnostics', '--limit', '50'], token=os.path.join(CRED, 'dev.token'))
+    cursor0 = d0.get('nextCursor')
     subprocess.run(['hs2', '--no-prompt'], input="hs.eventtap.keyStroke(['ctrl','alt','shift'], 'p'); JSON.stringify({sent:true})\n", text=True, capture_output=True, timeout=5)
     evs = []
-    for _ in range(12):
-        time.sleep(0.4)
-        _, diag = cli(['dev', 'diagnostics', '--limit', '50'], token=os.path.join(CRED, 'dev.token'))
-        evs = [e for e in diag.get('items', []) if e.get('stage') == 'event']
-        if evs:
+    cur = cursor0
+    for i in range(12):
+        time.sleep(0.3)
+        args = ['dev', 'diagnostics', '--limit', '50', '--stage', 'event'] + (['--after', cur] if cur else [])
+        _, diag = cli(args, token=os.path.join(CRED, 'dev.token'))
+        evs.extend([e for e in diag.get('items', []) if e.get('stage') == 'event'])
+        if diag.get('nextCursor'):
+            cur = diag['nextCursor']
+        if len(evs) >= 1 and i >= 3:
             break
-    results['T14_hotkeyAfter10Reloads'] = {'eventCount': len(evs), 'events': evs, 'homePathLeakedInDiag': '/Users/pittcat' in json.dumps(diag.get('items', []))}
+    _, diag_again = cli(['dev', 'diagnostics', '--after', cursor0, '--limit', '50', '--stage', 'event'], token=os.path.join(CRED, 'dev.token'))
+    results['T14_hotkeyAfter10Reloads'] = {
+        'eventCount': len(evs), 'events': evs, 'repeatQueryCount': len(diag_again.get('items', [])),
+        'homePathLeakedInDiag': '/Users/pittcat' in json.dumps(diag.get('items', [])),
+    }
 
-    # TS compile error (local build fails, candidate & running bundle untouched).
-    bad_ts = os.path.join(test_dir, 'project', 'broken.ts')
+    # TS compile error via relative entry + path traversal rejection.
+    bad_ts = os.path.join(test_dir, 'project', 'src', 'broken.ts')
     with open(bad_ts, 'w') as f:
         f.write('const wrongType: number = "pure-type-error-not-syntax"; export const broken = wrongType;\n')
-    rc_build, bfail = cli(['dev', 'build', '--build-id', 'bad-ts-compile', '--entry', bad_ts])
+    rc_build, bfail = cli(['dev', 'build', '--entry', 'src/broken.ts'])
     st_after_build_fail = dev_status()
-    results['TSCompileFailure'] = {'exit': rc_build, 'code': bfail.get('code'), 'runningBuildIdStill': ((st_after_build_fail.get('runtime') or {}).get('buildId')), 'stillGood': ((st_after_build_fail.get('runtime') or {}).get('buildId') == 'p4-good-10')}
+    rc_trav, btrav = cli(['dev', 'build', '--entry', '../outside.ts'])
+    results['TSCompileFailure'] = {
+        'exit': rc_build, 'code': bfail.get('code'), 'runningBuildIdStill': ((st_after_build_fail.get('runtime') or {}).get('buildId')),
+        'stillGood': ((st_after_build_fail.get('runtime') or {}).get('buildId') == last_good_build_id),
+        'diagCount': len((bfail.get('details') or {}).get('diagnostics') or []),
+        'travExit': rc_trav, 'travCode': btrav.get('code'),
+    }
 
     # Candidate syntax check failure (corrupted JS candidate rejected before deployment).
     cand_path = os.path.join(test_dir, 'project', 'dist', 'bundle.js')
@@ -110,12 +135,13 @@ try:
     with open(cand_path, 'wb') as f:
         f.write(good_cand_backup)
     os.chmod(cand_path, 0o600)
-    results['CandidateSyntaxFailure'] = {'exit': rc_syn, 'code': synfail.get('code'), 'stage': (synfail.get('details') or {}).get('stage'), 'runningUntouched': ((st_after_syn.get('runtime') or {}).get('buildId') == 'p4-good-10')}
+    results['CandidateSyntaxFailure'] = {'exit': rc_syn, 'code': synfail.get('code'), 'stage': (synfail.get('details') or {}).get('stage'), 'runningUntouched': ((st_after_syn.get('runtime') or {}).get('buildId') == last_good_build_id)}
 
     # Runtime exception injection -> automatic rollback and verified reload of previous bundle.
-    rc_rb, _ = cli(['dev', 'build', '--build-id', 'runtime-fail-1'])
-    assert rc_rb == 0
-    rc_rf, rfail = cli(['dev', 'reload', '--expected-build-id', 'runtime-fail-1'], token=os.path.join(CRED, 'dev.token'))
+    write_entry('fail_init.ts', 'runtime-fail')
+    rc_rb, b_rb = cli(['dev', 'build', '--entry', 'src/fail_init.ts'])
+    assert rc_rb == 0, b_rb
+    rc_rf, rfail = cli(['dev', 'reload', '--expected-build-id', b_rb['buildId']], token=os.path.join(CRED, 'dev.token'))
     time.sleep(0.5)
     st_rf = dev_status()
     results['RuntimeFailureRollback'] = {
@@ -126,7 +152,8 @@ try:
     }
 
     # Wrong buildId injection -> BUILD_ID_MISMATCH and rollback.
-    cli(['dev', 'build', '--build-id', 'actual-other-build'])
+    rc_ob, b_ob = cli(['dev', 'build'])
+    assert rc_ob == 0, b_ob
     rc_wb, wbfail = cli(['dev', 'reload', '--expected-build-id', 'expected-build-id-X'], token=os.path.join(CRED, 'dev.token'))
     time.sleep(0.5)
     st_wb = dev_status()
@@ -135,16 +162,45 @@ try:
         'statusBuildIdAfter': ((st_wb.get('runtime') or {}).get('buildId')),
     }
 
+    # U2 callback exception -> source map mapped TS location + diagnose finding + debug export.
+    write_entry('fail_cb.ts', 'callback-fail')
+    rc_cb, b_cb = cli(['dev', 'build', '--entry', 'src/fail_cb.ts'])
+    assert rc_cb == 0, b_cb
+    rc_cbr, cbr = cli(['dev', 'reload', '--expected-build-id', b_cb['buildId']], token=os.path.join(CRED, 'dev.token'))
+    assert rc_cbr == 0 and cbr.get('verifiedWindowQuery') is True, cbr
+    subprocess.run(['hs2', '--no-prompt'], input='(globalThis.__hs2PilotTestTrigger ? globalThis.__hs2PilotTestTrigger() : 0); JSON.stringify({triggered:true})\n', text=True, capture_output=True, timeout=5)
+    time.sleep(0.4)
+    _, diag_cb = cli(['dev', 'diagnostics', '--level', 'error', '--stage', 'callback'], token=os.path.join(CRED, 'dev.token'))
+    _, diag_cb_out = cli(['dev', 'diagnose', '--build-id', b_cb['buildId'], '--include-state'], token=os.path.join(CRED, 'dev.token'))
+    _, exp_out = cli(['dev', 'debug', 'export'], token=os.path.join(CRED, 'dev.token'))
+    cb_findings = [f for f in diag_cb_out.get('findings', []) if f.get('code') == 'CALLBACK_THROWN']
+    cb_items = diag_cb.get('items', [])
+    mapped_item = next((e for e in cb_items if e.get('sourceMapped')), None)
+    results['CallbackErrorDiagnosis'] = {
+        'items': len(cb_items), 'sourceMapped': bool(mapped_item), 'mappedStack': mapped_item.get('stack') if mapped_item else None,
+        'diagVerdict': diag_cb_out.get('verdict'), 'diagStage': diag_cb_out.get('failureStage'), 'cbFinding': len(cb_findings),
+        'evidenceCount': len(cb_findings[0].get('evidence', [])) if cb_findings else 0,
+        'exportComplete': exp_out.get('complete'), 'exportManifest': exp_out.get('manifestPath'),
+    }
+
+    # Restore a clean normal running build first so IPC failure restores a known-good previous version.
+    rc_norm, b_norm = cli(['dev', 'build'])
+    assert rc_norm == 0, b_norm
+    rc_normr, normr = cli(['dev', 'reload', '--expected-build-id', b_norm['buildId']], token=os.path.join(CRED, 'dev.token'))
+    assert rc_normr == 0, normr
+    pre_ipc_build_id = b_norm['buildId']
     # IPC disconnect injection: business calls hs.ipc.stop(); Manager restores files externally; external process restart recovers.
-    cli(['dev', 'build', '--build-id', 'ipc-stop-test'])
-    rc_ip, ipfail = cli(['dev', 'reload', '--expected-build-id', 'ipc-stop-test'], token=os.path.join(CRED, 'dev.token'), timeout=45)
+    write_entry('fail_ipc.ts', 'ipc-stop')
+    rc_ib, b_ib = cli(['dev', 'build', '--entry', 'src/fail_ipc.ts'])
+    assert rc_ib == 0, b_ib
+    rc_ip, ipfail = cli(['dev', 'reload', '--expected-build-id', b_ib['buildId']], token=os.path.join(CRED, 'dev.token'), timeout=45)
+    results['preIPCBuildId'] = pre_ipc_build_id
     results['IPCDisconnect'] = {
         'exit': rc_ip, 'code': ipfail.get('code'),
         'previousRestoredFromDisk': (ipfail.get('details') or {}).get('previousRestoredFromDisk'),
         'rollbackReloadVerifiedByBridge': (ipfail.get('details') or {}).get('rollbackReloadVerified'),
         'manualStepsProvided': bool((ipfail.get('details') or {}).get('manualRecovery')),
     }
-    # Restart process externally (disk already has restored bundle.js) and verify recovery.
     results['hs2RestartedForIPCRecovery'] = restart_hs2()
     for _ in range(30):
         st_ip = dev_status()
@@ -180,6 +236,7 @@ finally:
     results['dailyInitUnchanged'] = (hashlib.sha256(open(daily_init, 'rb').read()).hexdigest() == daily_init_sha)
     cli(['config', 'set', '--dev-enabled=false'])
     subprocess.run([BIN, 'service', 'restart', '--json'], capture_output=True, text=True)
+    shutil.rmtree(test_dir, ignore_errors=True)
     json.dump(results, open(os.path.join(OUT_DIR, 'results.json'), 'w'), ensure_ascii=False, indent=2)
     with open(os.path.join(OUT_DIR, 'trace.jsonl'), 'w') as f:
         for t in trace:
@@ -187,18 +244,24 @@ finally:
 
 def _p4_ok():
     r = results
+    cb = r.get('CallbackErrorDiagnosis') or {}
     return (not r.get('fatalError')
         and r.get('uniqueRuntimeIdsOver10Reloads') == 10
         and (r.get('T14_hotkeyAfter10Reloads') or {}).get('eventCount') == 1
+        and (r.get('T14_hotkeyAfter10Reloads') or {}).get('repeatQueryCount') == 1
         and (r.get('TSCompileFailure') or {}).get('stillGood') is True and (r.get('TSCompileFailure') or {}).get('code') == 'CONFIG_BUILD_FAILED'
+        and (r.get('TSCompileFailure') or {}).get('diagCount', 0) >= 1
+        and (r.get('TSCompileFailure') or {}).get('travCode') == 'INVALID_ARGUMENT' and (r.get('TSCompileFailure') or {}).get('travExit') == 2
         and (r.get('CandidateSyntaxFailure') or {}).get('code') == 'SYNTAX_CHECK_FAILED'
         and (r.get('RuntimeFailureRollback') or {}).get('rollbackReloadVerified') is True
         and (r.get('WrongBuildIdRollback') or {}).get('code') == 'BUILD_ID_MISMATCH'
+        and cb.get('sourceMapped') is True and cb.get('cbFinding') == 1 and cb.get('diagVerdict') == 'failed' and cb.get('exportComplete') is True
         and (r.get('IPCDisconnect') or {}).get('code') == 'IPC_UNREACHABLE'
         and (r.get('IPCDisconnect') or {}).get('previousRestoredFromDisk') is True
-        and r.get('IPCRecoveredBuildId') == 'p4-good-10'
+        and r.get('IPCRecoveredBuildId') == r.get('preIPCBuildId')
         and (r.get('P2AfterP4Recovery') or {}).get('status') == 'restored'
         and r.get('dailyInitUnchanged') is True and r.get('dailyHs2Restarted') is True)
+
 results['pass'] = _p4_ok()
 json.dump(results, open(os.path.join(OUT_DIR, 'results.json'), 'w'), ensure_ascii=False, indent=2)
 print(json.dumps(results, ensure_ascii=False, indent=2))

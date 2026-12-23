@@ -25,17 +25,17 @@ type RestoreResult struct {
 }
 
 type AttemptResult struct {
-	Attempt      int                `json:"attempt"`
-	Verdict      string             `json:"verdict"`
-	Reason       string             `json:"reason,omitempty"`
-	BuildID      string             `json:"buildId,omitempty"`
-	RuntimeID    string             `json:"runtimeId,omitempty"`
-	DurationMS   int64              `json:"durationMs"`
-	Assertions   []AssertionResult  `json:"assertions"`
+	Attempt       int               `json:"attempt"`
+	Verdict       string            `json:"verdict"`
+	Reason        string            `json:"reason,omitempty"`
+	BuildID       string            `json:"buildId,omitempty"`
+	RuntimeID     string            `json:"runtimeId,omitempty"`
+	DurationMS    int64             `json:"durationMs"`
+	Assertions    []AssertionResult `json:"assertions"`
 	StateReadback map[string]any    `json:"stateReadback,omitempty"`
-	Restore      RestoreResult      `json:"restore"`
-	Stages       []string           `json:"stages,omitempty"`
-	Evidence     map[string]any     `json:"evidence,omitempty"`
+	Restore       RestoreResult     `json:"restore"`
+	Stages        []string          `json:"stages,omitempty"`
+	Evidence      map[string]any    `json:"evidence,omitempty"`
 }
 
 type TestReport struct {

@@ -7,6 +7,7 @@ import (
 
 	"hs2-pilot/internal/bridge"
 	"hs2-pilot/internal/config"
+	"hs2-pilot/internal/devcfg"
 	"hs2-pilot/internal/policy"
 	"hs2-pilot/internal/protocol"
 )
@@ -25,8 +26,14 @@ func (f *fakeDevBuild) Build(ctx context.Context, entry string) (map[string]any,
 	f.calls++
 	return map[string]any{"built": true, "buildId": "b-server-1", "entry": "src/bundle.ts", "deployed": false}, nil
 }
-func (f *fakeDevBuild) Diagnostics(ctx context.Context, limit int) (map[string]any, error) {
+func (f *fakeDevBuild) Diagnostics(ctx context.Context, opts devcfg.DiagnosticsOpts) (map[string]any, error) {
 	return map[string]any{"items": []any{}}, nil
+}
+func (f *fakeDevBuild) Diagnose(ctx context.Context, opts devcfg.DiagnoseOpts) (map[string]any, error) {
+	return map[string]any{"verdict": "healthy"}, nil
+}
+func (f *fakeDevBuild) DebugExport(ctx context.Context, opts devcfg.DebugExportOpts) (map[string]any, error) {
+	return map[string]any{"exported": true}, nil
 }
 
 func TestDevBuildToolScopeFlagAndStrictArgs(t *testing.T) {

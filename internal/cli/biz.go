@@ -331,12 +331,86 @@ func (c *cliCtx) cmdDev(args []string) int {
 	case "diagnostics":
 		fs := newFlagSet("dev diagnostics")
 		limit := fs.Int("limit", 20, "")
+		after := fs.String("after", "", "")
+		buildID := fs.String("build-id", "", "")
+		var levels, stages multiFlag
+		fs.Var(&levels, "level", "repeatable or comma-separated level")
+		fs.Var(&stages, "stage", "repeatable or comma-separated stage")
 		if err := fs.Parse(args[1:]); err != nil || *limit < 1 || *limit > 100 || fs.NArg() > 0 {
-			return c.output(nil, protocol.E("INVALID_ARGUMENT", "limit must be in [1,100]", ""))
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "limit must be in [1,100] and no positional args allowed", "see dev --help"))
 		}
-		return c.output(c.callTool("hs2_diagnostics_tail", map[string]any{"limit": *limit}, "dev"))
+		m := map[string]any{"limit": *limit}
+		if *after != "" {
+			m["after"] = *after
+		}
+		if *buildID != "" {
+			m["buildId"] = *buildID
+		}
+		if len(levels) > 0 {
+			m["levels"] = []string(levels)
+		}
+		if len(stages) > 0 {
+			m["stages"] = []string(stages)
+		}
+		return c.output(c.callTool("hs2_diagnostics_tail", m, "dev"))
+	case "diagnose":
+		fs := newFlagSet("dev diagnose")
+		traceID := fs.String("trace-id", "", "")
+		buildID := fs.String("build-id", "", "")
+		compareTo := fs.String("compare-to", "", "")
+		incState := fs.Bool("include-state", false, "")
+		incEvents := fs.Bool("include-events", true, "")
+		if err := fs.Parse(args[1:]); err != nil || fs.NArg() > 0 {
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "invalid dev diagnose flags", "see dev --help"))
+		}
+		m := map[string]any{"includeEvents": *incEvents}
+		if *traceID != "" {
+			m["traceId"] = *traceID
+		}
+		if *buildID != "" {
+			m["buildId"] = *buildID
+		}
+		if *compareTo != "" {
+			m["compareToBuildId"] = *compareTo
+		}
+		if *incState {
+			m["includeState"] = true
+		}
+		return c.output(c.callTool("hs2_dev_diagnose", m, "dev"))
+	case "debug":
+		if len(args) < 2 || args[1] != "export" {
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "expected: dev debug export [--trace-id <ID> | --run-id <ID>]", "see dev --help"))
+		}
+		fs := newFlagSet("dev debug export")
+		traceID := fs.String("trace-id", "", "")
+		runID := fs.String("run-id", "", "")
+		if err := fs.Parse(args[2:]); err != nil || fs.NArg() > 0 || (*traceID != "" && *runID != "") {
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "pass only --trace-id or --run-id, never both or a path", "see dev --help"))
+		}
+		m := map[string]any{}
+		if *traceID != "" {
+			m["traceId"] = *traceID
+		}
+		if *runID != "" {
+			m["runId"] = *runID
+		}
+		return c.output(c.callTool("hs2_dev_debug_export", m, "dev"))
 	}
 	return c.output(nil, protocol.E("INVALID_ARGUMENT", "unknown dev subcommand", ""))
+}
+
+type multiFlag []string
+
+func (m *multiFlag) String() string { return strings.Join(*m, ",") }
+
+func (m *multiFlag) Set(v string) error {
+	for _, part := range strings.Split(v, ",") {
+		p := strings.TrimSpace(part)
+		if p != "" {
+			*m = append(*m, p)
+		}
+	}
+	return nil
 }
 
 func (c *cliCtx) cmdNotify(args []string) int {

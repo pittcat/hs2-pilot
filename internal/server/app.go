@@ -16,6 +16,7 @@ import (
 
 	"hs2-pilot/internal/bridge"
 	"hs2-pilot/internal/config"
+	"hs2-pilot/internal/devcfg"
 	"hs2-pilot/internal/layout"
 	"hs2-pilot/internal/policy"
 	"hs2-pilot/internal/protocol"
@@ -35,7 +36,9 @@ type DevController interface {
 	Status(ctx context.Context) (map[string]any, error)
 	Reload(ctx context.Context, expectedBuildID string) (map[string]any, error)
 	Build(ctx context.Context, entry string) (map[string]any, error)
-	Diagnostics(ctx context.Context, limit int) (map[string]any, error)
+	Diagnostics(ctx context.Context, opts devcfg.DiagnosticsOpts) (map[string]any, error)
+	Diagnose(ctx context.Context, opts devcfg.DiagnoseOpts) (map[string]any, error)
+	DebugExport(ctx context.Context, opts devcfg.DebugExportOpts) (map[string]any, error)
 }
 
 type App struct {
@@ -311,11 +314,15 @@ func (a *App) runToolInner(ctx context.Context, p policy.Principal, name string,
 		}
 		return a.Dev.Build(ctx, in.Entry)
 	case "hs2_diagnostics_tail":
-		if a.Dev == nil {
-			return nil, protocol.E("DEV_DISABLED", "diagnostics not configured", "")
+		if !a.Config.DevEnabled || a.Dev == nil {
+			return nil, protocol.E("DEV_DISABLED", "diagnostics require devEnabled=true and configured dev test directory", "run hs2-pilot config set --dev-enabled=true and restart service")
 		}
 		var in struct {
-			Limit int `json:"limit"`
+			After   string   `json:"after"`
+			Limit   int      `json:"limit"`
+			Levels  []string `json:"levels"`
+			Stages  []string `json:"stages"`
+			BuildID string   `json:"buildId"`
 		}
 		if err := decodeArgs(raw, &in); err != nil {
 			return nil, err
@@ -326,7 +333,42 @@ func (a *App) runToolInner(ctx context.Context, p policy.Principal, name string,
 		if in.Limit < 1 || in.Limit > 100 {
 			return nil, protocol.E("INVALID_ARGUMENT", "limit must be in [1,100]", "")
 		}
-		return a.Dev.Diagnostics(ctx, in.Limit)
+		return a.Dev.Diagnostics(ctx, devcfg.DiagnosticsOpts{
+			After: in.After, Limit: in.Limit, Levels: in.Levels, Stages: in.Stages, BuildID: in.BuildID,
+		})
+	case "hs2_dev_diagnose":
+		if !a.Config.DevEnabled || a.Dev == nil {
+			return nil, protocol.E("DEV_DISABLED", "dev diagnose requires devEnabled=true and configured dev test directory", "run hs2-pilot config set --dev-enabled=true and restart service")
+		}
+		var in struct {
+			TraceID          string `json:"traceId"`
+			BuildID          string `json:"buildId"`
+			CompareToBuildID string `json:"compareToBuildId"`
+			IncludeEvents    *bool  `json:"includeEvents"`
+			IncludeState     *bool  `json:"includeState"`
+		}
+		if err := decodeArgs(raw, &in); err != nil {
+			return nil, err
+		}
+		if strings.ContainsAny(in.TraceID+in.BuildID+in.CompareToBuildID, "\r\n\t ") {
+			return nil, protocol.E("INVALID_ARGUMENT", "traceId/buildId/compareToBuildId must not contain whitespace or control characters", "")
+		}
+		return a.Dev.Diagnose(ctx, devcfg.DiagnoseOpts{
+			TraceID: in.TraceID, BuildID: in.BuildID, CompareToBuildID: in.CompareToBuildID,
+			IncludeEvents: in.IncludeEvents, IncludeState: in.IncludeState,
+		})
+	case "hs2_dev_debug_export":
+		if !a.Config.DevEnabled || a.Dev == nil {
+			return nil, protocol.E("DEV_DISABLED", "debug export requires devEnabled=true and configured dev test directory", "run hs2-pilot config set --dev-enabled=true and restart service")
+		}
+		var in struct {
+			TraceID string `json:"traceId"`
+			RunID   string `json:"runId"`
+		}
+		if err := decodeArgs(raw, &in); err != nil {
+			return nil, err
+		}
+		return a.Dev.DebugExport(ctx, devcfg.DebugExportOpts{TraceID: in.TraceID, RunID: in.RunID})
 	case "hs2_notify_history":
 		if a.Notify == nil {
 			return map[string]any{"items": []any{}, "count": 0}, nil

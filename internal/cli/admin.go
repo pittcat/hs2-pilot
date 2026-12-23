@@ -65,9 +65,9 @@ func (c *cliCtx) cmdConfig(args []string) int {
 		return c.output(map[string]any{
 			"ok": true, "dir": c.dir, "configPath": filepath.Join(c.dir, "config.json"),
 			"hs2Path": cfg.HS2Path, "layoutEnabled": cfg.LayoutEnabled,
-			"credentials": []string{"inspect", "layout", "titles"},
+			"credentials":   []string{"inspect", "layout", "titles"},
 			"credentialDir": filepath.Join(c.dir, "credentials"),
-			"note": "config and credentials preserved; run service install to start",
+			"note":          "config and credentials preserved; run service install to start",
 		}, nil)
 	case "show":
 		cfg, err := config.Load(c.dir)
@@ -265,7 +265,7 @@ func setupAppComponents(app *server.App, b *bridge.Bridge) {
 	}
 	app.API = &apiindex.Reader{Path: apiPath}
 	if cfg.DevTestConfigDir != "" {
-		app.Dev = &devcfg.Manager{Cfg: cfg, Caller: b}
+		app.Dev = &devcfg.Manager{Cfg: cfg, Caller: b, Dir: app.Dir, BundleID: app.Bridge.BundleID, Version: server.AppVersion}
 	}
 	submit := func(ctx context.Context, fn func(context.Context) (any, error)) (any, error) {
 		return app.Queue.Submit(ctx, fn)
@@ -306,10 +306,10 @@ func (c *cliCtx) cmdMCP(args []string) int {
 			"header": "Authorization: Bearer <token from file>",
 		},
 		"tokenFile": tokenFile, "credential": *cred,
-		"shellInit": fmt.Sprintf("export HS2_PILOT_TOKEN=\"$(cat '%s')\"", tokenFile),
+		"shellInit":  fmt.Sprintf("export HS2_PILOT_TOKEN=\"$(cat '%s')\"", tokenFile),
 		"mcpServers": mcpServers,
-		"codexTOML": fmt.Sprintf("[mcp_servers.hs2-pilot]\nurl = %q\nbearer_token_env_var = \"HS2_PILOT_TOKEN\"\n", cfg.URL()),
-		"verify": map[string]any{"tool": "hs2_health", "cliCommand": "hs2-pilot health --json --token-file " + tokenFile},
+		"codexTOML":  fmt.Sprintf("[mcp_servers.hs2-pilot]\nurl = %q\nbearer_token_env_var = \"HS2_PILOT_TOKEN\"\n", cfg.URL()),
+		"verify":     map[string]any{"tool": "hs2_health", "cliCommand": "hs2-pilot health --json --token-file " + tokenFile},
 		"testedClients": []map[string]any{
 			{"name": "OpenAI Codex CLI", "configFormat": "TOML [mcp_servers.hs2-pilot] with url and bearer_token_env_var", "reload": "restart codex session, then tools/list and hs2_health"},
 			{"name": "modelcontextprotocol/go-sdk", "version": "v1.9.1", "configFormat": "StreamableClientTransport with HTTPClient setting Authorization Bearer header"},

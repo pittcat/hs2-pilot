@@ -79,7 +79,19 @@ try {
   const jsFile = r.outputFiles.find(f => f.path.endsWith('.js'));
   const mapFile = r.outputFiles.find(f => f.path.endsWith('.js.map'));
   const code = jsFile.text;
-  const mapText = mapFile ? mapFile.text : '';
+  let mapText = mapFile ? mapFile.text : '';
+  if (mapText) {
+    const mapObj = JSON.parse(mapText);
+    if (Array.isArray(mapObj.sources)) {
+      mapObj.sources = mapObj.sources.map(s => {
+        const cands = [path.resolve(path.dirname(out), s), path.resolve(projectDir, s), path.resolve(root, s)];
+        const hit = cands.find(c => fs.existsSync(c)) || cands[0];
+        return relName(hit);
+      });
+    }
+    delete mapObj.sourceRoot;
+    mapText = JSON.stringify(mapObj);
+  }
 
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const tmp = out + '.tmp-' + process.pid + '.js';

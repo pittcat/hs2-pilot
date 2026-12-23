@@ -19,8 +19,6 @@ type previewStubRunner struct {
 	calls [][]byte
 }
 
-
-
 func (r *previewStubRunner) Run(ctx context.Context, path string, stdin []byte) (bridge.RunResult, error) {
 	r.mu.Lock()
 	r.calls = append(r.calls, append([]byte(nil), stdin...))

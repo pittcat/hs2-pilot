@@ -37,26 +37,26 @@ type CredentialFile struct {
 }
 
 type Config struct {
-	Version           int      `json:"version"`
-	ListenAddr        string   `json:"listenAddr"`
-	HS2Path           string   `json:"hs2Path"`
-	LayoutEnabled     bool     `json:"layoutEnabled"`
-	DevEnabled        bool     `json:"devEnabled"`
-	NotifyEnabled     bool     `json:"notifyEnabled"`
-	PreviewEnabled    bool     `json:"previewEnabled"`
-	DevProjectDir     string   `json:"devProjectDir,omitempty"`
-	DevCandidatePath  string   `json:"devCandidatePath,omitempty"`
-	DevEntry          string   `json:"devEntry,omitempty"`
-	DevTestConfigDir  string   `json:"devTestConfigDir,omitempty"`
-	DevNodePath       string   `json:"devNodePath,omitempty"`
-	DevBuildIDPrefix  string   `json:"devBuildIdPrefix,omitempty"`
-	DevBuildCommand   []string `json:"devBuildCommand,omitempty"`
-	DevToolsDir       string   `json:"devToolsDir,omitempty"`
+	Version            int      `json:"version"`
+	ListenAddr         string   `json:"listenAddr"`
+	HS2Path            string   `json:"hs2Path"`
+	LayoutEnabled      bool     `json:"layoutEnabled"`
+	DevEnabled         bool     `json:"devEnabled"`
+	NotifyEnabled      bool     `json:"notifyEnabled"`
+	PreviewEnabled     bool     `json:"previewEnabled"`
+	DevProjectDir      string   `json:"devProjectDir,omitempty"`
+	DevCandidatePath   string   `json:"devCandidatePath,omitempty"`
+	DevEntry           string   `json:"devEntry,omitempty"`
+	DevTestConfigDir   string   `json:"devTestConfigDir,omitempty"`
+	DevNodePath        string   `json:"devNodePath,omitempty"`
+	DevBuildIDPrefix   string   `json:"devBuildIdPrefix,omitempty"`
+	DevBuildCommand    []string `json:"devBuildCommand,omitempty"`
+	DevToolsDir        string   `json:"devToolsDir,omitempty"`
 	APIIndexPath       string   `json:"apiIndexPath,omitempty"`
-	TmuxPath          string   `json:"tmuxPath,omitempty"`
+	TmuxPath           string   `json:"tmuxPath,omitempty"`
 	AllowedTmuxServers []string `json:"allowedTmuxServers,omitempty"`
-	BrowserBundleIDs  []string `json:"browserBundleIds,omitempty"`
-	TrustedOrigins    []string `json:"trustedOrigins,omitempty"`
+	BrowserBundleIDs   []string `json:"browserBundleIds,omitempty"`
+	TrustedOrigins     []string `json:"trustedOrigins,omitempty"`
 }
 
 func DefaultDir() (string, error) {
@@ -358,19 +358,19 @@ func Init(dir string) (Config, map[string]string, error) {
 		tmuxPath, _ := exec.LookPath("tmux")
 		toolsDir := os.Getenv("HS2_PILOT_TOOLS_DIR")
 		cfg = Config{
-			Version:           1,
-			ListenAddr:        DefaultListenAddr,
-			HS2Path:           hs2Path,
-			LayoutEnabled:     false,
-			DevEnabled:        false,
-			NotifyEnabled:     false,
-			PreviewEnabled:    false,
+			Version:            1,
+			ListenAddr:         DefaultListenAddr,
+			HS2Path:            hs2Path,
+			LayoutEnabled:      false,
+			DevEnabled:         false,
+			NotifyEnabled:      false,
+			PreviewEnabled:     false,
 			APIIndexPath:       filepath.Join(dir, "api-index.json"),
-			DevNodePath:       nodePath,
-			TmuxPath:          tmuxPath,
+			DevNodePath:        nodePath,
+			TmuxPath:           tmuxPath,
 			AllowedTmuxServers: []string{"default"},
-			BrowserBundleIDs:  []string{"com.google.Chrome", "com.apple.Safari", "company.thebrowser.Browser", "org.mozilla.firefox", "com.microsoft.edgemac", "company.thebrowser.dia"},
-			DevToolsDir:       toolsDir,
+			BrowserBundleIDs:   []string{"com.google.Chrome", "com.apple.Safari", "company.thebrowser.Browser", "org.mozilla.firefox", "com.microsoft.edgemac", "company.thebrowser.dia"},
+			DevToolsDir:        toolsDir,
 		}
 		if cfg.TmuxPath == "" {
 			cfg.TmuxPath = "/usr/bin/tmux"

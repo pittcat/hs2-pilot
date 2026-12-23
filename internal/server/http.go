@@ -17,6 +17,7 @@ import (
 
 	"hs2-pilot/internal/bridge"
 	"hs2-pilot/internal/config"
+	"hs2-pilot/internal/devcfg"
 	"hs2-pilot/internal/policy"
 	"hs2-pilot/internal/protocol"
 )
@@ -79,8 +80,19 @@ func toolSpecs() []toolSpec {
 		{"hs2_dev_build", "Build the isolated dev project TypeScript entry into the fixed candidate bundle using the fixed server-side tool. Does not deploy or reload; returns structured diagnostics and a server-generated buildId.", objSchema(map[string]any{
 			"entry": map[string]any{"type": "string"},
 		})},
-		{"hs2_diagnostics_tail", "Read bounded redacted bootstrap/business diagnostic events from the test config.", objSchema(map[string]any{
-			"limit": intSchema,
+		{"hs2_diagnostics_tail", "Read incremental cursor-based, filtered and redacted diagnostic events from the test config (levels: debug/info/warn/error, stages, buildId). Cursor reset:true on runtime change; dropped reports ring buffer overflow.", objSchema(map[string]any{
+			"after": map[string]any{"type": "string"}, "limit": intSchema,
+			"levels":  map[string]any{"type": "array", "items": map[string]any{"type": "string", "enum": []string{"debug", "info", "warn", "error"}}},
+			"stages":  map[string]any{"type": "array", "items": map[string]any{"type": "string"}},
+			"buildId": map[string]any{"type": "string"},
+		})},
+		{"hs2_dev_diagnose", "Read-only evidence-based fault localization across build, deploy, init, IPC, permission, registration, trigger, callback and action stages. Never replays writes or reproduces faults. Verdict healthy/failed/degraded/inconclusive.", objSchema(map[string]any{
+			"traceId": map[string]any{"type": "string"}, "buildId": map[string]any{"type": "string"},
+			"compareToBuildId": map[string]any{"type": "string"},
+			"includeEvents":    map[string]any{"type": "boolean"}, "includeState": map[string]any{"type": "boolean"},
+		})},
+		{"hs2_dev_debug_export", "Export a redacted, hash-manifested diagnostic evidence bundle to fixed private diagnostics/<runId>/ (max 1 MiB, 20 bundles / 7 days retention). Accepts traceId or runId, never a directory path.", objSchema(map[string]any{
+			"traceId": map[string]any{"type": "string"}, "runId": map[string]any{"type": "string"},
 		})},
 		{"hs2_notify_history", "Query local Agent notification history (works without notification permission).", objSchema(map[string]any{
 			"limit": intSchema,
@@ -93,7 +105,7 @@ func toolSpecs() []toolSpec {
 
 func isReadOnlyTool(name string) bool {
 	switch name {
-	case "hs2_health", "hs2_window_list", "hs2_window_focused", "hs2_screen_list", "hs2_api_search", "hs2_api_inspect", "hs2_config_status", "hs2_diagnostics_tail", "hs2_notify_history":
+	case "hs2_health", "hs2_window_list", "hs2_window_focused", "hs2_screen_list", "hs2_api_search", "hs2_api_inspect", "hs2_config_status", "hs2_diagnostics_tail", "hs2_dev_diagnose", "hs2_notify_history":
 		return true
 	}
 	return false
@@ -130,6 +142,7 @@ func (a *App) serverFor(p policy.Principal) *mcp.Server {
 			if req != nil && req.Params != nil {
 				args = req.Params.Arguments
 			}
+			ctx = devcfg.WithRequestID(ctx, reqID)
 			data, err := a.RunTool(ctx, p, toolName, args)
 			return makeToolResult(data, err, reqID), nil
 		})

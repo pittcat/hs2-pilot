@@ -147,7 +147,19 @@ func subHelp(group string) string {
       失败码：CONFIG_BUILD_FAILED（details.diagnostics[] 含 file/line/column/code/message/stage，旧候选与运行包不变）、INVALID_ARGUMENT（退出码 2）、DEV_DISABLED、BUILD_TIMEOUT。
   hs2-pilot dev status [--json]                              # hs2_config_status（inspect scope，无需 devEnabled）
   hs2-pilot dev reload --expected-build-id <ID> [--json]     # hs2_config_reload（dev scope + devEnabled=true）
-  hs2-pilot dev diagnostics [--limit 20] [--json]            # hs2_diagnostics_tail（dev scope）
+  hs2-pilot dev diagnostics [--after <cursor>] [--limit 50] [--level error] [--stage callback] [--build-id <ID>] [--json]
+      hs2_diagnostics_tail（dev scope + devEnabled=true）。--level 与 --stage 可重复或用逗号分隔；limit 范围 1–100 默认 20。
+      游标为 <runtimeId>:<seq> 的不透明字符串；同 runtime 重复传 nextCursor 不重复返回已消费事件；跨重载旧游标返回 reset:true；
+      环形缓冲区（200 条 / 约 256 KiB 软上限）溢出通过 dropped 如实报告。dropped 事件以 cursor 去重、message 脱敏，栈在可用时经 source map 映射为 TS 位置（sourceMapped:true）。
+  hs2-pilot dev diagnose [--trace-id <ID>] [--build-id <ID>] [--compare-to <ID>] [--include-state] [--json]
+      hs2_dev_diagnose（dev scope + devEnabled=true；只读，不重放写、不重载、不移动窗口）。
+      输出 verdict(healthy|failed|degraded|inconclusive)、failureStage、context、findings(status 区分 confirmed/hypothesis，每条带 evidence 与 recovery)、timeline、stateReadback（不含窗口标题）、missingEvidence。
+      参数可选，默认诊断最近一次开发操作/测试运行；证据不足返回 inconclusive 与 missingEvidence；--compare-to 仅在存在可比证据时比较，不直接归因代码差异。
+      限制：全局未处理 Promise rejection 在 HS2 无可靠全局钩子，unhandledAsyncErrors 固定报告 unavailable，仅 SDK 包装回调范围可保证捕获。
+  hs2-pilot dev debug export [--trace-id <ID> | --run-id <ID>] [--json]
+      hs2_dev_debug_export（dev scope + devEnabled=true；写诊断包）。写入私有状态目录固定 diagnostics/<runId>/（不可传目录路径），
+      含 manifest.json（含 SHA-256 与 complete/missing 声明）、diagnostics.json、events.jsonl、inventory.json、test-result.json、state-readback.json、reproduction.json。
+      默认不含令牌、哈希、窗口标题、环境变量或源码快照；单包上限 1 MiB，保留最近 20 包或 7 天；截断或缺项时 complete:false。
 `
 	case "notify":
 		return `hs2-pilot notify — P5 本地 Agent 通知与常驻回调模块
