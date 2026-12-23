@@ -1,0 +1,188 @@
+{
+  "symbols20FullNameSearchExact": 20,
+  "symbols20InspectExact": 20,
+  "perSymbol": [
+    {
+      "symbol": "hs.window.allWindows",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.window.forID",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.window.focusedWindow",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "HSWindow.moveAndResize",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "HSWindow.focus",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.screen.all",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.screen.main",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.screen.spacesAvailable",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.ipc.start",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.ipc.isListening",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.notify.show",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.notify.create",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.hotkey.bind",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.hotkey.assignable",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.permissions.checkAccessibility",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.fs.exists",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.timer.doAfter",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "HSWindow.toJSON",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "HSScreen.toJSON",
+      "searchTopExact": true,
+      "inspectExact": true
+    },
+    {
+      "symbol": "hs.reload",
+      "searchTopExact": true,
+      "inspectExact": true
+    }
+  ],
+  "shortAmbiguity": {
+    "query": "start",
+    "ambiguous": true,
+    "candidatesCount": 12
+  },
+  "missingSymbol": {
+    "ambiguous": false,
+    "candidates": [],
+    "found": false,
+    "message": "symbol not found in local hammerspoon.d.ts index",
+    "ok": true,
+    "requestId": "mcp_536736dbf982939c",
+    "stale": false,
+    "staleHint": "",
+    "symbol": "hs.definitelyMissingSymbolXYZ123"
+  },
+  "candidateCount": 7,
+  "needsReviewCount": 15,
+  "manualChecked5": [
+    {
+      "symbol": "hs.ipc.start",
+      "schemaValidSimple": true,
+      "required": []
+    },
+    {
+      "symbol": "hs.ipc.stop",
+      "schemaValidSimple": true,
+      "required": []
+    },
+    {
+      "symbol": "hs.permissions.checkAccessibility",
+      "schemaValidSimple": true,
+      "required": []
+    },
+    {
+      "symbol": "hs.permissions.checkScreenRecording",
+      "schemaValidSimple": true,
+      "required": []
+    },
+    {
+      "symbol": "hs.permissions.checkNotifications",
+      "schemaValidSimple": true,
+      "required": []
+    }
+  ],
+  "reviewedComplex": [
+    {
+      "symbol": "hs.screen.all",
+      "reasons": [
+        "object_handle_or_complex_return:HSScreen[]"
+      ]
+    },
+    {
+      "symbol": "hs.screen.main",
+      "reasons": [
+        "object_handle_or_complex_return:HSScreen | null"
+      ]
+    },
+    {
+      "symbol": "hs.screen.primary",
+      "reasons": [
+        "object_handle_or_complex_return:HSScreen | null"
+      ]
+    },
+    {
+      "symbol": "hs.window.focusedWindow",
+      "reasons": [
+        "object_handle_or_complex_return:HSWindow | null"
+      ]
+    }
+  ],
+  "T12_modifiedDeclarationDiff": {
+    "changed": true,
+    "previousSha256": "f522813ae3264bdd8458579ce7abc5a4025c35ed8d53d5f4e5132cf14cdbc3ef",
+    "currentSha256": "b441dc9e64734f1f4bb8b2b6e84ac9c4ae8f46f9c45df456353ecec5d49dbef8",
+    "added": [],
+    "removed": [],
+    "changedSignatures": [
+      "hs.ipc.start"
+    ]
+  },
+  "toolsAndPermissionsUnchanged": true
+}

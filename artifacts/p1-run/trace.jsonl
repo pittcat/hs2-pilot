@@ -1,0 +1,10 @@
+{"cmd": ["window", "list", "--token-file", "/Users/pittcat/Library/Application Support/hs2-pilot/credentials/layout.token", "--json"], "exit": 0, "stdoutLen": 5242, "stderr": ""}
+{"cmd": ["window", "list", "--include-title", "--token-file", "/Users/pittcat/Library/Application Support/hs2-pilot/credentials/layout.token", "--json"], "exit": 0, "stdoutLen": 5522, "stderr": ""}
+{"cmd": ["window", "focused", "--token-file", "/Users/pittcat/Library/Application Support/hs2-pilot/credentials/layout.token", "--json"], "exit": 0, "stdoutLen": 651, "stderr": ""}
+{"cmd": ["window", "focused", "--token-file", "/Users/pittcat/Library/Application Support/hs2-pilot/credentials/layout.token", "--json"], "exit": 0, "stdoutLen": 652, "stderr": ""}
+{"cmd": ["window", "focused", "--json"], "exit": 0, "stdoutLen": 652, "stderr": ""}
+{"cmd": ["window", "list", "--token-file", "/Users/pittcat/Library/Application Support/hs2-pilot/credentials/layout.token", "--json"], "exit": 0, "stdoutLen": 5242, "stderr": ""}
+{"cmd": ["window", "list", "--token-file", "/Users/pittcat/Library/Application Support/hs2-pilot/credentials/layout.token", "--json"], "exit": 0, "stdoutLen": 5242, "stderr": ""}
+{"cmd": ["service", "run", "--json"], "exit": 1, "stdoutLen": 184, "stderr": ""}
+{"cmd": ["service", "install", "--json"], "exit": 0, "stdoutLen": 223, "stderr": ""}
+{"cmd": ["doctor", "--json"], "exit": 0, "stdoutLen": 1368, "stderr": ""}

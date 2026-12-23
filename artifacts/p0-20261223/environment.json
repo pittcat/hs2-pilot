@@ -1,0 +1,7 @@
+{
+  "macOS": "ProductName:\t\tmacOS\nProductVersion:\t\t27.3.1\nBuildVersion:\t\t26C91\n",
+  "arch": "arm64",
+  "go": "go version go1.27.5 darwin/arm64",
+  "hs2": "hs2 2.0.0-rc.1 (build 1488)",
+  "bundleId": "8567cd8e5864a59b692b0d08671c5243c65e72353f76a876fe56bbf6e90554c2"
+}

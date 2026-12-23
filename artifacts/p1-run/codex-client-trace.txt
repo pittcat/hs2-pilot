@@ -1,0 +1,43 @@
+Reading additional input from stdin. Close stdin to start the turn.
+OpenAI Codex v0.180.0
+--------
+workdir: /Users/pittcat/Dev/lua/hs2-pilot
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a343-e47b-7263-841e-218a4bb22339
+--------
+user
+Call the hs2-pilot MCP tool hs2_health exactly once and then reply with only a compact JSON object containing its ok and hs2Ok fields.
+hook: SessionStart
+hook: SessionStart
+hook: SessionStart
+hook: SessionStart Completed
+hook: SessionStart Completed
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+hook: UserPromptSubmit Completed
+codex
+I’ll check hs2-pilot once.
+hook: PreToolUse
+hook: PreToolUse Completed
+mcp: hs2-pilot/hs2_health started
+mcp: hs2-pilot/hs2_health (completed)
+hook: PostToolUse
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PostToolUse Completed
+codex
+{"ok":true,"hs2Ok":true}
+hook: Stop
+hook: Stop
+hook: Stop Completed
+hook: Stop Completed
+tokens used
+6,689
+{"ok":true,"hs2Ok":true}

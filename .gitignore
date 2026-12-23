@@ -1,0 +1,8 @@
+/node_modules/
+/build/
+/hs2-pilot
+/dist/
+.DS_Store
+
+__pycache__/
+*.pyc

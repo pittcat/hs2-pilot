@@ -1,0 +1,17 @@
+{
+  "codexExit": 0,
+  "hookConfig": "notify=[\"python3\", \"/Users/pittcat/Dev/lua/hs2-pilot/examples/agent-hook/codex-notify.py\", \"--project\", \"codex-real-hook-e2e\", \"--window-id\", \"1532\"]",
+  "matchedEvents": [
+    {
+      "createdAt": "2026-12-23T22:36:52.752967+08:00",
+      "eventId": "codex-01a2a355-52ba-71d0-afc1-25c35a1dd9a7",
+      "notificationPermission": true,
+      "projectAlias": "codex-real-hook-e2e",
+      "status": "notified",
+      "windowId": 1532,
+      "windowPid": 98718
+    }
+  ],
+  "codexTail": "OK\n",
+  "codexStderrTail": "3e-d60ddd640cda\n--------\nuser\nReply with exactly: OK\nhook: SessionStart\nhook: SessionStart\nhook: SessionStart\nhook: SessionStart Completed\nhook: SessionStart Completed\nhook: SessionStart Completed\nhook: UserPromptSubmit\nhook: UserPromptSubmit\nhook: UserPromptSubmit Completed\nhook: UserPromptSubmit Completed\ncodex\nOK\nhook: Stop\nhook: Stop\nhook: Stop Completed\nhook: Stop Completed\ntokens used\n6,060\n"
+}

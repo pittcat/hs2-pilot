@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-23T21:55:24.024684",
+  "arch": "arm64",
+  "bundleId": "8567cd8e5864a59b692b0d08671c5243c65e72353f76a876fe56bbf6e90554c2",
+  "bundleBytes": 10149,
+  "groups": {
+    "empty_expression": {
+      "bytes": 32,
+      "count": 100,
+      "errors": 0,
+      "p50_ms": 8.243,
+      "p95_ms": 12.279,
+      "min_ms": 7.273,
+      "max_ms": 16.537
+    },
+    "minimal_ts_probe": {
+      "bytes": 45,
+      "count": 100,
+      "errors": 0,
+      "p50_ms": 8.262,
+      "p95_ms": 9.288,
+      "min_ms": 7.469,
+      "max_ms": 17.166
+    },
+    "full_bundle_readonly": {
+      "bytes": 10448,
+      "count": 100,
+      "errors": 0,
+      "p50_ms": 8.649,
+      "p95_ms": 10.536,
+      "min_ms": 7.814,
+      "max_ms": 23.662
+    }
+  },
+  "consecutive_42": 30,
+  "t02_roundtrip": true,
+  "injection_marker_type": "\"undefined\"",
+  "negative": [
+    {
+      "exit": 65,
+      "classified_success": false,
+      "out": "\u001b[91mError: boom-probe\u001b[0m\n"
+    },
+    {
+      "exit": 0,
+      "classified_success": false,
+      "out": "{\"protocolVersion\":1,\"requestId\":\"neg1\",\"bundleId\":\"8567cd8e5864a59b692b0d08671c5243c65e72353f76a876fe56bbf6e90554c2\",\"ok\":false,\"error\":{\"code\":\"UNKNOWN_OP\",\"m"
+    },
+    {
+      "exit": 0,
+      "classified_success": false,
+      "out": "{\"protocolVersion\":1,\"requestId\":\"neg2\",\"bundleId\":\"8567cd8e5864a59b692b0d08671c5243c65e72353f76a876fe56bbf6e90554c2\",\"ok\":false,\"error\":{\"code\":\"VERSION_MISMAT"
+    }
+  ],
+  "after_reload": {
+    "attempt": 1,
+    "ok": true
+  },
+  "leftover_globals": "[]"
+}

@@ -1,0 +1,81 @@
+{
+  "arch": "darwin/arm64",
+  "finalIdleRSSMiB": 0,
+  "idle": {
+    "durationSec": 300,
+    "first1MinMedianMiB": 17.16,
+    "hs2ChildrenPeakDuringIdle": 0,
+    "last1MinMedianMiB": 9.38,
+    "serviceProcCount": 1,
+    "targetLe30MiB": true
+  },
+  "sampleTool": "macOS /bin/ps RSS (KiB) once per second",
+  "servicePid": 255,
+  "shared": [
+    {
+      "clients": 1,
+      "deltaTargetLe10MiB": true,
+      "deltaVsIdleMiB": 0.84,
+      "medianRSSMiB": 10.22,
+      "sampleSec": 60,
+      "serviceProcCount": 1
+    },
+    {
+      "clients": 5,
+      "deltaTargetLe10MiB": true,
+      "deltaVsIdleMiB": 7.42,
+      "medianRSSMiB": 16.8,
+      "sampleSec": 60,
+      "serviceProcCount": 1
+    },
+    {
+      "clients": 10,
+      "deltaTargetLe10MiB": true,
+      "deltaVsIdleMiB": -9.37,
+      "medianRSSMiB": 0,
+      "sampleSec": 60,
+      "serviceProcCount": 1
+    }
+  ],
+  "sustainedRounds": [
+    {
+      "deltaVsInitialIdleMiB": -9.37,
+      "deltaVsPrevRoundMiB": -9.37,
+      "errors": 0,
+      "hs2ChildPeakConcurrent": 1,
+      "p50ms": 441.26,
+      "p95ms": 621.22,
+      "postRoundIdleMedianMiB": 0,
+      "round": 1,
+      "roundIdleSec": 20,
+      "servicePeakRSSMiB": 0,
+      "totalQueries": 1000
+    },
+    {
+      "deltaVsInitialIdleMiB": -9.37,
+      "deltaVsPrevRoundMiB": 0,
+      "errors": 0,
+      "hs2ChildPeakConcurrent": 1,
+      "p50ms": 428.45,
+      "p95ms": 615.04,
+      "postRoundIdleMedianMiB": 0,
+      "round": 2,
+      "roundIdleSec": 20,
+      "servicePeakRSSMiB": 0,
+      "totalQueries": 1000
+    },
+    {
+      "deltaVsInitialIdleMiB": -9.37,
+      "deltaVsPrevRoundMiB": 0,
+      "errors": 0,
+      "hs2ChildPeakConcurrent": 1,
+      "p50ms": 474.24,
+      "p95ms": 637.25,
+      "postRoundIdleMedianMiB": 0,
+      "round": 3,
+      "roundIdleSec": 20,
+      "servicePeakRSSMiB": 0,
+      "totalQueries": 1000
+    }
+  ]
+}

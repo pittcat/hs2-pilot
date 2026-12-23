@@ -1,0 +1,60 @@
+[
+  {
+    "name": "valid_probe",
+    "valid": true,
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-1\",\"op\":\"probe\",\"args\":{\"value\":42}}"
+  },
+  {
+    "name": "valid_probe_with_unicode_data",
+    "valid": true,
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req_unicode\",\"op\":\"probe\",\"args\":{\"echo\":\"中文\\\"引号\\\\反斜杠\\n换行 段落 \"}}"
+  },
+  {
+    "name": "reject_wrong_version",
+    "valid": false,
+    "expectCode": "VERSION_MISMATCH",
+    "json": "{\"protocolVersion\":99,\"requestId\":\"req-2\",\"op\":\"probe\",\"args\":{}}"
+  },
+  {
+    "name": "reject_unknown_op",
+    "valid": false,
+    "expectCode": "UNKNOWN_OP",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-3\",\"op\":\"shell.exec\",\"args\":{}}"
+  },
+  {
+    "name": "reject_extra_top_field",
+    "valid": false,
+    "expectCode": "INVALID_REQUEST",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-4\",\"op\":\"probe\",\"args\":{},\"script\":\"evil\"}"
+  },
+  {
+    "name": "reject_extra_args_field",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-5\",\"op\":\"window.list\",\"args\":{\"title\":\"x\"}}"
+  },
+  {
+    "name": "reject_invalid_window_id",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-6\",\"op\":\"window.focus\",\"args\":{\"id\":-1,\"pid\":123}}"
+  },
+  {
+    "name": "reject_ratio_out_of_range",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-7\",\"op\":\"geometry.splitRects\",\"args\":{\"x\":0,\"y\":0,\"w\":1000,\"h\":800,\"ratio\":0.9}}"
+  },
+  {
+    "name": "reject_bad_request_id",
+    "valid": false,
+    "expectCode": "INVALID_REQUEST",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"bad id\",\"op\":\"probe\",\"args\":{}}"
+  },
+  {
+    "name": "reject_non_object_args",
+    "valid": false,
+    "expectCode": "INVALID_REQUEST",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-9\",\"op\":\"probe\",\"args\":[]}"
+  }
+]

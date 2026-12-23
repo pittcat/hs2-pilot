@@ -1,0 +1,16 @@
+{
+  "sameNameCount": 2,
+  "focusReadbackOK": true,
+  "mcp100AndTwoClients": {
+    "concurrentErrors": 0,
+    "errSamples": [],
+    "errors": 0,
+    "ok": true,
+    "p50ms": 50.928,
+    "p95ms": 70.829,
+    "persistentClients": 2,
+    "sequentialCalls": 100
+  },
+  "hiddenToolRejectedNoSideEffects": true,
+  "p1Pass": true
+}

@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2020"],
+    "types": [],
+    "strict": true,
+    "noImplicitAny": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "files": ["runtime/types/hammerspoon.d.ts", "runtime/src/main.ts", "runtime/src/protocol.ts", "runtime/src/windows.ts", "runtime/src/types.ts", "runtime/src/notify-module.ts"]
+}

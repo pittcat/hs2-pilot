@@ -1,0 +1,102 @@
+{
+  "notificationPermissionAtStart": true,
+  "note": "Physical human tap gate is separate from callback-endpoint tests.",
+  "security": {
+    "noAuth": 401,
+    "inspectScopeOnEvents": 403,
+    "badOrigin": 403,
+    "badClickSecret": 401
+  },
+  "inputHardening": {
+    "nonWhitelistServerCode": "TMUX_SERVER_NOT_ALLOWED",
+    "extraFieldStatus": 400,
+    "noCommandFileCreated": true
+  },
+  "eventDelivery": {
+    "e1": {
+      "accepted": true,
+      "duplicate": false,
+      "eventId": "ev98280-target-A",
+      "notificationPermission": true,
+      "status": "notified"
+    },
+    "e2": {
+      "accepted": true,
+      "duplicate": false,
+      "eventId": "ev98280-target-B",
+      "notificationPermission": true,
+      "status": "notified"
+    }
+  },
+  "dedup": {
+    "allMarkedDuplicate": true,
+    "historyEntriesForEventA": 1
+  },
+  "mcpHistoryTool": {
+    "isError": false,
+    "hasItems": true
+  },
+  "callbackSurvivesClientExit": true,
+  "callbackEndpointAlternatingJumps": [
+    {
+      "i": 0,
+      "http": 200,
+      "jumpedFlag": true,
+      "focusedId": 1509,
+      "targetWin": 1509,
+      "match": true
+    },
+    {
+      "i": 1,
+      "http": 200,
+      "jumpedFlag": true,
+      "focusedId": 1511,
+      "targetWin": 1511,
+      "match": true
+    },
+    {
+      "i": 2,
+      "http": 200,
+      "jumpedFlag": true,
+      "focusedId": 1509,
+      "targetWin": 1509,
+      "match": true
+    },
+    {
+      "i": 3,
+      "http": 200,
+      "jumpedFlag": true,
+      "focusedId": 1511,
+      "targetWin": 1511,
+      "match": true
+    }
+  ],
+  "T15_multipleClientsAmbiguous": {
+    "attachedClients": 2,
+    "httpStatus": 400,
+    "code": "AMBIGUOUS_TMUX_CLIENT",
+    "focusUnchanged": true
+  },
+  "T15_closedPaneRejected": {
+    "httpStatus": 400,
+    "code": "TMUX_MAPPING_CHANGED"
+  },
+  "T15_closedWindowNoWrongJump": {
+    "code": "TERMINAL_WINDOW_GONE",
+    "focusedAfter": 1511,
+    "otherWindowId": 1511
+  },
+  "moduleUnbind": {
+    "t": "undefined"
+  },
+  "physicalHumanTapGate": {
+    "status": "BLOCKED",
+    "reason": "System notification permission measured as True (refreshed from UNUserNotificationCenter during test), but acceptance criterion requires manual human click on real macOS notifications in 10 alternations, which an automated agent must not fake.",
+    "unblockSteps": [
+      "In HS2 console run hs.permissions.requestNotifications() and click Allow in macOS dialog (or System Settings > Notifications > Hammerspoon 2).",
+      "Run: hs2-pilot notify module load --path <exported notify-module.js>",
+      "Load a real local Agent completion hook (e.g. Codex/Kimi hook calling POST /v1/events with notify Bearer token and tmux coordinates).",
+      "Execute 10 alternating human taps across 2 terminal windows / 2 sessions / same window name and independently verify tmux pane via tmux display-message."
+    ]
+  }
+}

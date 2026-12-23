@@ -1,0 +1,157 @@
+package cli
+
+const mainHelp = `hs2-pilot  |  仅适用于 macOS + Hammerspoon 2
+准备    安装 hs2，启动 HS2 并启用 IPC。窗口操作需检查辅助功能权限。
+检查    hs2-pilot doctor --json
+配置    hs2-pilot config init          # 生成只读配置，保留已有文件
+常驻    hs2-pilot service install      # 注册并启动当前用户的服务
+验证    hs2-pilot service status
+        hs2-pilot window list --json
+接入    hs2-pilot mcp config --json    # 获取 Streamable HTTP URL 和令牌环境变量名
+        hs2-pilot mcp config --help    # 按客户端示例配置，重新加载后调用 hs2_health
+        hs2-pilot skill show           # 直接读取内嵌操作指南
+        hs2-pilot skill install --help # 查看目标目录和安装示例
+排错    hs2-pilot doctor --json
+管理    hs2-pilot service --help       # install/start/status/stop/uninstall
+附加    本地权限令牌：hs2-pilot token --help   只读 API 检索：hs2-pilot api --help
+        开启分屏：hs2-pilot config set --layout-enabled=true 后重启服务（并用 layout 凭据）
+退出码  成功 0；参数错误 2；其他失败 1（按 --json 输出的 code 区分原因）
+`
+
+const configHelp = `hs2-pilot config — 本地配置管理（不通过 MCP，无需服务运行）
+用法:
+  hs2-pilot config init [--json]    生成只读默认配置，保留已有 config.json 和 token 文件
+  hs2-pilot config show [--json]    显示配置与各凭据名称/scope（不显示哈希或令牌）
+  hs2-pilot config set [--layout-enabled=true|false] [--dev-enabled=...] [--notify-enabled=...] [--preview-enabled=...] [--hs2-path=/abs/hs2]
+配置位置:
+  默认 ~/Library/Application Support/hs2-pilot/（目录 0700，config.json/credentials.json 0600）。
+  可用全局 --config-dir <目录> 或环境变量 HS2_PILOT_CONFIG_DIR 指定其他目录。
+字段与默认值:
+  listenAddr: "127.0.0.1:17321"（强制 IPv4 回环）  hs2Path: 已验证的 hs2 绝对路径（只识别名为 hs2 的二进制）
+  layoutEnabled: false（开启移动与恢复）  devEnabled: false  notifyEnabled: false  previewEnabled: false
+  快照目录: snapshots/<身份>/，默认 24 小时过期。令牌文件: credentials/<name>.token（0600）。
+启用 layout 的生效步骤:
+  1) hs2-pilot config set --layout-enabled=true
+  2) hs2-pilot service install（未安装）或 hs2-pilot service restart（已安装）
+  3) 使用带 layout scope 的凭据：CLI 默认 layout 命令读 credentials/layout.token，或传 --token-file / 设置 HS2_PILOT_TOKEN_FILE。
+退出码: 0 成功，2 参数错误，1 其他失败。
+`
+
+const serviceHelp = `hs2-pilot service — 当前用户 LaunchAgent 与前台调试（共享用户级排他锁，单实例）
+用法:
+  hs2-pilot service install [--json]     写入 ~/Library/LaunchAgents/local.hs2-pilot.daemon.plist 并启动
+  hs2-pilot service start [--json]       启动已注册的服务
+  hs2-pilot service status [--json]      查询状态（离线退出码 1，code=SERVICE_OFFLINE）
+  hs2-pilot service stop [--json]        停止服务（保留配置、凭据和快照）
+  hs2-pilot service restart [--json]     重启并等待 /healthz 就绪
+  hs2-pilot service uninstall [--json]   卸载 LaunchAgent 并停止；保留配置、凭据与快照
+  hs2-pilot service run                  前台调试运行（与 LaunchAgent 使用同一把 flock 排他锁；重复启动报 ALREADY_RUNNING）
+权限: 本地用户操作。端口冲突或锁冲突时退出 1 并说明原因。服务只监听 127.0.0.1。
+示例: hs2-pilot service install && hs2-pilot service status --json
+`
+
+const mcpConfigHelp = `hs2-pilot mcp config — 离线输出本机 Streamable HTTP 接入说明（不连接服务、绝不输出真实令牌）
+输出与用法:
+  hs2-pilot mcp config --json
+  JSON 含 transport="streamable-http"、url（默认 http://127.0.0.1:17321/mcp）、认证环境变量名 HS2_PILOT_TOKEN、
+  本地只读令牌文件路径 tokenFile、shellInit 命令和通用 mcpServers JSON 片段。
+  先在启动 MCP 客户端的 shell 中执行输出的 shellInit（例如 export HS2_PILOT_TOKEN="$(cat '.../credentials/inspect.token')"），
+  再把 mcpServers 片段合并进客户端配置（不要整体覆盖客户端已有配置）。重新加载客户端后调用 hs2_health 验证。
+  切换 layout 凭据时把 tokenFile 换成 credentials/layout.token，并在服务配置开启 layoutEnabled。
+
+  重要：mcpServers JSON 是“通用 MCP 配置片段”，不等于所有客户端配置文件的原样格式；部分客户端使用 TOML 或不同字段名。
+  对支持 HTTP headers 环境变量展开的客户端（mcpServers JSON）：
+  {"mcpServers":{"hs2-pilot":{"type":"http","url":"http://127.0.0.1:17321/mcp","headers":{"Authorization":"Bearer ${HS2_PILOT_TOKEN}"}}}}
+  Codex CLI（TOML，bearer_token_env_var 是 Codex 原生字段；加入客户端配置目录的 config.toml，不要覆盖已有段落）：
+  [mcp_servers.hs2-pilot]
+  url = "http://127.0.0.1:17321/mcp"
+  bearer_token_env_var = "HS2_PILOT_TOKEN"
+  实测客户端：OpenAI Codex CLI（Streamable HTTP + bearer_token_env_var）与 modelcontextprotocol/go-sdk v1.9.1 客户端。
+  重载与验证：保存片段后重启/重新加载 MCP 客户端，确认 tools/list 有 hs2_health，调用 hs2_health；失败时运行 hs2-pilot doctor --json。
+安全: 令牌只能来自本地 0600 文件或环境变量，绝不放在 URL、命令行参数或帮助文本中。
+`
+
+const skillInstallHelp = `hs2-pilot skill install — 导出内嵌 SKILL.md
+用法: hs2-pilot skill install --dir <目标父目录>
+结果: 写入 <目标父目录>/hs2-pilot/SKILL.md。
+常见目标目录:
+  Claude Code / Kimi 等用户级技能目录示例：~/.agents/skills 或客户端文档指定的 skills 目录（导出后为 <dir>/hs2-pilot/SKILL.md）。
+安全规则: 若目标文件已存在且内容与内嵌版本不同，打印差异摘要并以退出码 1 停止，绝不覆盖用户修改。相同则幂等成功。
+示例: hs2-pilot skill install --dir "$HOME/.agents/skills"
+`
+
+func subHelp(group string) string {
+	switch group {
+	case "config":
+		return configHelp
+	case "service":
+		return serviceHelp
+	case "mcp":
+		return mcpConfigHelp
+	case "token":
+		return `hs2-pilot token — 本地凭据管理（仅本地命令，永不通过 MCP 提权）
+  hs2-pilot token create --name <name> --scopes inspect,layout[,titles,dev,notify] [--force]
+      生成 32 字节随机令牌，明文只写入 0600 的 credentials/<name>.token，服务端保存 SHA-256 哈希。输出不含令牌。
+  hs2-pilot token list
+      列出凭据名称、scope 和 token 文件路径。
+  scope: inspect(只读默认) / titles(窗口标题) / layout(分屏恢复，还需 layoutEnabled=true) / dev(测试重载诊断) / notify(通知)。
+`
+	case "window":
+		return `hs2-pilot window — 窗口只读查询（需要 inspect scope；默认经 MCP 连接服务）
+  hs2-pilot window list [--pid <PID>] [--include-title] [--json]   # include-title 另需 titles scope
+  hs2-pilot window focused [--json]
+退出码: 0 成功，2 参数错误，1 其他失败（如 LAYOUT_DISABLED 不影响只读命令）。
+`
+	case "screen":
+		return `hs2-pilot screen list [--json] — 列出屏幕完整/可用区域与坐标单位 pt（inspect scope）
+`
+	case "health":
+		return `hs2-pilot health [--json] — 调用服务端 hs2_health（inspect scope）。hs2 缺失/IPC 关闭时也返回诊断数据。
+`
+	case "layout":
+		return `hs2-pilot layout — 保存、分屏、预演恢复与恢复（需 layout scope + config layoutEnabled=true）
+  hs2-pilot layout save --window-ids <ID>[,<ID2>] [--snapshot-id <ID>] [--json]
+  hs2-pilot layout split --left <ID> --right <ID> [--ratio 0.55] --snapshot-id <ID> [--json]
+  hs2-pilot layout restore --snapshot-id <ID> [--dry-run] [--json]
+  hs2-pilot layout preview --action status|open|exit [--uri file:///path] [--json]   # 另需 previewEnabled=true
+示例:
+  hs2-pilot layout save --window-ids 101,205 --json
+  hs2-pilot layout split --left 101 --right 205 --ratio 0.55 --snapshot-id snp_0123456789abcdef --json
+  hs2-pilot layout restore --snapshot-id snp_0123456789abcdef --dry-run --json
+错误码: CONFLICT（用户已手动移动，不覆盖）、SNAPSHOT_MISMATCH、LAYOUT_DISABLED、FORBIDDEN、BUSY、OUTCOME_UNKNOWN。
+退出码: 0 成功，2 参数错误（INVALID_ARGUMENT），1 其他失败。
+`
+	case "api":
+		return `hs2-pilot api — 本地 hammerspoon.d.ts 索引与离线搜索（搜索仅需 inspect scope）
+  hs2-pilot api index [--dts <hammerspoon.d.ts>] [--out <api-index.json>] [--tools-dir <仓库 tools 目录>]
+      本地建索引，仅建索引需要 Node.js；不影响窗口工具。输出 index 哈希与 Schema 候选/needsReview 摘要。
+  hs2-pilot api search <query> [--limit 10] [--json]
+  hs2-pilot api inspect <完整符号名> [--json]    # 短名歧义时返回 candidates
+`
+	case "doctor":
+		return `hs2-pilot doctor [--json] — 区分配置缺失、hs2 路径错误、App 未启动、IPC 未启用、辅助功能权限不足、服务离线、认证失败。未安装也可运行；离线不自动安装。
+`
+	case "skill":
+		return skillInstallHelp
+	case "dev":
+		return `hs2-pilot dev — P4 隔离测试配置开发（MCP 不接受调用方构建命令）
+  hs2-pilot dev setup --test-dir <隔离目录> [--project-dir <项目目录>]
+      写入稳定 bootstrap init.js（先 hs.ipc.start() 再 require bundle.js），建立初始包并记录路径；创建 dev.token（inspect,dev）。
+  hs2-pilot dev build [--build-id <ID>] [--entry <ts 文件>]   # 本地构建候选包（先语法检查再原子替换候选，编译失败不动线上包）
+  hs2-pilot dev status [--json]                              # hs2_config_status（inspect scope）
+  hs2-pilot dev reload --expected-build-id <ID> [--json]     # hs2_config_reload（dev scope + devEnabled=true；默认读 credentials/dev.token）
+  hs2-pilot dev diagnostics [--limit 20] [--json]            # hs2_diagnostics_tail（dev scope）
+`
+	case "notify":
+		return `hs2-pilot notify — P5 本地 Agent 通知与常驻回调模块
+  hs2-pilot notify module export [--dir <目录>]     从内嵌资源导出常驻 CommonJS 模块 notify-module.js
+  hs2-pilot notify module load [--path <文件>]      在运行中的 HS2 显式加载模块（重载后需重新 load 或写入 init.js）
+  hs2-pilot notify module unload [--path <文件>]    解除常驻回调绑定并撤回其通知
+  hs2-pilot notify event --event-id <ID> --project <别名> --window-id <ID> --session <s> --window <w> --pane %1 [--server default] [--client <c>]
+  hs2-pilot notify history [--limit 20] [--json]    本地历史（通知权限拒绝时也可查；notify scope）
+  hs2-pilot notify test --title <标题> [--json]     测试通知（notify scope + notifyEnabled=true）
+常驻跨重载启用：把 module export 输出的 initLine 加入测试/专用 init.js 并 Reload Config。通知权限未授予时点击验收标 BLOCKED。
+`
+	}
+	return mainHelp
+}
