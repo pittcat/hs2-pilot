@@ -414,6 +414,15 @@ func (c *cliCtx) cmdDev(args []string) int {
 			m["types"] = []string(types)
 		}
 		return c.output(c.callTool("hs2_event_tail", m, "dev"))
+	case "versions":
+		return c.callAndPrint(args[1:], "dev versions", "hs2_dev_versions", map[string]any{}, "dev")
+	case "rollback":
+		fs := newFlagSet("dev rollback")
+		bid := fs.String("build-id", "", "")
+		if err := fs.Parse(args[1:]); err != nil || *bid == "" || fs.NArg() > 0 {
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "dev rollback requires --build-id <verified-ID>", "see dev --help"))
+		}
+		return c.output(c.callTool("hs2_dev_rollback", map[string]any{"buildId": *bid}, "dev"))
 	}
 	return c.output(nil, protocol.E("INVALID_ARGUMENT", "unknown dev subcommand", ""))
 }

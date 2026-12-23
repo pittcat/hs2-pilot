@@ -99,6 +99,10 @@ func toolSpecs() []toolSpec {
 			"after": map[string]any{"type": "string"}, "limit": intSchema,
 			"types": map[string]any{"type": "array", "items": map[string]any{"type": "string"}},
 		})},
+		{"hs2_dev_versions", "List verified build versions (verified by reload with new runtimeId, matching buildId, ready and real window query). Capacity 5; unverified/failed builds are never listed.", objSchema(nil)},
+		{"hs2_dev_rollback", "Transactionally roll back to a verified buildId from the version store, verifying new runtimeId, target buildId, ready and window query. Restores pre-rollback version on failure. Write operation; on unknown timeout read status first, never blind-retry.", objSchema(map[string]any{
+			"buildId": map[string]any{"type": "string"},
+		}, "buildId")},
 		{"hs2_notify_history", "Query local Agent notification history (works without notification permission).", objSchema(map[string]any{
 			"limit": intSchema,
 		})},
@@ -110,7 +114,7 @@ func toolSpecs() []toolSpec {
 
 func isReadOnlyTool(name string) bool {
 	switch name {
-	case "hs2_health", "hs2_window_list", "hs2_window_focused", "hs2_screen_list", "hs2_api_search", "hs2_api_inspect", "hs2_config_status", "hs2_diagnostics_tail", "hs2_dev_diagnose", "hs2_runtime_inventory", "hs2_event_tail", "hs2_notify_history":
+	case "hs2_health", "hs2_window_list", "hs2_window_focused", "hs2_screen_list", "hs2_api_search", "hs2_api_inspect", "hs2_config_status", "hs2_diagnostics_tail", "hs2_dev_diagnose", "hs2_runtime_inventory", "hs2_event_tail", "hs2_dev_versions", "hs2_notify_history":
 		return true
 	}
 	return false
@@ -182,6 +186,9 @@ func makeToolResult(data map[string]any, err error, reqID string) *mcp.CallToolR
 		}
 		if ce.Data != nil {
 			payload["details"] = ce.Data
+			if ou, ok := ce.Data["outcomeUnknown"].(bool); ok && ou {
+				payload["outcomeUnknown"] = true
+			}
 		}
 	case errors.As(err, &be):
 		payload["code"] = be.Code

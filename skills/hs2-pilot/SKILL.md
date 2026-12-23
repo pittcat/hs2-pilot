@@ -128,6 +128,8 @@ hs2-pilot notify module load --path ~/.config/hs2-pilot-notify/notify-module.js
 - 受控资源与业务事件（D3，均 `dev` scope + `devEnabled=true`）：`hs2_runtime_inventory` ↔ `hs2-pilot dev inventory --json` 返回 SDK 登记资源的数量与 `triggerCount`/`active`；`hs2_event_tail` ↔ `hs2-pilot dev events [--after <c>] [--limit N] [--type hotkey]` 返回游标分页的语义事件（`type/name/data/source`），其中 `source` 区分 `physical`（真实物理热键回调）、`direct`（测试直接触发）与 `script`（脚本 `emit`），不要把 `direct` 冒充成物理按键证据。
   - 覆盖边界：两者都只统计测试项目 SDK（`register(kind,id,description,handle)` / `markTriggered(id,data)` / `emit(type,name,data)` / `stop()`）显式登记或发送的对象（工具 `coverage` 字段为 `"instrumented resources only"`），不宣称能发现业务脚本直接用 HS2 API 创建而未登记的监听器。`counts` 只统计 `active=true` 资源；重复 `id` 登记会明确报错且不会叠加监听器；`stop()` 幂等清理当前运行仍存活的受控句柄。单次热键应只产生一条 `markTriggered` 语义事件，连续重载后 `inventory` 同类 `counts` 不应增长。
 
+- 已验证版本与手动回滚（D4，均 `dev` scope + `devEnabled=true`）：`hs2_dev_versions` ↔ `hs2-pilot dev versions --json` 只列出经过完整重载验证（新 `runtimeId`、匹配 `buildId`、`ready`、真实窗口查询）的版本（最多 5 个，当前 `active` 与 `previous` 保护版本不被清理）；只构建未加载或验证失败的版本不会进入列表。`hs2_dev_rollback` ↔ `hs2-pilot dev rollback --build-id <ID> --json` 回滚到版本库中的已验证版本，回滚前备份当前运行包并校验版本文件 SHA-256 与语法，失败自动恢复回滚前版本并验证。`VERSION_STORE_CORRUPT` / `VERSION_METADATA_CORRUPT` 表示磁盘元数据损坏，不会覆盖运行包；带 `outcomeUnknown` 的超时必须先 `dev status` 读回，禁止盲目重试。
+
 ### 脚本开发故障诊断决策树（每条路径均有测试覆盖）
 
 1. **先看构建是否成功**：`dev build` 失败且 `code=CONFIG_BUILD_FAILED` → 读 `details.diagnostics[]`（`file/line/column/stage`）修复 TS 源码；此时 `deployed:false`，旧候选与运行包未变，禁止重载。超时为 `BUILD_TIMEOUT`；路径/未知参数为 `INVALID_ARGUMENT`（退出码 2）。对应测试：`TestBuilderBuildSuccessAndFailurePreserveCandidate`、`TestDiagnoseRulesAndReadOnly`。

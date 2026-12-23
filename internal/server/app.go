@@ -41,6 +41,8 @@ type DevController interface {
 	DebugExport(ctx context.Context, opts devcfg.DebugExportOpts) (map[string]any, error)
 	Inventory(ctx context.Context) (map[string]any, error)
 	Events(ctx context.Context, opts devcfg.EventOpts) (map[string]any, error)
+	Versions(ctx context.Context) (map[string]any, error)
+	Rollback(ctx context.Context, buildID string) (map[string]any, error)
 }
 
 type App struct {
@@ -399,6 +401,29 @@ func (a *App) runToolInner(ctx context.Context, p policy.Principal, name string,
 			return nil, protocol.E("INVALID_ARGUMENT", "limit must be in [1,100]", "")
 		}
 		return a.Dev.Events(ctx, devcfg.EventOpts{After: in.After, Limit: in.Limit, Types: in.Types})
+	case "hs2_dev_versions":
+		if !a.Config.DevEnabled || a.Dev == nil {
+			return nil, protocol.E("DEV_DISABLED", "dev versions requires devEnabled=true and configured dev test directory", "enable devEnabled and restart service")
+		}
+		var in struct{}
+		if err := decodeArgs(raw, &in); err != nil {
+			return nil, err
+		}
+		return a.Dev.Versions(ctx)
+	case "hs2_dev_rollback":
+		if !a.Config.DevEnabled || a.Dev == nil {
+			return nil, protocol.E("DEV_DISABLED", "dev rollback requires devEnabled=true and configured dev test directory", "enable devEnabled and restart service")
+		}
+		var in struct {
+			BuildID string `json:"buildId"`
+		}
+		if err := decodeArgs(raw, &in); err != nil {
+			return nil, err
+		}
+		if in.BuildID == "" || len(in.BuildID) > 80 || strings.ContainsAny(in.BuildID, "/\\ \t\r\n") {
+			return nil, protocol.E("INVALID_ARGUMENT", "buildId must be a non-empty version identifier (no paths or whitespace)", "")
+		}
+		return a.Dev.Rollback(ctx, in.BuildID)
 	case "hs2_notify_history":
 		if a.Notify == nil {
 			return map[string]any{"items": []any{}, "count": 0}, nil

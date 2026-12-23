@@ -41,8 +41,6 @@ type Manager struct {
 	obsOrder    []string
 	lastTraceID string
 	lastTest    map[string]any
-	// afterReloadVerified is invoked after a reload verified buildId/runtimeId/window query (used by version store).
-	afterReloadVerified func(buildID, candidate, active string, isRollback bool)
 }
 
 type statusPayload struct {
@@ -672,12 +670,6 @@ func (m *Manager) reloadTrigger(ctx context.Context) {
 }
 
 func (m *Manager) Reload(ctx context.Context, expectedBuildID string) (map[string]any, error) {
-	res, err := m.reloadBundle(ctx, expectedBuildID, false)
-	return res, err
-}
-
-// reloadBundle performs candidate deployment with backup/rollback. skipVersionRecord avoids double-committing version metadata (used by Rollback).
-func (m *Manager) reloadBundle(ctx context.Context, expectedBuildID string, isRollback bool) (map[string]any, error) {
 	if !m.Cfg.DevEnabled {
 		return nil, protocol.E("DEV_DISABLED", "dev reload disabled in config", "")
 	}
@@ -685,10 +677,16 @@ func (m *Manager) reloadBundle(ctx context.Context, expectedBuildID string, isRo
 	if err != nil {
 		return nil, protocol.E("INVALID_CONFIG", err.Error(), "check devTestConfigDir and devCandidatePath and ensure no symlinks")
 	}
+	return m.deployAndVerify(ctx, candidate, active, prev, expectedBuildID, false)
+}
+
+// deployAndVerify deploys srcCandidate to active with prev backup, verifies buildId/runtimeId/ready/window query,
+// and rolls back from prev on failure. It commits verified version metadata on normal reloads.
+func (m *Manager) deployAndVerify(ctx context.Context, srcCandidate, active, prev, expectedBuildID string, isRollback bool) (map[string]any, error) {
 	if err := config.EnsurePrivateDir(m.Cfg.DevTestConfigDir); err != nil {
 		return nil, err
 	}
-	syntaxErr, err := m.syntaxCheck(ctx, candidate)
+	syntaxErr, err := m.syntaxCheck(ctx, srcCandidate)
 	if err != nil {
 		m.recordReload(map[string]any{"ts": time.Now().UTC().Format(time.RFC3339), "ok": false, "code": "SYNTAX_CHECK_FAILED", "stage": "syntax", "expectedBuildId": expectedBuildID, "deployed": false})
 		return nil, &protocol.CodedError{Code: "SYNTAX_CHECK_FAILED", Message: "candidate JS syntax check failed; running bundle untouched: " + err.Error(), Data: map[string]any{"stage": "syntax", "deployed": false, "detail": syntaxErr, "candidateUnchanged": true, "runningUnchanged": true}}
@@ -710,10 +708,10 @@ func (m *Manager) reloadBundle(ctx context.Context, expectedBuildID string, isRo
 			previousBuildID = *beforeStatus.BuildID
 		}
 	}
-	if err := atomicCopy(candidate, active); err != nil {
+	if err := atomicCopy(srcCandidate, active); err != nil {
 		return nil, protocol.E("DEPLOY_FAILED", "atomic deployment failed: "+err.Error(), "")
 	}
-	syncMapPair(candidate, active)
+	syncMapPair(srcCandidate, active)
 
 	start := time.Now()
 	m.reloadTrigger(ctx)
@@ -759,9 +757,19 @@ func (m *Manager) reloadBundle(ctx context.Context, expectedBuildID string, isRo
 								"previousBuildId": previousBuildID, "runtimeId": st.RuntimeID, "stage": "ready",
 							})
 							m.recordObservation(expectedBuildID, observationFromStatus(st))
-							if m.afterReloadVerified != nil {
-								m.afterReloadVerified(expectedBuildID, candidate, active, isRollback)
+							if err := m.commitVerifiedVersion(expectedBuildID, srcCandidate, previousBuildID, isRollback); err != nil {
+								ce := &protocol.CodedError{}
+								if errors.As(err, &ce) {
+									ce.Data = map[string]any{"reloaded": true, "buildId": expectedBuildID, "runtimeId": st.RuntimeID, "versionStored": false}
+									return nil, ce
+								}
+								return nil, &protocol.CodedError{
+									Code:    "VERSION_STORE_WRITE_FAILED",
+									Message: "bundle is verified running, but version metadata commit failed: " + err.Error(),
+									Data:    map[string]any{"reloaded": true, "buildId": expectedBuildID, "runtimeId": st.RuntimeID, "versionStored": false},
+								}
 							}
+							res["versionStored"] = true
 							return res, nil
 						}
 					}

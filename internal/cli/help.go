@@ -166,6 +166,15 @@ func subHelp(group string) string {
   hs2-pilot dev events [--after <cursor>] [--limit 20] [--type hotkey] [--json]   # hs2_event_tail（dev scope + devEnabled=true，只读）
       读取增量语义业务事件：每项含 cursor、ts、runtimeId、buildId、type、name、data、source（physical=物理热键回调，direct=测试直接触发，script=脚本主动 emit）。
       --type 可重复或逗号分隔；limit 1–100。游标语义同 dev diagnostics：同 runtime 续读不重复、跨重载 reset:true、biz 环形缓冲溢出看 dropped（及 droppedSinceAfter）。
+  hs2-pilot dev versions [--json]   # hs2_dev_versions（dev scope + devEnabled=true，只读）
+      仅列出通过完整重载验证（新 runtimeId、buildId 一致、ready、真实窗口查询）的版本；构建成功未加载、加载失败或验证失败的不列出。
+      输出 {items:[{buildId, verifiedAt, active, previous, bytes}], capacity:5}。容量 5，当前 active 与回滚保护 previous 版本不被清理。
+      versions/index.json 或 metadata.json 损坏时返回 VERSION_STORE_CORRUPT（不覆盖原文件、不动当前运行包）。
+  hs2-pilot dev rollback --build-id <已验证ID> [--json]   # hs2_dev_rollback（dev scope + devEnabled=true，写操作）
+      只能回滚到版本库中的已验证 buildId（拒绝路径或任意文件）。回滚前备份当前运行包；仅当目标版本磁盘 sha256 与 metadata 匹配、node --check 通过后才部署，
+      并重新验证新 runtimeId、目标 buildId、ready 和真实窗口查询。失败时恢复回滚前版本并读回验证（details.previousRestoredFromDisk / rollbackReloadVerified）。
+      输出 {rolledBack:true, fromBuildId, buildId, previousBuildId, runtimeId, verifiedWindowQuery:true}。
+      未收录版本 VERSION_NOT_FOUND；包缺失 VERSION_PACKAGE_MISSING；内容被篡改 VERSION_PACKAGE_CORRUPT；超时/IPC 断开且恢复不可信时报告 outcomeUnknown —— 先查 dev status 读回，禁止盲目重试。
 `
 	case "notify":
 		return `hs2-pilot notify — P5 本地 Agent 通知与常驻回调模块

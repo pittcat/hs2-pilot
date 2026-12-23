@@ -41,6 +41,12 @@ func (f *fakeDevBuild) Inventory(ctx context.Context) (map[string]any, error) {
 func (f *fakeDevBuild) Events(ctx context.Context, opts devcfg.EventOpts) (map[string]any, error) {
 	return map[string]any{"available": true, "items": []any{}}, nil
 }
+func (f *fakeDevBuild) Versions(ctx context.Context) (map[string]any, error) {
+	return map[string]any{"items": []any{}, "capacity": 5}, nil
+}
+func (f *fakeDevBuild) Rollback(ctx context.Context, buildID string) (map[string]any, error) {
+	return map[string]any{"rolledBack": true, "buildId": buildID}, nil
+}
 
 func TestDevBuildToolScopeFlagAndStrictArgs(t *testing.T) {
 	b := bridge.New("/bin/true", "var __hs2Pilot={};", "test-bundle")
@@ -94,7 +100,7 @@ func TestDevToolsScopeAndFlagGates(t *testing.T) {
 	devP := policy.Principal{Name: "d", Scopes: []string{"dev"}}
 	inspectP := policy.Principal{Name: "i", Scopes: []string{"inspect"}}
 
-	for _, tool := range []string{"hs2_dev_build", "hs2_diagnostics_tail", "hs2_dev_diagnose", "hs2_dev_debug_export", "hs2_runtime_inventory", "hs2_event_tail"} {
+	for _, tool := range []string{"hs2_dev_build", "hs2_diagnostics_tail", "hs2_dev_diagnose", "hs2_dev_debug_export", "hs2_runtime_inventory", "hs2_event_tail", "hs2_dev_versions", "hs2_dev_rollback"} {
 		_, err := app.RunTool(context.Background(), inspectP, tool, json.RawMessage(`{}`))
 		if ce, ok := err.(*protocol.CodedError); !ok || ce.Code != "FORBIDDEN" {
 			t.Fatalf("%s: expected FORBIDDEN for inspect principal, got %v", tool, err)
