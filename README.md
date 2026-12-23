@@ -78,7 +78,7 @@ hs2-pilot layout restore --snapshot-id <SNAPSHOT_ID> --json
 - 快照在 `~/Library/Application Support/hs2-pilot/snapshots/<身份>/` 原子写入（0600），默认 24 小时过期，重启服务后可恢复，重复恢复幂等。
 - 快照后若用户手动移动窗口、改变显示拓扑、目标跨屏/最小化/全屏/关闭，返回 `CONFLICT` 或对应原因，保留现场绝不覆盖。分屏第二步失败会回滚已改动窗口并报告 `applied/restored/failed`。
 - 写入结果未知（如超时且 `outcomeUnknown=true`）时先用 `window list` 或 `restore --dry-run` 读回，不要盲重试或换入口重复写。
-- 若开启 `previewEnabled=true` 且 HS2 已加载本机 `preview.js`（提供 `globalThis.__chromePreview`），可用 `hs2-pilot layout preview --action status|open|exit` 调用白名单桥接（`layout preview --action open --uri file:///...`）。
+- 若开启 `previewEnabled=true` 且 HS2 已加载本机 `preview.js`（提供 `globalThis.__chromePreview`），可用 `hs2-pilot layout preview --action status|open|exit` 调用白名单桥接（`layout preview --action open --uri file:///... --source-tty /dev/ttysNNN`；`open` 必填 `--uri` 与来源终端本地 PTY `--source-tty`，`status`/`exit` 不接受这两项）。
 
 ### 升级与卸载
 
@@ -98,7 +98,7 @@ hs2-pilot layout restore --snapshot-id <SNAPSHOT_ID> --json
 ### 阶段验收命令
 
 - `make test-mac`：P0 原生 IPC 与运行层、P1 窗口查询/权限/并发。
-- `make test-workflow`：P2–P5 工作流脚本（P5 的“人工物理点击通知”门槛未做人工点击时以 BLOCKED 非零退出标识，详情写 `artifacts/.../results.json`）。各脚本也接受自定义输出目录参数单独运行。
+- `make test-workflow`：P2、P2-preview（`tests/preview_e2e.py`）、P3、P4、P5 工作流脚本。汇总只有 `pass`/`fail`，全部退出 0 时整体退出 0；P5 用零挂载 client 的隔离 tmux server 加常驻模块 `invokeCallbackForTest` 走真实 HTTP 回调并读回窗口焦点（无人工点击门槛），预览测试直接调 `layout preview` 并读回窗口几何（不依赖 Neovim 按键或横幅点击）。各脚本也接受自定义输出目录参数单独运行。
 - `make test-memory`：默认跑完整 5 分钟纯空闲 RSS（目标中位数 ≤30 MiB）、1/5/10 客户端各 60 秒共享采样（草稿的 5 分钟每档可用 `SHARE_SEC=300` 覆盖）、10 客户端 1000 次×3 轮持续查询并记录 RSS 趋势、延迟、子进程并发峰值。可用 `IDLE_SEC`/`SHARE_SEC`/`ROUND_IDLE_SEC` 覆盖时长。报告同时记录工具、采样周期与排除项。
 - `make test-release`：仅用最终二进制，在伪 HOME、无源码、PATH 无 Node 的干净环境中执行 T18/T21/T25 等发布验收（测试期间会临时切换本机 LaunchAgent 并在 finally 恢复原服务）。
 
@@ -144,7 +144,7 @@ hs2-pilot service restart
 - Codex 原生 `notify` 完成 Hook 示例见 `examples/agent-hook/codex-notify.py`（配置片段在该文件 docstring，本机已实测真实回合完成触发 `POST /v1/events` 并成功投递通知）。
 - `/v1/events` 仅接受固定字段和本机 `allowedTmuxServers` 白名单内的 server，禁止命令执行，持久去重（默认 7 天窗口/4096 上限）；重复事件只产生一次提醒。通知权限被拒绝时仍写入本地历史，可用 `notify history` 或 MCP `hs2_notify_history` 查询。
 - 通知回调由常驻模块闭包持有，MCP 客户端退出后仍在；`notify module unload` 解除绑定并撤回通知。点击后回调通过本地 HTTP 回传 `eventId` 到服务端（专用 0600 click secret 鉴权），服务端重新核对窗口 ID+PID、tmux session/window/pane 与 client 映射后才切焦点；多 client 歧义、pane 消失、窗口关闭或映射不符时明确失败不乱跳。系统控制台/公网服务均不涉及。
-- 注意：`hs.permissions.checkNotifications()` 的首次读取可能返回缓存值（文档说明缓存异步刷新），本机实测首次 false 后发送时刷新为 true。人工物理点击验收需人工完成。
+- 注意：`hs.permissions.checkNotifications()` 的首次读取可能返回缓存值（文档说明缓存异步刷新），本机实测首次 false 后发送时刷新为 true。通知权限仅影响系统横幅展示；自动验收在模块内触发真实通知回调完成 HTTP 回传与窗口聚焦读回，不依赖人工点击横幅。
 
 ## 目录结构
 

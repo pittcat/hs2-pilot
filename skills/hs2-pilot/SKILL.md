@@ -75,13 +75,16 @@ hs2-pilot layout restore --snapshot-id <SNAPSHOT_ID> --json
 
 ```bash
 hs2-pilot layout save --window-ids <TERM_ID> --json   # 先缓存候选浏览器位置与焦点
-hs2-pilot layout preview --action open --uri file:///absolute/path/to/page.html --json
+hs2-pilot layout preview --action open --uri file:///absolute/path/to/page.html --source-tty /dev/ttysNNN --json
+# open 必填 --uri 与 --source-tty（发起预览的本地终端 PTY，可用终端内 `tty` 命令取得）；exit/status 均不接受 uri 或 sourceTty
 hs2-pilot window list --pid <CHROME_PID> --json       # 轮询直到预览窗口出现；不唯一时明确选其 ID
 hs2-pilot layout save --window-ids <PREVIEW_OR_BROWSER_ID> --snapshot-id <SNAPSHOT_ID> --json
 hs2-pilot layout split --left <TERM_ID> --right <BROWSER_ID> --ratio 0.55 --snapshot-id <SNAPSHOT_ID> --json
 hs2-pilot layout restore --snapshot-id <SNAPSHOT_ID> --dry-run --json
 hs2-pilot layout restore --snapshot-id <SNAPSHOT_ID> --json
 ```
+
+参数与错误约定：`open` 缺 `--uri` 或 `--source-tty`、`sourceTty` 不是本地 PTY 设备名、URI 非本地 `file://`，或 `status`/`exit` 携带 `uri`/`sourceTty`，均返回 `INVALID_ARGUMENT`（CLI 退出码 2），不会触发预览；未开启 `previewEnabled` 返回 `PREVIEW_DISABLED`；桥接返回 `accepted:false` 映射为 `PREVIEW_REJECTED`。遇到拒绝或结果未知先用 `layout preview --action status` 读回状态，不要盲目重发 `open`。
 
 不要擅自关闭用户的预览标签页或普通窗口；新建窗口默认保留。
 

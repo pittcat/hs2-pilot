@@ -8,26 +8,41 @@ import (
 	"io"
 	"math"
 	"regexp"
+	"strings"
 )
 
 const Version = 1
 const MaxRequestBytes = 64 * 1024
 
 var requestIDRe = regexp.MustCompile(`^[A-Za-z0-9._-]{1,80}$`)
+var ptyDeviceRe = regexp.MustCompile(`^/dev/(ttys[0-9]{3,4}|pts/[0-9]{1,6})$`)
+
+func validPreviewURI(uri string) bool {
+	if !strings.HasPrefix(uri, "file://") || len(uri) > 4096 {
+		return false
+	}
+	for _, r := range uri {
+		if r == '#' || r == '?' || (r < 0x20) || r == 0x7f {
+			return false
+		}
+	}
+	return true
+}
+
 var opFields = map[string][]string{
-	"probe":              {"value", "echo"},
-	"health":             {},
-	"window.list":        {"pid", "includeTitle"},
-	"window.focused":     {"includeTitle"},
-	"screen.list":        {},
-	"windows.inspect":    {"ids"},
-	"window.focus":       {"id", "pid"},
+	"probe":               {"value", "echo"},
+	"health":              {},
+	"window.list":         {"pid", "includeTitle"},
+	"window.focused":      {"includeTitle"},
+	"screen.list":         {},
+	"windows.inspect":     {"ids"},
+	"window.focus":        {"id", "pid"},
 	"windows.applyFrames": {"moves", "skipMatching", "tolerance", "focusId"},
 	"geometry.splitRects": {"x", "y", "w", "h", "ratio"},
-	"preview.bridge":     {"action", "uri", "source"},
-	"config.reload":      {},
-	"dev.status":         {},
-	"notify.enqueue":     {"item", "url", "token"},
+	"preview.bridge":      {"action", "uri", "source"},
+	"config.reload":       {},
+	"dev.status":          {},
+	"notify.enqueue":      {"item", "url", "token"},
 }
 
 type Request struct {
@@ -276,6 +291,27 @@ func validateArgs(op string, a map[string]any) error {
 		act, _ := a["action"].(string)
 		if act != "status" && act != "open" && act != "exit" {
 			return E("INVALID_ARGUMENT", "invalid preview action", "")
+		}
+		if act == "open" {
+			uri, ok := a["uri"].(string)
+			if !ok || !validPreviewURI(uri) {
+				return E("INVALID_ARGUMENT", "preview uri must be a plain local file:// URI", "")
+			}
+			src, ok := a["source"].(map[string]any)
+			if !ok || len(src) != 1 {
+				return E("INVALID_ARGUMENT", "preview source must contain only tty", "")
+			}
+			tty, ok := src["tty"].(string)
+			if !ok || !ptyDeviceRe.MatchString(tty) {
+				return E("INVALID_ARGUMENT", "preview source tty must be a local PTY device name", "")
+			}
+		} else {
+			if _, ok := a["uri"]; ok {
+				return E("INVALID_ARGUMENT", "uri is only allowed for preview open", "")
+			}
+			if _, ok := a["source"]; ok {
+				return E("INVALID_ARGUMENT", "source is only allowed for preview open", "")
+			}
 		}
 	case "notify.enqueue":
 		if _, ok := a["item"].(map[string]any); !ok {

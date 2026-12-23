@@ -23,10 +23,10 @@ type globalOpts struct {
 }
 
 type cliCtx struct {
-	dir      string
-	gopts    globalOpts
-	stdout   io.Writer
-	stderr   io.Writer
+	dir    string
+	gopts  globalOpts
+	stdout io.Writer
+	stderr io.Writer
 }
 
 func extractGlobals(args []string) ([]string, globalOpts) {
@@ -322,6 +322,7 @@ func (c *cliCtx) cmdLayout(args []string) int {
 		fs := newFlagSet("layout preview")
 		action := fs.String("action", "status", "")
 		uri := fs.String("uri", "", "")
+		sourceTty := fs.String("source-tty", "", "")
 		if err := fs.Parse(args[1:]); err != nil {
 			return c.output(nil, protocol.E("INVALID_ARGUMENT", err.Error(), ""))
 		}
@@ -329,8 +330,10 @@ func (c *cliCtx) cmdLayout(args []string) int {
 		if *uri != "" {
 			m["uri"] = *uri
 		}
+		if *sourceTty != "" {
+			m["sourceTty"] = *sourceTty
+		}
 		return c.output(c.callTool("hs2_layout_preview", m, "layout"))
 	}
 	return c.output(nil, protocol.E("INVALID_ARGUMENT", "unknown layout subcommand", "see layout --help"))
 }
-

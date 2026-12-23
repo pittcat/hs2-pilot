@@ -56,5 +56,47 @@
     "valid": false,
     "expectCode": "INVALID_REQUEST",
     "json": "{\"protocolVersion\":1,\"requestId\":\"req-9\",\"op\":\"probe\",\"args\":[]}"
+  },
+  {
+    "name": "reject_preview_open_missing_source",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-10\",\"op\":\"preview.bridge\",\"args\":{\"action\":\"open\",\"uri\":\"file:///tmp/x.html\"}}"
+  },
+  {
+    "name": "reject_preview_source_empty",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-11\",\"op\":\"preview.bridge\",\"args\":{\"action\":\"open\",\"uri\":\"file:///tmp/x.html\",\"source\":{}}}"
+  },
+  {
+    "name": "reject_preview_source_extra_field",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-12\",\"op\":\"preview.bridge\",\"args\":{\"action\":\"open\",\"uri\":\"file:///tmp/x.html\",\"source\":{\"tty\":\"/dev/ttys003\",\"tmux\":{\"socket\":\"x\"}}}}"
+  },
+  {
+    "name": "reject_preview_source_path_traversal",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-13\",\"op\":\"preview.bridge\",\"args\":{\"action\":\"open\",\"uri\":\"file:///tmp/x.html\",\"source\":{\"tty\":\"/dev/ttys001/../../etc/passwd\"}}}"
+  },
+  {
+    "name": "reject_preview_uri_fragment",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-14\",\"op\":\"preview.bridge\",\"args\":{\"action\":\"open\",\"uri\":\"file:///tmp/x.html#frag\",\"source\":{\"tty\":\"/dev/ttys003\"}}}"
+  },
+  {
+    "name": "reject_preview_source_on_status",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-15\",\"op\":\"preview.bridge\",\"args\":{\"action\":\"status\",\"source\":{\"tty\":\"/dev/ttys003\"}}}"
+  },
+  {
+    "name": "reject_preview_uri_on_exit",
+    "valid": false,
+    "expectCode": "INVALID_ARGUMENT",
+    "json": "{\"protocolVersion\":1,\"requestId\":\"req-16\",\"op\":\"preview.bridge\",\"args\":{\"action\":\"exit\",\"uri\":\"file:///tmp/x.html\"}}"
   }
 ]

@@ -1,0 +1,40 @@
+{"cmd": ["token", "create", "--name", "notify", "--scopes", "inspect,notify", "--force"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["notify", "module", "export", "--dir", "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-nmod-an6ctqw_"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["notify", "module", "load", "--path", "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-nmod-an6ctqw_/notify-module.js"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["notify", "history", "--limit", "100"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["notify", "module", "unload", "--path", "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-nmod-an6ctqw_/notify-module.js"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["health"], "exit": 0, "code": null, "ok": true}

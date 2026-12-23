@@ -2,6 +2,8 @@
 
 生成时间：2026-12-23 23:23:36 +0800
 
+> **历史报告说明（2026-12-24）**：本文主体是方案 A 之前的 v0.3 历史验收记录，其中“P5 人工物理点击门槛 / BLOCKED”与 `exit 20` 属于当时的规则，现已不再适用。当前 P5 门槛由常驻模块真实回调（`invokeCallbackForTest` → 真实 HTTP 回调 → 窗口焦点读回）无人值守完成，`layout preview --action open` 必填 `--uri` 与 `--source-tty`；最新回归证据见 `artifacts/plan-a-regression-*/`（含 `environment.json`、各步日志与汇总）。
+
 ## 1. 总体结论
 
 - **交付形态**：单个 Go 可执行文件 `hs2-pilot`（内嵌 `pilot.js` 单行 IIFE、清单、`SKILL.md` 与常驻通知模块）；普通用户运行期不需要 Node.js/npm/TypeScript，只调用 `hs2`，不调用旧版 `hs` 或 Lua。
@@ -155,7 +157,7 @@ make e2e-helpers
 # P0+P1 实机验收（P0 会退出并重启 HS2 App 做离线/恢复验证）
 make test-mac
 
-# P2-P5 工作流（P5 人工物理点击未执行时会以 BLOCKED 汇总并非零退出）
+# P2/P2-preview/P3/P4/P5 工作流（当前版本：P5 与预览均为无人值守自动门槛，无 BLOCKED 特判；本文上述人工点击 BLOCKED 描述为旧版 v0.3 历史记录）
 make test-workflow
 
 # 内存（默认完整 5min 空闲；共享/轮间可调到草案 5min）

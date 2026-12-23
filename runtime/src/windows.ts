@@ -202,7 +202,12 @@ export function previewBridge(args: Record<string, unknown>): unknown {
     payload.uri = args.uri;
     if (args.source !== undefined) payload.source = args.source;
   }
-  return (fn as (p: unknown) => unknown)(payload);
+  const result = (fn as (p: unknown) => unknown)(payload);
+  if (result && typeof result === 'object' && (result as { accepted?: unknown }).accepted === false) {
+    const reason = (result as { reason?: unknown }).reason;
+    throw new PilotError('PREVIEW_REJECTED', typeof reason === 'string' && reason.length > 0 ? reason : 'preview bridge rejected request');
+  }
+  return result;
 }
 
 export function healthData(): Record<string, unknown> {

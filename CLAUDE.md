@@ -6,6 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 1. **Document sync**: `CLAUDE.md` and `AGENTS.md` must always have identical content. Whenever either file is updated for any reason (including this rule, commands, architecture, or deployment steps), immediately copy the exact same content to the other file. Never leave one stale or edit only one.
 2. **Local deployment after every update**: after any code/runtime/help/SKILL change, rebuild and replace the local binary, service, and skill (see the next section). Overwrite the old installed skill with the new one ("以旧换新").
+3. **CLI–Skill adaptation**: whenever CLI commands, flags, defaults, JSON output, exit codes, error codes, permissions, or recovery workflows change, review and update `skills/hs2-pilot/SKILL.md` in the same change. All affected examples and procedures must work against the updated CLI; regenerate the embedded skill with `make runtime` and replace the installed skill before completion. If a CLI change genuinely has no Agent-visible effect, record that conclusion in the change summary.
 
 ## Project Overview
 
@@ -68,7 +69,7 @@ make test-memory    # builds build/memrunner, runs tests/run-memory.sh (daemon m
 make test-release   # tests/release_e2e.py (clean binary-only release checks)
 ```
 
-E2E helpers are built by `make e2e-helpers` (`build/e2ehelper`, `build/memrunner` via `go build`, and `build/testwindows`, `build/axprobe` via `xcrun swiftc -warnings-as-errors`); `test-mac`, `test-workflow`, `test-memory`, and `test-release` depend on it. `make test-workflow` runs `tests/run_workflow.py`, which aggregates pass/fail/blocked counts (P5 returns exit 20 for a BLOCKED manual physical-tap gate with automated checks passing) and exits non-zero if any step is failed or blocked. `make check` runs asset drift check + Node fixtures + `go vet` + `go test` without touching live HS2; `make build` depends on `runtime` (`npm ci` + bundling). Some scripts hard-code machine-specific paths/apps (Kaku, Chrome, tmux); inspect both exit codes and `results.json`.
+E2E helpers are built by `make e2e-helpers` (`build/e2ehelper`, `build/memrunner` via `go build`, and `build/testwindows`, `build/axprobe` via `xcrun swiftc -warnings-as-errors`); `test-mac`, `test-workflow`, `test-memory`, and `test-release` depend on it. `make test-workflow` runs `tests/run_workflow.py` over P2, P2-preview (`tests/preview_e2e.py`), P3, P4, and P5; statuses are only `pass` or `fail` (no BLOCKED special case), and it exits 0 iff every step exits 0. P5 uses zero-client isolated tmux plus the resident module's `invokeCallbackForTest` (real HTTP callback and focus readback) with no banner click or `pty.fork` gate; `preview_e2e.py` tests `layout preview` `status/open/exit` + `layout restore` directly without Neovim. `make check` runs asset drift check + Node fixtures + `go vet` + `go test` without touching live HS2; `make build` depends on `runtime` (`npm ci` + bundling). Some scripts hard-code machine-specific paths/apps (Kaku, Chrome, tmux); inspect both exit codes and `results.json`.
 
 ### Generated assets rule
 
@@ -148,6 +149,7 @@ Daemon -> internal/queue (serial, max 16) -> internal/policy scope check
 
 ## Change Checklists
 
+- **Adding/changing a CLI command**: update parsing and `internal/cli/help.go`, tests, and `skills/hs2-pilot/SKILL.md` together. Check every affected command example, flag, default, JSON field, exit/error code, token/scope requirement, and recovery step against the real CLI output. Run `make runtime` to regenerate the embedded skill, then replace the installed skill as required above.
 - **Adding/changing an MCP tool**: update `policy.toolScope`, `server.toolSpecs()` (`http.go`, schema + annotations), `App.runToolInner` (`app.go`, validation + dispatch), and corresponding CLI wiring/help in `internal/cli` if user-callable, plus `SKILL.md` and tests. Keep permissions static and dual-checked (list + execution).
 - **Adding/changing a protocol op**: update Go `internal/protocol` (`opFields` + `validateArgs`), TS `runtime/src/protocol.ts` (`OPS` + `validateArgs`), `runtime/src/main.ts` dispatch, `bridge.IsWriteOp` if it writes, and `protocol/fixtures.json`; run both fixture suites. Then `make runtime`.
 - **Changing TS runtime**: edit `runtime/src/*.ts`, update `runtime/types/hammerspoon.d.ts` only if needed, add any new file to `tsconfig.json` `files[]`, then `make runtime && make check`. Do not edit `internal/assets/*` manually.

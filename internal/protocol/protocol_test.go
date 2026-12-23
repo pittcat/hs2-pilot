@@ -61,3 +61,17 @@ func TestRejectNonFiniteAndDeepData(t *testing.T) {
 		t.Fatal("Inf accepted")
 	}
 }
+
+func TestValidPreviewRequest(t *testing.T) {
+	req := &Request{ProtocolVersion: 1, RequestID: "pv1", Op: "preview.bridge", Args: map[string]any{
+		"action": "open", "uri": "file:///tmp/preview.html", "source": map[string]any{"tty": "/dev/ttys003"},
+	}}
+	if err := ValidateRequest(req); err != nil {
+		t.Fatalf("valid preview request rejected: %v", err)
+	}
+	for _, action := range []string{"status", "exit"} {
+		if err := ValidateRequest(&Request{ProtocolVersion: 1, RequestID: "pv2", Op: "preview.bridge", Args: map[string]any{"action": action}}); err != nil {
+			t.Fatalf("valid preview %s rejected: %v", action, err)
+		}
+	}
+}

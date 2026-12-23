@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"regexp"
 	"strings"
 	"sync"
 	"time"
@@ -15,13 +16,15 @@ import (
 
 	"hs2-pilot/internal/bridge"
 	"hs2-pilot/internal/config"
-	"hs2-pilot/internal/queue"
 	"hs2-pilot/internal/layout"
 	"hs2-pilot/internal/policy"
 	"hs2-pilot/internal/protocol"
+	"hs2-pilot/internal/queue"
 )
 
 const AppVersion = "0.3.0-dev"
+
+var previewPTYRe = regexp.MustCompile(`^/dev/(ttys[0-9]{3,4}|pts/[0-9]{1,6})$`)
 
 type APIReader interface {
 	Search(query string, limit int) (map[string]any, error)
@@ -34,21 +37,19 @@ type DevController interface {
 	Diagnostics(ctx context.Context, limit int) (map[string]any, error)
 }
 
-
-
 type App struct {
-	Dir      string
-	Config   config.Config
-	Bridge   *bridge.Bridge
-	Layout   *layout.Manager
-	Queue    *queue.Scheduler
-	API      APIReader
-	Dev      DevController
-	Notify   NotifyService
-	started  time.Time
+	Dir     string
+	Config  config.Config
+	Bridge  *bridge.Bridge
+	Layout  *layout.Manager
+	Queue   *queue.Scheduler
+	API     APIReader
+	Dev     DevController
+	Notify  NotifyService
+	started time.Time
 
-	serversMu   sync.Mutex
-	servers     map[string]*mcp.Server
+	serversMu    sync.Mutex
+	servers      map[string]*mcp.Server
 	EventHandler http.Handler
 	ClickHandler http.Handler
 }
@@ -212,15 +213,30 @@ func (a *App) runToolInner(ctx context.Context, p policy.Principal, name string,
 			return nil, protocol.E("PREVIEW_DISABLED", "preview bridge calls are disabled in config (set previewEnabled=true)", "")
 		}
 		var in struct {
-			Action string `json:"action"`
-			URI    string `json:"uri"`
+			Action    string `json:"action"`
+			URI       string `json:"uri"`
+			SourceTty string `json:"sourceTty"`
 		}
 		if err := decodeArgs(raw, &in); err != nil {
 			return nil, err
 		}
 		args := map[string]any{"action": in.Action}
-		if in.URI != "" {
+		if in.Action == "open" {
+			if in.URI == "" {
+				return nil, protocol.E("INVALID_ARGUMENT", "uri is required for preview open", "")
+			}
+			if in.SourceTty == "" {
+				return nil, protocol.E("INVALID_ARGUMENT", "sourceTty is required for preview open", "pass the local PTY device (for example /dev/ttys003) of the terminal that initiated the preview")
+			}
+			if !previewPTYRe.MatchString(in.SourceTty) {
+				return nil, protocol.E("INVALID_ARGUMENT", "sourceTty must be a local PTY device name", "")
+			}
 			args["uri"] = in.URI
+			args["source"] = map[string]any{"tty": in.SourceTty}
+		} else {
+			if in.URI != "" || in.SourceTty != "" {
+				return nil, protocol.E("INVALID_ARGUMENT", "uri and sourceTty are only allowed with action=open", "")
+			}
 		}
 		data, err := a.Bridge.Call(ctx, "preview.bridge", args)
 		if err != nil {
@@ -346,14 +362,14 @@ func snapshotSummary(s *layout.Snapshot) map[string]any {
 
 func (a *App) health(ctx context.Context) map[string]any {
 	report := map[string]any{
-		"service":      "online",
-		"version":      AppVersion,
-		"pid":          os.Getpid(),
-		"uptimeSec":    int(time.Since(a.started).Seconds()),
-		"hs2Path":      a.Bridge.HS2Path,
-		"bundleId":     a.Bridge.BundleID,
+		"service":       "online",
+		"version":       AppVersion,
+		"pid":           os.Getpid(),
+		"uptimeSec":     int(time.Since(a.started).Seconds()),
+		"hs2Path":       a.Bridge.HS2Path,
+		"bundleId":      a.Bridge.BundleID,
 		"layoutEnabled": a.Config.LayoutEnabled,
-		"devEnabled":   a.Config.DevEnabled,
+		"devEnabled":    a.Config.DevEnabled,
 		"notifyEnabled": a.Config.NotifyEnabled,
 		"queue": map[string]any{
 			"queued": a.Queue.Queued.Load(), "active": a.Queue.Active.Load(),

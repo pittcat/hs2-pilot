@@ -1,0 +1,208 @@
+{
+  "notificationPermissionAtStart": true,
+  "note": "Unattended gate: module callback via invokeCallbackForTest -> real HTTP POST /v1/notify/clicked -> window focus readback. Banner clicks are manual_observation only.",
+  "tmuxClientCoverage": {
+    "goUnitTests": [
+      "TestJumpZeroClientCompatibility",
+      "TestJumpSingleClientAutoSelectionAndOrdering",
+      "TestJumpExplicitClientAmongMultiple",
+      "TestJumpClientSelectionMatrix",
+      "TestValidationWhitelistAndTmuxClientAmbiguity"
+    ],
+    "attachedClientE2E": "not_run"
+  },
+  "initialAttachedTmuxClients": [],
+  "targetWindows": {
+    "A": 2119,
+    "B": 2118
+  },
+  "security": {
+    "noAuth": 401,
+    "inspectScopeOnEvents": 403,
+    "badOrigin": 403,
+    "badClickSecret": 401
+  },
+  "inputHardening": {
+    "nonWhitelistServerHttpStatus": 400,
+    "nonWhitelistServerCode": "TMUX_SERVER_NOT_ALLOWED",
+    "extraFieldStatus": 400,
+    "noCommandFileCreated": true
+  },
+  "eventDelivery": {
+    "e1": {
+      "accepted": true,
+      "duplicate": false,
+      "eventId": "ev76094-target-A",
+      "notificationPermission": true,
+      "status": "notified"
+    },
+    "e2": {
+      "accepted": true,
+      "duplicate": false,
+      "eventId": "ev76094-target-B",
+      "notificationPermission": true,
+      "status": "notified"
+    }
+  },
+  "dedup": {
+    "allMarkedDuplicate": true,
+    "historyEntriesForEventA": 1
+  },
+  "mcpHistoryTool": {
+    "isError": false,
+    "hasItems": true
+  },
+  "callbackSurvivesClientExit": true,
+  "endpointDirect": {
+    "kind": "direct HTTP POST /v1/notify/clicked (not module callback)",
+    "jumps": [
+      {
+        "i": 0,
+        "http": 200,
+        "jumpedFlag": true,
+        "focusedId": 2119,
+        "targetWin": 2119,
+        "match": true
+      },
+      {
+        "i": 1,
+        "http": 200,
+        "jumpedFlag": true,
+        "focusedId": 2118,
+        "targetWin": 2118,
+        "match": true
+      },
+      {
+        "i": 2,
+        "http": 200,
+        "jumpedFlag": true,
+        "focusedId": 2119,
+        "targetWin": 2119,
+        "match": true
+      },
+      {
+        "i": 3,
+        "http": 200,
+        "jumpedFlag": true,
+        "focusedId": 2118,
+        "targetWin": 2118,
+        "match": true
+      }
+    ]
+  },
+  "moduleCallbackFocus": [
+    {
+      "i": 0,
+      "eventId": "ev76094-mod-0",
+      "eventHttp": 200,
+      "pendingClearedAfterCallback": true,
+      "otherWindowFocusedBeforeInvoke": true,
+      "invokeResult": {
+        "invoked": true
+      },
+      "responseStatus": 200,
+      "responseStatusOk": true,
+      "focusedId": 2119,
+      "targetWin": 2119,
+      "match": true
+    },
+    {
+      "i": 1,
+      "eventId": "ev76094-mod-1",
+      "eventHttp": 200,
+      "pendingClearedAfterCallback": true,
+      "otherWindowFocusedBeforeInvoke": true,
+      "invokeResult": {
+        "invoked": true
+      },
+      "responseStatus": 200,
+      "responseStatusOk": true,
+      "focusedId": 2118,
+      "targetWin": 2118,
+      "match": true
+    },
+    {
+      "i": 2,
+      "eventId": "ev76094-mod-2",
+      "eventHttp": 200,
+      "pendingClearedAfterCallback": true,
+      "otherWindowFocusedBeforeInvoke": true,
+      "invokeResult": {
+        "invoked": true
+      },
+      "responseStatus": 200,
+      "responseStatusOk": true,
+      "focusedId": 2119,
+      "targetWin": 2119,
+      "match": true
+    },
+    {
+      "i": 3,
+      "eventId": "ev76094-mod-3",
+      "eventHttp": 200,
+      "pendingClearedAfterCallback": true,
+      "otherWindowFocusedBeforeInvoke": true,
+      "invokeResult": {
+        "invoked": true
+      },
+      "responseStatus": 200,
+      "responseStatusOk": true,
+      "focusedId": 2118,
+      "targetWin": 2118,
+      "match": true
+    }
+  ],
+  "nonDefaultAction": {
+    "eventId": "ev76094-nondefault",
+    "invoked": {
+      "invoked": true
+    },
+    "responseStatus": "ignored_non_default",
+    "focusBefore": 2118,
+    "focusAfter": 2118,
+    "pendingRetained": true,
+    "nonDefaultIgnored": true
+  },
+  "T15_closedPaneRejected": {
+    "httpStatus": 400,
+    "code": "TMUX_PANE_GONE"
+  },
+  "T15_closedWindowNoWrongJump": {
+    "eventAccepted": true,
+    "httpStatus": 400,
+    "code": "TERMINAL_WINDOW_GONE",
+    "message": "terminal window no longer exists; no tmux client or focus change was made after this check",
+    "focusedAfter": 2118,
+    "otherWindowId": 2118
+  },
+  "moduleUnbind": {
+    "t": "undefined"
+  },
+  "cleanup": {
+    "tmuxServerGone": true,
+    "testWindowsClosed": true,
+    "historyCleaned": true,
+    "configRestored": true,
+    "serviceHealthyAfterRestore": true
+  },
+  "observations": {
+    "systemBannerPhysicalClick": {
+      "status": "manual_observation",
+      "note": "Not part of automated gate; module invokeCallbackForTest exercises identical production callback path."
+    },
+    "attachedTmuxClientSwitch": {
+      "status": "not_run",
+      "note": "Multi-client and explicit-client logic covered by Go unit tests; main gate uses zero-client isolated server."
+    },
+    "tmuxMcp": {
+      "status": "not_run",
+      "note": "External tmux state queries may be cross-checked with tmux-mcp; not required for gate."
+    },
+    "agentDesktop": {
+      "status": "not_run",
+      "note": "Desktop UI automation available on host but banner clicks are excluded from gate."
+    }
+  },
+  "auto_ok": true,
+  "automatedPass": true
+}

@@ -78,7 +78,7 @@ func runLocalTool(ctx context.Context, exe string, args []string, cwd string, ti
 	out := &capBuffer{max: 4 << 20}
 	cmd.Stdout = out
 	cmd.Stderr = out
-	cmd.Env = append(os.Environ(), "PATH=/usr/bin:/bin:/opt/homebrew/bin:" + os.Getenv("PATH"), "LANG=en_US.UTF-8")
+	cmd.Env = append(os.Environ(), "PATH=/usr/bin:/bin:/opt/homebrew/bin:"+os.Getenv("PATH"), "LANG=en_US.UTF-8")
 	err := cmd.Run()
 	if err != nil {
 		return strings.TrimSpace(out.buf.String()), err
@@ -390,9 +390,9 @@ func (c *cliCtx) notifyModule(args []string) int {
 		b, _ := json.Marshal(target)
 		return c.output(map[string]any{
 			"ok": true, "path": target,
-			"initLine": "require(" + string(b) + ").start()",
-			"loadCommand": "hs2-pilot notify module load --path " + target,
-			"unloadCommand": "hs2-pilot notify module unload --path " + target,
+			"initLine":        "require(" + string(b) + ").start()",
+			"loadCommand":     "hs2-pilot notify module load --path " + target,
+			"unloadCommand":   "hs2-pilot notify module unload --path " + target,
 			"persistenceNote": "load/unload affect the current JS runtime; for persistence across HS2 reload add initLine to the dedicated config init.js",
 		}, nil)
 	}
@@ -441,7 +441,7 @@ func (c *cliCtx) notifyEventHTTP(args []string) int {
 	window := fs.String("window", "", "")
 	pane := fs.String("pane", "", "")
 	clientName := fs.String("client", "", "")
-	if err := fs.Parse(args[1:]); err != nil || *eid == "" || *project == "" || *winID <= 0 {
+	if err := fs.Parse(args); err != nil || *eid == "" || *project == "" || *winID <= 0 {
 		return c.output(nil, protocol.E("INVALID_ARGUMENT", "notify event requires --event-id, --project and --window-id", "see notify --help"))
 	}
 	payload := map[string]any{"eventId": *eid, "projectAlias": *project, "windowId": *winID}
@@ -492,4 +492,3 @@ func (c *cliCtx) notifyEventHTTP(args []string) int {
 	}
 	return c.output(m, nil)
 }
-

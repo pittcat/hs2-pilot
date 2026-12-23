@@ -19,13 +19,13 @@ import (
 )
 
 type Status struct {
-	Running      bool   `json:"running"`
-	Loaded       bool   `json:"launchAgentLoaded"`
-	PID          int    `json:"pid,omitempty"`
-	URL          string `json:"url"`
-	Code         string `json:"code,omitempty"`
-	Message      string `json:"message,omitempty"`
-	PlistPath    string `json:"plistPath"`
+	Running   bool   `json:"running"`
+	Loaded    bool   `json:"launchAgentLoaded"`
+	PID       int    `json:"pid,omitempty"`
+	URL       string `json:"url"`
+	Code      string `json:"code,omitempty"`
+	Message   string `json:"message,omitempty"`
+	PlistPath string `json:"plistPath"`
 }
 
 func PlistPath() (string, error) {
@@ -188,15 +188,31 @@ func Start(dir string) (Status, error) {
 	if err != nil {
 		return Status{}, err
 	}
-	if !isLoaded() {
-		out, berr := execLaunchctl("bootstrap", domain(), pp)
-		if berr != nil && !isLoaded() {
-			return Status{}, fmt.Errorf("launchctl bootstrap failed: %s", out)
+	var lastErr error
+	for attempt := 0; attempt < 3; attempt++ {
+		if !isLoaded() {
+			out, berr := execLaunchctl("bootstrap", domain(), pp)
+			if berr != nil && !isLoaded() {
+				lastErr = fmt.Errorf("launchctl bootstrap failed: %s", out)
+				time.Sleep(300 * time.Millisecond)
+				continue
+			}
+		} else {
+			_, _ = execLaunchctl("kickstart", "-k", serviceTarget())
 		}
-	} else {
-		_, _ = execLaunchctl("kickstart", serviceTarget())
+		st, werr := waitOnline(dir, 4*time.Second)
+		if werr == nil {
+			return st, nil
+		}
+		lastErr = werr
+		time.Sleep(300 * time.Millisecond)
 	}
-	return waitOnline(dir, 8*time.Second)
+	st := StatusNow(dir)
+	st.Code = "PORT_CONFLICT_OR_START_FAILED"
+	if lastErr != nil {
+		st.Message = lastErr.Error()
+	}
+	return st, errors.New(st.Message)
 }
 
 func waitOnline(dir string, timeout time.Duration) (Status, error) {
@@ -224,12 +240,18 @@ func Stop(dir string) (Status, error) {
 	deadline := time.Now().Add(5 * time.Second)
 	for time.Now().Before(deadline) {
 		st := StatusNow(dir)
-		if !st.Running {
+		if !st.Running && !isLoaded() {
+			time.Sleep(150 * time.Millisecond)
 			return st, nil
 		}
 		time.Sleep(100 * time.Millisecond)
 	}
-	return StatusNow(dir), errors.New("service still responding after stop")
+	st := StatusNow(dir)
+	if !st.Running && !isLoaded() {
+		time.Sleep(150 * time.Millisecond)
+		return st, nil
+	}
+	return st, errors.New("service still responding after stop")
 }
 
 func Uninstall(dir string) (Status, error) {

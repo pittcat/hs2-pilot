@@ -2,6 +2,7 @@ import { PilotError, PROTOCOL_VERSION, ProtocolRequest, Rect } from './types';
 
 const REQUEST_ID_RE = /^[A-Za-z0-9._-]{1,80}$/;
 const TOP_KEYS = ['protocolVersion', 'requestId', 'op', 'args', 'bundleId'];
+const PTY_RE = /^\/dev\/(ttys[0-9]{3,4}|pts\/[0-9]{1,6})$/;
 
 const OPS: Record<string, string[]> = {
   probe: ['value', 'echo'],
@@ -149,8 +150,17 @@ export function validateArgs(op: string, args: Record<string, unknown>): void {
       if (args.action !== 'status' && args.action !== 'open' && args.action !== 'exit') {
         throw new PilotError('INVALID_ARGUMENT', 'invalid preview action');
       }
-      if (args.action === 'open' && (typeof args.uri !== 'string' || !args.uri.startsWith('file://') || args.uri.length > 4096 || /[\x00-\x1f#?]/.test(args.uri))) {
-        throw new PilotError('INVALID_ARGUMENT', 'preview uri must be a plain local file:// URI');
+      if (args.action === 'open') {
+        if (typeof args.uri !== 'string' || !args.uri.startsWith('file://') || args.uri.length > 4096 || /[\x00-\x1f\x7f#?]/.test(args.uri)) {
+          throw new PilotError('INVALID_ARGUMENT', 'preview uri must be a plain local file:// URI');
+        }
+        const src = args.source;
+        if (!isPlainObject(src) || Object.keys(src).length !== 1 || typeof src.tty !== 'string' || !PTY_RE.test(src.tty)) {
+          throw new PilotError('INVALID_ARGUMENT', 'preview source must contain only a local PTY tty');
+        }
+      } else {
+        if ('uri' in args) throw new PilotError('INVALID_ARGUMENT', 'uri is only allowed for preview open');
+        if ('source' in args) throw new PilotError('INVALID_ARGUMENT', 'source is only allowed for preview open');
       }
       break;
     case 'notify.enqueue':

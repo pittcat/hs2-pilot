@@ -1,0 +1,54 @@
+{"cmd": ["layout", "preview", "--action", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["screen", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "save", "--window-ids", "2185"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "open", "--uri", "file:///tmp/pve2e80607-preview.html"], "exit": 2, "code": "INVALID_ARGUMENT", "ok": false}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "open", "--uri", "file:///tmp/pve2e80607-preview.html", "--source-tty", "/tmp/notty"], "exit": 2, "code": "INVALID_ARGUMENT", "ok": false}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "exit", "--source-tty", "/dev/ttys001"], "exit": 2, "code": "INVALID_ARGUMENT", "ok": false}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "open", "--uri", "https://example.com/preview.html", "--source-tty", "/dev/ttys016"], "exit": 2, "code": "INVALID_ARGUMENT", "ok": false}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "focused"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "open", "--uri", "file:///tmp/pve2e80607-preview.html", "--source-tty", "/dev/ttys016"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "exit"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_0de4b0181f2e956a"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "preview", "--action", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["health"], "exit": 0, "code": null, "ok": true}

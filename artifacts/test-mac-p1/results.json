@@ -10,8 +10,8 @@
     "errSamples": [],
     "errors": 0,
     "ok": true,
-    "p50ms": 68.472,
-    "p95ms": 106.588,
+    "p50ms": 64.006,
+    "p95ms": 90.39,
     "persistentClients": 2,
     "sequentialCalls": 100
   },

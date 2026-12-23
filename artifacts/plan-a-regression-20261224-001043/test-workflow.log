@@ -1,0 +1,22 @@
+npm ci --no-audit --no-fund
+
+added 3 packages in 493ms
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+node tools/build-runtime.mjs
+built bundleId=9c3b155734dba9800250a706c576eec31498091247d14b02f2122ccfd0d804cc bytes=10916
+go build -trimpath -o hs2-pilot ./cmd/hs2-pilot
+mkdir -p build
+go build -o build/e2ehelper ./tests/e2ehelper
+go build -o build/memrunner ./tests/memrunner
+xcrun swiftc -warnings-as-errors tests/windows/main.swift -o build/testwindows
+xcrun swiftc -warnings-as-errors tests/axprobe/main.swift -o build/axprobe
+python3 tests/run_workflow.py
+Traceback (most recent call last):
+  File "/Users/pittcat/Dev/lua/hs2-pilot/tests/run_workflow.py", line 16, in <module>
+    'uname': os.uname()._asdict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'posix.uname_result' object has no attribute '_asdict'
+make: *** [test-workflow] Error 1

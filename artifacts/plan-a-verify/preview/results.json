@@ -1,0 +1,173 @@
+{
+  "steps": {
+    "open": {
+      "ok": true,
+      "state": "split",
+      "frame": {
+        "h": 1855,
+        "w": 2018,
+        "x": 0,
+        "y": 30
+      },
+      "status": {
+        "accepted": true,
+        "lastOutcome": {
+          "ok": true,
+          "reason": "主动退出"
+        },
+        "ok": true,
+        "requestId": "mcp_dd5c944f7a347fea",
+        "session": {
+          "axWinId": 2188,
+          "chromeTabId": "621253108",
+          "chromeWinId": "621253107",
+          "expectedUrl": "file:///tmp/pve2e80607-preview.html",
+          "hotkeyFailures": [],
+          "hotkeysEnabled": true,
+          "leftIsChrome": false,
+          "ownerInstanceId": "hs2-pilot",
+          "sessionId": 4,
+          "state": "split",
+          "termWinId": 2185,
+          "tmuxWeSetZoom": false,
+          "uri": "file:///tmp/pve2e80607-preview.html"
+        },
+        "state": "split"
+      },
+      "widthChangedFromFrame0": true
+    }
+  },
+  "negativeChecks": [
+    {
+      "name": "openMissingSourceTty",
+      "exit": 2,
+      "code": "INVALID_ARGUMENT",
+      "frameUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "openBadSourceTty",
+      "exit": 2,
+      "code": "INVALID_ARGUMENT",
+      "frameUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "exitWithSourceTty",
+      "exit": 2,
+      "code": "INVALID_ARGUMENT",
+      "frameUnchanged": true,
+      "ok": true
+    },
+    {
+      "name": "openRemoteUri",
+      "exit": 2,
+      "code": "INVALID_ARGUMENT",
+      "frameUnchanged": true,
+      "ok": true
+    }
+  ],
+  "autoPass": true,
+  "bridgeProbe": {
+    "chromePreview": "function"
+  },
+  "initialStatus": {
+    "accepted": true,
+    "lastOutcome": {
+      "ok": true,
+      "reason": "主动退出"
+    },
+    "ok": true,
+    "requestId": "mcp_3b809c2ddc42ea9e",
+    "session": null,
+    "state": "idle"
+  },
+  "targetWindow": {
+    "id": 2185,
+    "pid": 73285,
+    "sourceTty": "/dev/ttys016"
+  },
+  "moveInitialResult": {
+    "moved": true
+  },
+  "frame0": {
+    "h": 1491,
+    "w": 2690,
+    "x": 336,
+    "y": 216
+  },
+  "snapshotId": "snp_0de4b0181f2e956a",
+  "focusBeforeOpen": 2185,
+  "openResult": {
+    "exit": 0,
+    "response": {
+      "accepted": true,
+      "message": "开始创建预览窗口",
+      "ok": true,
+      "requestId": "mcp_8397cd001627d1aa"
+    }
+  },
+  "exitResult": {
+    "exit": 0,
+    "response": {
+      "accepted": true,
+      "message": "正在退出预览并恢复窗口",
+      "ok": true,
+      "requestId": "mcp_883c7617829efd2e"
+    }
+  },
+  "exitSettled": true,
+  "autoRestoreFrameAfterExit": {
+    "h": 1491,
+    "w": 2690,
+    "x": 336,
+    "y": 216
+  },
+  "autoRestoreStatus": {
+    "accepted": true,
+    "lastOutcome": {
+      "ok": true,
+      "reason": "主动退出"
+    },
+    "ok": true,
+    "requestId": "mcp_684399b7910f98fc",
+    "session": null,
+    "state": "idle"
+  },
+  "autoRestoreDeviationFromFrame0": 0,
+  "restoreResult": {
+    "exit": 0,
+    "response": {
+      "alreadyRestored": true,
+      "focusRestored": true,
+      "ok": true,
+      "requestId": "mcp_e1ae1a7afefbc027",
+      "restored": [],
+      "skipped": [
+        2185
+      ],
+      "snapshotId": "snp_0de4b0181f2e956a",
+      "status": "restored"
+    }
+  },
+  "frameAfterRestore": {
+    "h": 1491,
+    "w": 2690,
+    "x": 336,
+    "y": 216
+  },
+  "restoreMaxDiffPt": 0,
+  "restoreWithinTolerance": true,
+  "coreAssertions": {
+    "negativeAllOk": true,
+    "openOk": true,
+    "exitOk": true,
+    "restoreOk": true
+  },
+  "cleanup": {
+    "previewIdleAtEnd": true,
+    "testWindowClosed": true,
+    "configRestored": true,
+    "serviceHealthyAfterRestore": true
+  }
+}

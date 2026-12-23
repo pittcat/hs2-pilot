@@ -113,7 +113,8 @@ func subHelp(group string) string {
   hs2-pilot layout save --window-ids <ID>[,<ID2>] [--snapshot-id <ID>] [--json]
   hs2-pilot layout split --left <ID> --right <ID> [--ratio 0.55] --snapshot-id <ID> [--json]
   hs2-pilot layout restore --snapshot-id <ID> [--dry-run] [--json]
-  hs2-pilot layout preview --action status|open|exit [--uri file:///path] [--json]   # 另需 previewEnabled=true
+  hs2-pilot layout preview --action status|open|exit [--uri file:///path] [--source-tty /dev/ttysNNN] [--json]
+      open 必须提供 --uri 与 --source-tty（发起预览的本地终端 PTY）；exit/status 不接受这两项。另需 previewEnabled=true。
 示例:
   hs2-pilot layout save --window-ids 101,205 --json
   hs2-pilot layout split --left 101 --right 205 --ratio 0.55 --snapshot-id snp_0123456789abcdef --json
@@ -150,7 +151,7 @@ func subHelp(group string) string {
   hs2-pilot notify event --event-id <ID> --project <别名> --window-id <ID> --session <s> --window <w> --pane %1 [--server default] [--client <c>]
   hs2-pilot notify history [--limit 20] [--json]    本地历史（通知权限拒绝时也可查；notify scope）
   hs2-pilot notify test --title <标题> [--json]     测试通知（notify scope + notifyEnabled=true）
-常驻跨重载启用：把 module export 输出的 initLine 加入测试/专用 init.js 并 Reload Config。通知权限未授予时点击验收标 BLOCKED。
+常驻跨重载启用：把 module export 输出的 initLine 加入测试/专用 init.js 并 Reload Config。自动验收通过模块内真实回调（invokeCallbackForTest）走 HTTP 回调并读回窗口焦点，不依赖系统横幅点击；通知权限仅影响系统横幅展示并单独记录。
 `
 	}
 	return mainHelp

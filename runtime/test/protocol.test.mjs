@@ -56,3 +56,26 @@ test('pure split geometry math matches contract', () => {
   assert.deepEqual(r.data.left, { x: 10, y: 30, w: 551, h: 800 });
   assert.deepEqual(r.data.right, { x: 561, y: 30, w: 450, h: 800 });
 });
+
+test('preview open requires local PTY source and maps accepted=false to PREVIEW_REJECTED', () => {
+  const rejected = JSON.parse(run({ protocolVersion: 1, requestId: 'p1', op: 'preview.bridge', args: { action: 'open', uri: 'file:///tmp/x.html' } }, 'b'));
+  assert.equal(rejected.ok, false);
+  assert.equal(rejected.error.code, 'INVALID_ARGUMENT');
+  const traversal = JSON.parse(run({ protocolVersion: 1, requestId: 'p2', op: 'preview.bridge', args: { action: 'open', uri: 'file:///tmp/x.html', source: { tty: '/dev/ttys001/../x' } } }, 'b'));
+  assert.equal(traversal.ok, false);
+  assert.equal(traversal.error.code, 'INVALID_ARGUMENT');
+  let seen = null;
+  globalThis.__chromePreview = (payload) => { seen = payload; return { accepted: false, reason: '当前前台应用不是发起预览的终端' }; };
+  try {
+    const refused = JSON.parse(run({ protocolVersion: 1, requestId: 'p3', op: 'preview.bridge', args: { action: 'open', uri: 'file:///tmp/x.html', source: { tty: '/dev/ttys003' } } }, 'b'));
+    assert.equal(refused.ok, false);
+    assert.equal(refused.error.code, 'PREVIEW_REJECTED');
+    assert.equal(seen.source.tty, '/dev/ttys003');
+    globalThis.__chromePreview = () => ({ accepted: true, state: 'opening' });
+    const ok = JSON.parse(run({ protocolVersion: 1, requestId: 'p4', op: 'preview.bridge', args: { action: 'status' } }, 'b'));
+    assert.equal(ok.ok, true);
+    assert.equal(ok.data.accepted, true);
+  } finally {
+    delete globalThis.__chromePreview;
+  }
+});

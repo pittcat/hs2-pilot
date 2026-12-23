@@ -53,7 +53,7 @@ func toolSpecs() []toolSpec {
 		{"hs2_window_focused", "Return the currently focused window or an explicit focused=false result.", objSchema(nil)},
 		{"hs2_screen_list", "List screens with full/usable frames and coordinate unit.", objSchema(nil)},
 		{"hs2_layout_save", "Save 1 or 2 window frames/focus in a 24h private snapshot; pass snapshotId to append the second window.", objSchema(map[string]any{
-			"windowIds": map[string]any{"type": "array", "items": intSchema, "minItems": 1, "maxItems": 2},
+			"windowIds":  map[string]any{"type": "array", "items": intSchema, "minItems": 1, "maxItems": 2},
 			"snapshotId": map[string]any{"type": "string"},
 		}, "windowIds")},
 		{"hs2_layout_split", "Split two snapshot-matched windows into ratio halves on the left window's usable screen.", objSchema(map[string]any{
@@ -63,8 +63,8 @@ func toolSpecs() []toolSpec {
 		{"hs2_layout_restore", "Restore a saved layout (idempotent). Use dryRun=true to inspect differences first.", objSchema(map[string]any{
 			"snapshotId": map[string]any{"type": "string"}, "dryRun": map[string]any{"type": "boolean"},
 		}, "snapshotId")},
-		{"hs2_layout_preview", "Invoke the allowlisted local Chrome preview bridge (status/open/exit) when previewEnabled=true.", objSchema(map[string]any{
-			"action": map[string]any{"type": "string", "enum": []string{"status", "open", "exit"}}, "uri": map[string]any{"type": "string"},
+		{"hs2_layout_preview", "Invoke the allowlisted local Chrome preview bridge (status/open/exit) when previewEnabled=true. open requires uri and sourceTty of the initiating local PTY.", objSchema(map[string]any{
+			"action": map[string]any{"type": "string", "enum": []string{"status", "open", "exit"}}, "uri": map[string]any{"type": "string"}, "sourceTty": map[string]any{"type": "string"},
 		}, "action")},
 		{"hs2_api_search", "Search the local hammerspoon.d.ts API index offline.", objSchema(map[string]any{
 			"query": map[string]any{"type": "string"}, "limit": intSchema,
@@ -260,9 +260,9 @@ func (a *App) HTTPHandler() http.Handler {
 		p, _ := principalFromContext(r.Context())
 		return a.serverFor(p)
 	}, &mcp.StreamableHTTPOptions{
-		Stateless:                 true,
-		JSONResponse:              true,
-		MaxRequestBodyBytes:       256 * 1024,
+		Stateless:                    true,
+		JSONResponse:                 true,
+		MaxRequestBodyBytes:          256 * 1024,
 		PropagateRequestCancellation: true,
 	})
 	mux.Handle("/mcp", a.securityMiddleware(streamable, true, ""))
