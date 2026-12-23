@@ -44,16 +44,16 @@ type Event struct {
 }
 
 type HistoryItem struct {
-	EventID                 string      `json:"eventId"`
-	ProjectAlias            string      `json:"projectAlias"`
-	WindowID                int         `json:"windowId"`
-	WindowPID               int         `json:"windowPid,omitempty"`
-	Tmux                    *TmuxTarget `json:"tmux,omitempty"`
-	Status                  string      `json:"status"`
-	Reason                  string      `json:"reason,omitempty"`
-	NotificationPermission  bool        `json:"notificationPermission"`
-	CreatedAt               time.Time   `json:"createdAt"`
-	ClickedAt               *time.Time  `json:"clickedAt,omitempty"`
+	EventID                string      `json:"eventId"`
+	ProjectAlias           string      `json:"projectAlias"`
+	WindowID               int         `json:"windowId"`
+	WindowPID              int         `json:"windowPid,omitempty"`
+	Tmux                   *TmuxTarget `json:"tmux,omitempty"`
+	Status                 string      `json:"status"`
+	Reason                 string      `json:"reason,omitempty"`
+	NotificationPermission bool        `json:"notificationPermission"`
+	CreatedAt              time.Time   `json:"createdAt"`
+	ClickedAt              *time.Time  `json:"clickedAt,omitempty"`
 }
 
 type Manager struct {
@@ -137,12 +137,17 @@ func (m *Manager) History(limit int) (map[string]any, error) {
 	return map[string]any{"items": rev, "count": len(rev)}, nil
 }
 
-func min(a, b int) int { if a < b { return a }; return b }
+func min(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
+}
 
 var (
-	eventIDRe = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,128}$`)
-	tokenPartRe = regexp.MustCompile(`^[A-Za-z0-9_.$-]{1,64}$`)
-	paneRe = regexp.MustCompile(`^%[0-9]{1,12}$`)
+	eventIDRe    = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,128}$`)
+	tokenPartRe  = regexp.MustCompile(`^[A-Za-z0-9_.$-]{1,64}$`)
+	paneRe       = regexp.MustCompile(`^%[0-9]{1,12}$`)
 	windowPartRe = regexp.MustCompile(`^(@[0-9]{1,12}|[A-Za-z0-9_.-]{1,64})$`)
 	serverNameRe = regexp.MustCompile(`^[A-Za-z0-9_.-]{1,40}$`)
 )
@@ -309,7 +314,7 @@ func (m *Manager) processEvent(ctx context.Context, ev *Event) (map[string]any, 
 		return nil, protocol.E("WINDOW_NOT_FOUND", "terminal window no longer exists; refusing to notify with a stale jump target", "")
 	}
 	wm, _ := arr[0].(map[string]any)
-	pid, _ := wm["pid"].(float64)
+	pid := numIntAny(wm["pid"])
 
 	title := ev.Title
 	if title == "" {
@@ -317,7 +322,7 @@ func (m *Manager) processEvent(ctx context.Context, ev *Event) (map[string]any, 
 	}
 	items, _ := m.loadHistory()
 	item := HistoryItem{
-		EventID: ev.EventID, ProjectAlias: ev.ProjectAlias, WindowID: ev.WindowID, WindowPID: int(pid),
+		EventID: ev.EventID, ProjectAlias: ev.ProjectAlias, WindowID: ev.WindowID, WindowPID: pid,
 		Tmux: ev.Tmux, CreatedAt: now, Status: "received",
 	}
 	items = append(items, item)
@@ -325,7 +330,7 @@ func (m *Manager) processEvent(ctx context.Context, ev *Event) (map[string]any, 
 
 	res, berr := m.Caller.Call(ctx, "notify.enqueue", map[string]any{
 		"item": map[string]any{"eventId": ev.EventID, "projectAlias": ev.ProjectAlias, "windowId": ev.WindowID, "title": title},
-		"url": m.Cfg.URL(), "token": string(m.clickSecret),
+		"url":  m.Cfg.URL(), "token": string(m.clickSecret),
 	})
 	status := "notified"
 	perm := false
@@ -417,6 +422,88 @@ func (m *Manager) processClick(ctx context.Context, eventID string) (map[string]
 	return res, nil
 }
 
+type tmuxClient struct {
+	Name    string
+	Session string
+	Window  string
+	Pane    string
+	TTY     string
+}
+
+func clientMap(c *tmuxClient) map[string]any {
+	if c == nil {
+		return nil
+	}
+	return map[string]any{"name": c.Name, "sessionId": c.Session, "windowId": c.Window, "paneId": c.Pane, "tty": c.TTY}
+}
+
+func codedData(err error) map[string]any {
+	var ce *protocol.CodedError
+	if errors.As(err, &ce) {
+		return ce.Data
+	}
+	return nil
+}
+
+func (m *Manager) listClients(ctx context.Context, server, sessionID string) ([]tmuxClient, error) {
+	out, err := m.runTmux(ctx, server, "list-clients", "-t", sessionID, "-F", "#{client_name}\t#{session_id}\t#{window_id}\t#{pane_id}\t#{client_tty}")
+	if err != nil {
+		return nil, err
+	}
+	var clients []tmuxClient
+	for _, line := range strings.Split(out, "\n") {
+		line = strings.TrimRight(line, "\r")
+		if strings.TrimSpace(line) == "" {
+			continue
+		}
+		f := strings.Split(line, "\t")
+		if len(f) != 5 || f[0] == "" || f[1] == "" || f[2] == "" || f[3] == "" {
+			return nil, fmt.Errorf("malformed list-clients output")
+		}
+		if f[1] != sessionID {
+			continue
+		}
+		clients = append(clients, tmuxClient{Name: f[0], Session: f[1], Window: f[2], Pane: f[3], TTY: f[4]})
+	}
+	return clients, nil
+}
+
+func numIntAny(v any) int {
+	switch n := v.(type) {
+	case int:
+		return n
+	case int64:
+		return int(n)
+	case float64:
+		return int(n)
+	}
+	return 0
+}
+
+func (m *Manager) verifyTerminal(ctx context.Context, item *HistoryItem, changed map[string]any) error {
+	res, err := m.Caller.Call(ctx, "windows.inspect", map[string]any{"ids": []any{item.WindowID}})
+	if err != nil {
+		return err
+	}
+	arr, _ := res.(map[string]any)["windows"].([]any)
+	if len(arr) == 0 || arr[0] == nil {
+		ce := protocol.E("TERMINAL_WINDOW_GONE", "terminal window no longer exists; no tmux client or focus change was made after this check", "")
+		if changed != nil {
+			ce.Data = map[string]any{"changed": changed}
+		}
+		return ce
+	}
+	wm, _ := arr[0].(map[string]any)
+	if numIntAny(wm["pid"]) != item.WindowPID {
+		ce := protocol.E("WINDOW_IDENTITY_MISMATCH", "terminal window ID reused by a different process", "")
+		if changed != nil {
+			ce.Data = map[string]any{"changed": changed}
+		}
+		return ce
+	}
+	return nil
+}
+
 func (m *Manager) jump(ctx context.Context, item *HistoryItem) (map[string]any, error) {
 	if item.Tmux == nil {
 		return nil, protocol.E("NO_TMUX_TARGET", "event has no tmux target to focus", "")
@@ -425,67 +512,153 @@ func (m *Manager) jump(ctx context.Context, item *HistoryItem) (map[string]any, 
 	if err := m.validateEvent(&Event{EventID: item.EventID, ProjectAlias: item.ProjectAlias, WindowID: item.WindowID, Tmux: t}); err != nil {
 		return nil, err
 	}
-	sessionID, err := m.runTmux(ctx, t.Server, "display-message", "-p", "-t", t.Session, "#{session_id}")
+
+	// Resolve the target from tmux listings instead of asking the expected pane about itself.
+	windowsOut, err := m.runTmux(ctx, t.Server, "list-windows", "-t", t.Session, "-F", "#{session_id}\t#{window_id}\t#{window_name}")
 	if err != nil {
 		return nil, protocol.E("TMUX_SESSION_GONE", "tmux session no longer exists: "+err.Error(), "open the session or choose another target")
 	}
-	out, err := m.runTmux(ctx, t.Server, "display-message", "-p", "-t", t.Pane, "#{session_id}\t#{window_id}\t#{pane_id}\t#{pane_dead}")
+	sessionID := ""
+	resolvedWindowID := ""
+	for _, line := range strings.Split(windowsOut, "\n") {
+		f := strings.Split(strings.TrimSpace(line), "\t")
+		if len(f) != 3 || f[0] == "" {
+			continue
+		}
+		if sessionID == "" {
+			sessionID = f[0]
+		}
+		if f[0] != sessionID {
+			continue
+		}
+		if (strings.HasPrefix(t.Window, "@") && f[1] == t.Window) || (!strings.HasPrefix(t.Window, "@") && f[2] == t.Window) {
+			resolvedWindowID = f[1]
+		}
+	}
+	if sessionID == "" {
+		return nil, protocol.E("TMUX_SESSION_GONE", "tmux session has no windows or no longer exists", "")
+	}
+	if resolvedWindowID == "" {
+		return nil, protocol.E("TMUX_WINDOW_GONE", "target tmux window is no longer in the recorded session", "choose a fresh notification")
+	}
+	panesOut, err := m.runTmux(ctx, t.Server, "list-panes", "-t", resolvedWindowID, "-F", "#{pane_id}\t#{pane_dead}\t#{pane_active}\t#{session_id}\t#{window_id}")
 	if err != nil {
 		return nil, protocol.E("TMUX_PANE_GONE", "target tmux pane is gone: "+err.Error(), "choose an existing pane")
 	}
-	parts := strings.Split(out, "\t")
-	if len(parts) != 4 || parts[3] != "0" || parts[2] != t.Pane || parts[0] != sessionID {
+	targetPaneFound := false
+	windowMapMismatch := false
+	for _, line := range strings.Split(panesOut, "\n") {
+		f := strings.Split(strings.TrimSpace(line), "\t")
+		if len(f) != 5 {
+			continue
+		}
+		if f[0] != t.Pane {
+			continue
+		}
+		if f[1] != "0" {
+			return nil, protocol.E("TMUX_PANE_GONE", "target tmux pane is dead", "choose an existing pane")
+		}
+		if f[3] != sessionID || f[4] != resolvedWindowID {
+			windowMapMismatch = true
+		}
+		targetPaneFound = true
+	}
+	if windowMapMismatch {
 		return nil, protocol.E("TMUX_MAPPING_CHANGED", "pane/session mapping does not match the recorded target", "choose a fresh notification")
 	}
-	winOut, err := m.runTmux(ctx, t.Server, "display-message", "-p", "-t", t.Pane, "#{window_id}")
-	if err != nil || winOut != parts[1] {
-		return nil, protocol.E("TMUX_MAPPING_CHANGED", "window ID mismatch for target pane", "")
+	if !targetPaneFound {
+		return nil, protocol.E("TMUX_PANE_GONE", "target tmux pane is not in the recorded window", "choose an existing pane")
 	}
 
-	clientsOut, _ := m.runTmux(ctx, t.Server, "list-clients", "-t", sessionID, "-F", "#{client_name}\t#{session_id}")
-	var clients []string
-	for _, line := range strings.Split(clientsOut, "\n") {
-		f := strings.Split(strings.TrimSpace(line), "\t")
-		if len(f) == 2 && f[1] == sessionID && f[0] != "" {
-			clients = append(clients, f[0])
-		}
+	clients, err := m.listClients(ctx, t.Server, sessionID)
+	if err != nil {
+		return nil, protocol.E("TMUX_CLIENT_QUERY_FAILED", "failed to list tmux clients: "+err.Error(), "repair the tmux server or choose another target")
 	}
-	chosenClient := ""
+	var chosen *tmuxClient
 	if t.Client != "" {
-		for _, c := range clients {
-			if c == t.Client {
-				chosenClient = c
+		for i := range clients {
+			if clients[i].Name == t.Client {
+				chosen = &clients[i]
+				break
 			}
 		}
-		if chosenClient == "" {
+		if chosen == nil {
 			return nil, protocol.E("TMUX_CLIENT_GONE", "recorded tmux client is not attached to this session", "reopen the terminal client or specify a current one")
 		}
 	} else if len(clients) > 1 {
-		return nil, &protocol.CodedError{Code: "AMBIGUOUS_TMUX_CLIENT", Message: "multiple tmux clients attached to target session; refusing to guess", Data: map[string]any{"candidates": clients}}
-	} else if len(clients) == 1 {
-		chosenClient = clients[0]
-	}
-
-	if chosenClient != "" {
-		if _, err := m.runTmux(ctx, t.Server, "switch-client", "-c", chosenClient, "-t", sessionID+":"+parts[1]+"."+t.Pane); err != nil {
-			return nil, protocol.E("TMUX_SWITCH_FAILED", err.Error(), "")
+		names := make([]string, 0, len(clients))
+		for _, c := range clients {
+			names = append(names, c.Name)
 		}
-	}
-	if _, err := m.runTmux(ctx, t.Server, "select-pane", "-t", t.Pane); err != nil {
-		return nil, protocol.E("TMUX_PANE_GONE", err.Error(), "")
+		return nil, &protocol.CodedError{Code: "AMBIGUOUS_TMUX_CLIENT", Message: "multiple tmux clients attached to target session; refusing to guess", Data: map[string]any{"candidates": names}}
+	} else if len(clients) == 1 {
+		chosen = &clients[0]
 	}
 
-	ins, err := m.Caller.Call(ctx, "windows.inspect", map[string]any{"ids": []any{item.WindowID}})
-	if err != nil {
+	// All read checks complete: only now may tmux or window focus change.
+	if err := m.verifyTerminal(ctx, item, nil); err != nil {
 		return nil, err
 	}
-	arr, _ := ins.(map[string]any)["windows"].([]any)
-	if len(arr) == 0 || arr[0] == nil {
-		return nil, protocol.E("TERMINAL_WINDOW_GONE", "terminal window no longer exists; no other window was focused", "")
+	var before *tmuxClient
+	if chosen != nil {
+		c := *chosen
+		before = &c
 	}
-	wm, _ := arr[0].(map[string]any)
-	if int(wm["pid"].(float64)) != item.WindowPID {
-		return nil, protocol.E("WINDOW_IDENTITY_MISMATCH", "terminal window ID reused by a different process", "")
+	changed := map[string]any{
+		"client":       "",
+		"switched":     false,
+		"selectedPane": false,
+	}
+	if chosen != nil {
+		changed["client"] = chosen.Name
+		if _, err := m.runTmux(ctx, t.Server, "switch-client", "-c", chosen.Name, "-t", sessionID+":"+resolvedWindowID); err != nil {
+			return nil, &protocol.CodedError{Code: "TMUX_SWITCH_FAILED", Message: "switch-client failed before selecting pane: " + err.Error(), Recovery: "read current client and pane state before retrying", Data: map[string]any{"changed": changed}}
+		}
+		changed["switched"] = true
+	}
+	if _, err := m.runTmux(ctx, t.Server, "select-pane", "-t", t.Pane); err != nil {
+		return nil, &protocol.CodedError{Code: "TMUX_SELECT_PANE_FAILED", Message: "select-pane failed after switch-client; tmux state may have partially changed: " + err.Error(), Recovery: "read tmux client and pane state before retrying", Data: map[string]any{"changed": changed}}
+	}
+	changed["selectedPane"] = true
+
+	// Independent readback from the actual client list and window panes.
+	afterClients, err := m.listClients(ctx, t.Server, sessionID)
+	if err != nil {
+		return nil, &protocol.CodedError{Code: "TMUX_VERIFY_FAILED", Message: "could not read back tmux clients after writes: " + err.Error(), Recovery: "inspect tmux client and pane state; do not blindly retry", Data: map[string]any{"changed": changed}}
+	}
+	var afterClient *tmuxClient
+	if chosen != nil {
+		for i := range afterClients {
+			if afterClients[i].Name == chosen.Name {
+				c := afterClients[i]
+				afterClient = &c
+				break
+			}
+		}
+		if afterClient == nil {
+			return nil, &protocol.CodedError{Code: "TMUX_STATE_MISMATCH", Message: "client disappeared after switch-client", Recovery: "inspect tmux client state; do not blindly retry", Data: map[string]any{"changed": changed, "expected": map[string]any{"sessionId": sessionID, "windowId": resolvedWindowID, "paneId": t.Pane}}}
+		}
+		if afterClient.Session != sessionID || afterClient.Window != resolvedWindowID || afterClient.Pane != t.Pane {
+			return nil, &protocol.CodedError{Code: "TMUX_STATE_MISMATCH", Message: "client active session/window/pane does not match the requested target after writes", Recovery: "inspect tmux client state; do not blindly retry", Data: map[string]any{"changed": changed, "expected": map[string]any{"sessionId": sessionID, "windowId": resolvedWindowID, "paneId": t.Pane}, "observed": clientMap(afterClient)}}
+		}
+	}
+	panesAfter, err := m.runTmux(ctx, t.Server, "list-panes", "-t", resolvedWindowID, "-F", "#{pane_id}\t#{pane_dead}\t#{pane_active}")
+	if err != nil {
+		return nil, &protocol.CodedError{Code: "TMUX_VERIFY_FAILED", Message: "could not read back tmux panes after writes: " + err.Error(), Recovery: "inspect tmux pane state; do not blindly retry", Data: map[string]any{"changed": changed}}
+	}
+	paneActive := false
+	for _, line := range strings.Split(panesAfter, "\n") {
+		f := strings.Split(strings.TrimSpace(line), "\t")
+		if len(f) == 3 && f[0] == t.Pane && f[2] == "1" && f[1] == "0" {
+			paneActive = true
+		}
+	}
+	if !paneActive {
+		return nil, &protocol.CodedError{Code: "TMUX_STATE_MISMATCH", Message: "target pane is not active after select-pane", Recovery: "inspect tmux pane state; do not blindly retry", Data: map[string]any{"changed": changed, "expected": map[string]any{"sessionId": sessionID, "windowId": resolvedWindowID, "paneId": t.Pane}, "observed": strings.Split(strings.TrimSpace(panesAfter), "\n")}}
+	}
+
+	if err := m.verifyTerminal(ctx, item, changed); err != nil {
+		return nil, err
 	}
 	if _, err := m.Caller.Call(ctx, "window.focus", map[string]any{"id": item.WindowID, "pid": item.WindowPID}); err != nil {
 		return nil, err
@@ -497,7 +670,7 @@ func (m *Manager) jump(ctx context.Context, item *HistoryItem) (map[string]any, 
 		if ferr == nil {
 			fw, _ := fres.(map[string]any)["window"].(map[string]any)
 			if fw != nil {
-				gotID = int(fw["id"].(float64))
+				gotID = numIntAny(fw["id"])
 			}
 		}
 		if gotID == item.WindowID || time.Now().After(focusDeadline) {
@@ -506,9 +679,26 @@ func (m *Manager) jump(ctx context.Context, item *HistoryItem) (map[string]any, 
 		time.Sleep(150 * time.Millisecond)
 	}
 	if gotID != item.WindowID {
-		return nil, protocol.E("FOCUS_NOT_CONFIRMED", fmt.Sprintf("focused window is %d, expected %d; refusing to claim success", gotID, item.WindowID), "")
+		return nil, &protocol.CodedError{Code: "FOCUS_NOT_CONFIRMED", Message: fmt.Sprintf("focused window is %d, expected %d; refusing to claim success", gotID, item.WindowID), Recovery: "inspect focused window and tmux client state", Data: map[string]any{"changed": changed, "focusedId": gotID, "expectedWindowId": item.WindowID}}
 	}
-	return map[string]any{"jumped": true, "eventId": item.EventID, "windowId": item.WindowID, "client": chosenClient}, nil
+
+	out := map[string]any{
+		"jumped":                  true,
+		"eventId":                 item.EventID,
+		"windowId":                item.WindowID,
+		"windowPid":               item.WindowPID,
+		"expected":                map[string]any{"sessionId": sessionID, "windowId": resolvedWindowID, "paneId": t.Pane},
+		"tmuxChanged":             chosen != nil,
+		"zeroClientCompatibility": chosen == nil,
+		"changed":                 changed,
+		"focusedId":               gotID,
+	}
+	if chosen != nil {
+		out["client"] = chosen.Name
+		out["clientBefore"] = clientMap(before)
+		out["clientState"] = clientMap(afterClient)
+	}
+	return out, nil
 }
 
 func (m *Manager) TestNotify(ctx context.Context, title, body, eventID string) (map[string]any, error) {
@@ -521,7 +711,7 @@ func (m *Manager) TestNotify(ctx context.Context, title, body, eventID string) (
 	}
 	res, err := m.Caller.Call(ctx, "notify.enqueue", map[string]any{
 		"item": map[string]any{"eventId": eventID, "title": title},
-		"url": m.Cfg.URL(), "token": string(m.clickSecret),
+		"url":  m.Cfg.URL(), "token": string(m.clickSecret),
 	})
 	if err != nil {
 		return nil, err
