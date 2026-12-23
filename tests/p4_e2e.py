@@ -110,6 +110,49 @@ try:
         'homePathLeakedInDiag': '/Users/pittcat' in json.dumps(diag.get('items', [])),
     }
 
+    # U3: semantic business events distinguish physical vs direct trigger with one event per action; inventory counts active hotkeys.
+    _, inv1 = cli(['dev', 'inventory'], token=os.path.join(CRED, 'dev.token'))
+    _, ev0 = cli(['dev', 'events', '--type', 'hotkey', '--limit', '100'], token=os.path.join(CRED, 'dev.token'))
+    c_phys = ev0.get('nextCursor')
+    subprocess.run(['hs2', '--no-prompt'], input="hs.eventtap.keyStroke(['ctrl','alt','shift'], 'p'); JSON.stringify({sent:true})\n", text=True, capture_output=True, timeout=5)
+    phys_items = []
+    phys_next = c_phys
+    for _ in range(10):
+        time.sleep(0.3)
+        _, ep = cli(['dev', 'events', '--after', phys_next, '--type', 'hotkey'], token=os.path.join(CRED, 'dev.token'))
+        phys_items.extend(ep.get('items', []))
+        phys_next = ep.get('nextCursor') or phys_next
+        if phys_items:
+            break
+    time.sleep(0.5)
+    _, ep_late = cli(['dev', 'events', '--after', phys_next, '--type', 'hotkey'], token=os.path.join(CRED, 'dev.token'))
+    phys_late = ep_late.get('items', [])
+    _, ev1 = cli(['dev', 'events', '--after', phys_next, '--type', 'hotkey'], token=os.path.join(CRED, 'dev.token'))
+    dir_cur = ev1.get('nextCursor') or phys_next
+    # Also advance past phys_late if any
+    if phys_late and ev1.get('nextCursor'):
+        dir_cur = ev1['nextCursor']
+    subprocess.run(['hs2', '--no-prompt'], input='(globalThis.__hs2PilotTestTrigger ? globalThis.__hs2PilotTestTrigger() : 0); JSON.stringify({ok:true})\n', text=True, capture_output=True, timeout=5)
+    dir_items = []
+    dir_next = dir_cur
+    for _ in range(10):
+        time.sleep(0.3)
+        _, ed = cli(['dev', 'events', '--after', dir_next, '--type', 'hotkey'], token=os.path.join(CRED, 'dev.token'))
+        dir_items.extend(ed.get('items', []))
+        dir_next = ed.get('nextCursor') or dir_next
+        if dir_items:
+            break
+    _, inv2 = cli(['dev', 'inventory'], token=os.path.join(CRED, 'dev.token'))
+    tc1 = (inv1.get('resources') or [{}])[0].get('triggerCount', 0)
+    tc2 = (inv2.get('resources') or [{}])[0].get('triggerCount', 0)
+    results['U3InventoryAndEvents'] = {
+        'hotkeyCountAfter10Reloads': (inv1.get('counts') or {}).get('hotkey'),
+        'coverage': inv1.get('coverage'),
+        'physicalCount': len(phys_items) + len(phys_late), 'physicalSources': [e.get('source') for e in phys_items],
+        'directCount': len(dir_items), 'directSources': [e.get('source') for e in dir_items],
+        'triggerDelta': tc2 - tc1,
+    }
+
     # TS compile error via relative entry + path traversal rejection.
     bad_ts = os.path.join(test_dir, 'project', 'src', 'broken.ts')
     with open(bad_ts, 'w') as f:
@@ -249,6 +292,12 @@ def _p4_ok():
         and r.get('uniqueRuntimeIdsOver10Reloads') == 10
         and (r.get('T14_hotkeyAfter10Reloads') or {}).get('eventCount') == 1
         and (r.get('T14_hotkeyAfter10Reloads') or {}).get('repeatQueryCount') == 1
+        and (r.get('U3InventoryAndEvents') or {}).get('hotkeyCountAfter10Reloads') == 1
+        and (r.get('U3InventoryAndEvents') or {}).get('physicalCount') == 1
+        and (r.get('U3InventoryAndEvents') or {}).get('physicalSources') == ['physical']
+        and (r.get('U3InventoryAndEvents') or {}).get('directCount') == 1
+        and (r.get('U3InventoryAndEvents') or {}).get('directSources') == ['direct']
+        and (r.get('U3InventoryAndEvents') or {}).get('triggerDelta') == 2
         and (r.get('TSCompileFailure') or {}).get('stillGood') is True and (r.get('TSCompileFailure') or {}).get('code') == 'CONFIG_BUILD_FAILED'
         and (r.get('TSCompileFailure') or {}).get('diagCount', 0) >= 1
         and (r.get('TSCompileFailure') or {}).get('travCode') == 'INVALID_ARGUMENT' and (r.get('TSCompileFailure') or {}).get('travExit') == 2

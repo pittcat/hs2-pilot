@@ -39,6 +39,8 @@ type DevController interface {
 	Diagnostics(ctx context.Context, opts devcfg.DiagnosticsOpts) (map[string]any, error)
 	Diagnose(ctx context.Context, opts devcfg.DiagnoseOpts) (map[string]any, error)
 	DebugExport(ctx context.Context, opts devcfg.DebugExportOpts) (map[string]any, error)
+	Inventory(ctx context.Context) (map[string]any, error)
+	Events(ctx context.Context, opts devcfg.EventOpts) (map[string]any, error)
 }
 
 type App struct {
@@ -369,6 +371,34 @@ func (a *App) runToolInner(ctx context.Context, p policy.Principal, name string,
 			return nil, err
 		}
 		return a.Dev.DebugExport(ctx, devcfg.DebugExportOpts{TraceID: in.TraceID, RunID: in.RunID})
+	case "hs2_runtime_inventory":
+		if !a.Config.DevEnabled || a.Dev == nil {
+			return nil, protocol.E("DEV_DISABLED", "runtime inventory requires devEnabled=true and configured dev test directory", "run hs2-pilot config set --dev-enabled=true and restart service")
+		}
+		var in struct{}
+		if err := decodeArgs(raw, &in); err != nil {
+			return nil, err
+		}
+		return a.Dev.Inventory(ctx)
+	case "hs2_event_tail":
+		if !a.Config.DevEnabled || a.Dev == nil {
+			return nil, protocol.E("DEV_DISABLED", "event tail requires devEnabled=true and configured dev test directory", "run hs2-pilot config set --dev-enabled=true and restart service")
+		}
+		var in struct {
+			After string   `json:"after"`
+			Limit int      `json:"limit"`
+			Types []string `json:"types"`
+		}
+		if err := decodeArgs(raw, &in); err != nil {
+			return nil, err
+		}
+		if in.Limit == 0 {
+			in.Limit = 20
+		}
+		if in.Limit < 1 || in.Limit > 100 {
+			return nil, protocol.E("INVALID_ARGUMENT", "limit must be in [1,100]", "")
+		}
+		return a.Dev.Events(ctx, devcfg.EventOpts{After: in.After, Limit: in.Limit, Types: in.Types})
 	case "hs2_notify_history":
 		if a.Notify == nil {
 			return map[string]any{"items": []any{}, "count": 0}, nil

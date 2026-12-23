@@ -94,6 +94,11 @@ func toolSpecs() []toolSpec {
 		{"hs2_dev_debug_export", "Export a redacted, hash-manifested diagnostic evidence bundle to fixed private diagnostics/<runId>/ (max 1 MiB, 20 bundles / 7 days retention). Accepts traceId or runId, never a directory path.", objSchema(map[string]any{
 			"traceId": map[string]any{"type": "string"}, "runId": map[string]any{"type": "string"},
 		})},
+		{"hs2_runtime_inventory", "List SDK-registered controlled hotkey, watcher and timer resources with trigger counts. Coverage is instrumented SDK-registered resources only (not arbitrary unregistered HS2 objects).", objSchema(nil)},
+		{"hs2_event_tail", "Read incremental cursor-paginated semantic business events (type, name, data, source direct/physical). Uses runtimeId:seq cursors with reset:true on reload and dropped on ring overflow.", objSchema(map[string]any{
+			"after": map[string]any{"type": "string"}, "limit": intSchema,
+			"types": map[string]any{"type": "array", "items": map[string]any{"type": "string"}},
+		})},
 		{"hs2_notify_history", "Query local Agent notification history (works without notification permission).", objSchema(map[string]any{
 			"limit": intSchema,
 		})},
@@ -105,7 +110,7 @@ func toolSpecs() []toolSpec {
 
 func isReadOnlyTool(name string) bool {
 	switch name {
-	case "hs2_health", "hs2_window_list", "hs2_window_focused", "hs2_screen_list", "hs2_api_search", "hs2_api_inspect", "hs2_config_status", "hs2_diagnostics_tail", "hs2_dev_diagnose", "hs2_notify_history":
+	case "hs2_health", "hs2_window_list", "hs2_window_focused", "hs2_screen_list", "hs2_api_search", "hs2_api_inspect", "hs2_config_status", "hs2_diagnostics_tail", "hs2_dev_diagnose", "hs2_runtime_inventory", "hs2_event_tail", "hs2_notify_history":
 		return true
 	}
 	return false

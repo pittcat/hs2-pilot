@@ -35,6 +35,12 @@ func (f *fakeDevBuild) Diagnose(ctx context.Context, opts devcfg.DiagnoseOpts) (
 func (f *fakeDevBuild) DebugExport(ctx context.Context, opts devcfg.DebugExportOpts) (map[string]any, error) {
 	return map[string]any{"exported": true}, nil
 }
+func (f *fakeDevBuild) Inventory(ctx context.Context) (map[string]any, error) {
+	return map[string]any{"available": true, "coverage": "instrumented resources only"}, nil
+}
+func (f *fakeDevBuild) Events(ctx context.Context, opts devcfg.EventOpts) (map[string]any, error) {
+	return map[string]any{"available": true, "items": []any{}}, nil
+}
 
 func TestDevBuildToolScopeFlagAndStrictArgs(t *testing.T) {
 	b := bridge.New("/bin/true", "var __hs2Pilot={};", "test-bundle")
@@ -75,5 +81,40 @@ func TestDevBuildToolScopeFlagAndStrictArgs(t *testing.T) {
 	_, err = app.RunTool(context.Background(), devP, "hs2_dev_build", json.RawMessage(`{}`))
 	if ce, ok := err.(*protocol.CodedError); !ok || ce.Code != "DEV_DISABLED" {
 		t.Fatalf("expected DEV_DISABLED, got %v", err)
+	}
+}
+
+func TestDevToolsScopeAndFlagGates(t *testing.T) {
+	b := bridge.New("/bin/true", "var __hs2Pilot={};", "test-bundle")
+	dev := &fakeDevBuild{}
+	app := NewApp(t.TempDir(), config.Config{DevEnabled: true}, b)
+	app.Dev = dev
+	defer app.Close()
+
+	devP := policy.Principal{Name: "d", Scopes: []string{"dev"}}
+	inspectP := policy.Principal{Name: "i", Scopes: []string{"inspect"}}
+
+	for _, tool := range []string{"hs2_dev_build", "hs2_diagnostics_tail", "hs2_dev_diagnose", "hs2_dev_debug_export", "hs2_runtime_inventory", "hs2_event_tail"} {
+		_, err := app.RunTool(context.Background(), inspectP, tool, json.RawMessage(`{}`))
+		if ce, ok := err.(*protocol.CodedError); !ok || ce.Code != "FORBIDDEN" {
+			t.Fatalf("%s: expected FORBIDDEN for inspect principal, got %v", tool, err)
+		}
+		app.Config.DevEnabled = false
+		_, err = app.RunTool(context.Background(), devP, tool, json.RawMessage(`{}`))
+		if ce, ok := err.(*protocol.CodedError); !ok || ce.Code != "DEV_DISABLED" {
+			t.Fatalf("%s: expected DEV_DISABLED, got %v", tool, err)
+		}
+		app.Config.DevEnabled = true
+	}
+
+	// Strict arg / read-only checks.
+	if _, err := app.RunTool(context.Background(), devP, "hs2_runtime_inventory", json.RawMessage(`{"limit":5}`)); err == nil {
+		t.Fatal("inventory must reject fields")
+	}
+	if !isReadOnlyTool("hs2_runtime_inventory") || !isReadOnlyTool("hs2_event_tail") || !isReadOnlyTool("hs2_dev_diagnose") {
+		t.Fatal("inventory/events/diagnose must be annotated read-only")
+	}
+	if isReadOnlyTool("hs2_dev_debug_export") || isReadOnlyTool("hs2_dev_build") {
+		t.Fatal("debug_export and build write files and must not be annotated read-only")
 	}
 }

@@ -134,7 +134,7 @@ hs.ipc.start()
   function pushBiz(type, name, data, source, extra) {
     var seq = nextBizSeq++
     var ev = {
-      seq: seq, cursor: runtimeId + ':e' + seq, ts: Date.now(), runtimeId: runtimeId,
+      seq: seq, cursor: runtimeId + ':' + seq, ts: Date.now(), runtimeId: runtimeId,
       buildId: state.buildId, type: cleanStr(type || 'business', 40), name: cleanStr(name || '', 120),
       data: data === undefined ? null : jsonClamped(data, 2048), source: cleanStr(source || 'script', 40)
     }
@@ -236,10 +236,74 @@ hs.ipc.start()
     return true
   }
 
+  var resourceHandles = []
+  function findResource(id) {
+    for (var i = 0; i < resources.length; i++) if (resources[i].id === id) return resources[i]
+    return null
+  }
+  function sdkRegister(kind, id, description, handle) {
+    if (kind !== 'hotkey' && kind !== 'watcher' && kind !== 'timer') {
+      throw new Error('unsupported SDK resource kind: ' + String(kind))
+    }
+    if (typeof id !== 'string' || id.length === 0 || id.length > 80) {
+      throw new Error('SDK resource id must be a string of 1..80 characters')
+    }
+    var existing = findResource(id)
+    if (existing) {
+      pushEvent('warn', 'sdk', 'duplicate SDK resource id rejected: ' + id, { resourceId: id, kind: kind }, null)
+      throw new Error('duplicate SDK resource id: ' + id)
+    }
+    if (resources.length >= 100) {
+      throw new Error('SDK resource registry capacity (100) exceeded')
+    }
+    var entry = {
+      id: id, kind: kind, description: cleanStr(description || '', 120), registeredAt: Date.now(),
+      triggerCount: 0, lastTriggeredAt: null, active: true
+    }
+    resources.push(entry)
+    resourceHandles.push({ id: id, handle: handle })
+    return handle
+  }
+  function sdkMarkTriggered(id, data) {
+    var entry = findResource(id)
+    if (!entry || !entry.active) {
+      pushEvent('warn', 'sdk', 'markTriggered on unknown or inactive resource: ' + id, { resourceId: id }, null)
+      return false
+    }
+    entry.triggerCount = (entry.triggerCount || 0) + 1
+    entry.lastTriggeredAt = Date.now()
+    var src = (data && typeof data.source === 'string') ? data.source : 'script'
+    pushBiz(entry.kind, entry.id, data === undefined ? {} : data, src, { resourceId: entry.id })
+    return true
+  }
+  function sdkStop() {
+    for (var i = 0; i < resourceHandles.length; i++) {
+      var rec = resourceHandles[i]
+      var entry = findResource(rec.id)
+      if (!entry || !entry.active) continue
+      var h = rec.handle
+      try {
+        if (h && typeof h.destroy === 'function') h.destroy()
+        else if (h && typeof h.stop === 'function') h.stop()
+        else if (h && typeof h.disable === 'function') h.disable()
+        else if (h && typeof h.close === 'function') h.close()
+        entry.active = false
+      } catch (e) {
+        pushEvent('error', 'sdk', 'failed to stop SDK resource ' + rec.id + ': ' + (e && e.message || e), { resourceId: rec.id }, stackList(e))
+      }
+    }
+    resourceHandles = []
+    var activeCount = 0
+    for (var j = 0; j < resources.length; j++) if (resources[j].active) activeCount++
+    state.listeners = activeCount
+    return true
+  }
+
   globalThis.__hs2PilotDev = state
   globalThis.__hs2PilotDevAPI = {
     log: pushEvent, emit: pushBiz, traceStart: traceStart, traceStep: traceStep, traceEnd: traceEnd,
-    wrapCallback: wrapCallback, enableConsoleCapture: enableConsoleCapture, jsonClamped: jsonClamped
+    wrapCallback: wrapCallback, enableConsoleCapture: enableConsoleCapture, jsonClamped: jsonClamped,
+    registerResource: sdkRegister, markTriggered: sdkMarkTriggered, stopResources: sdkStop
   }
   globalThis.__hs2PilotDevEvent = function (stage, message, data) { pushEvent(levelForStage(stage), stage, message, data, null) }
   globalThis.__hs2PilotDevReady = function (buildId, listeners) {
@@ -262,6 +326,7 @@ hs.ipc.start()
           else pushEvent('error', 'runtime_init', 'bundle start() promise resolved without buildId', null, null)
         }, function (e) {
           state.stage = 'runtime_error'; state.ready = false; state.ts = Date.now()
+          try { sdkStop() } catch (_) {}
           pushEvent('error', 'runtime_init', (e && e.message) ? e.message : String(e), { async: true }, stackList(e))
         })
       } else if (r && r.buildId) {
@@ -270,11 +335,13 @@ hs.ipc.start()
         pushEvent('error', 'runtime_init', 'bundle start() did not return buildId', null, null)
       }
     } else {
+      try { sdkStop() } catch (_) {}
       pushEvent('error', 'runtime_init', 'bundle did not export start()', null, null)
       state.stage = 'runtime_error'
     }
   } catch (e) {
     state.stage = 'runtime_error'; state.ready = false; state.ts = Date.now()
+    try { sdkStop() } catch (_) {}
     pushEvent('error', 'runtime_init', (e && e.message) ? e.message : String(e), { errorName: e && e.name || 'Error' }, stackList(e))
   }
 })()

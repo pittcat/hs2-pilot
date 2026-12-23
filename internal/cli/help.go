@@ -160,6 +160,12 @@ func subHelp(group string) string {
       hs2_dev_debug_export（dev scope + devEnabled=true；写诊断包）。写入私有状态目录固定 diagnostics/<runId>/（不可传目录路径），
       含 manifest.json（含 SHA-256 与 complete/missing 声明）、diagnostics.json、events.jsonl、inventory.json、test-result.json、state-readback.json、reproduction.json。
       默认不含令牌、哈希、窗口标题、环境变量或源码快照；单包上限 1 MiB，保留最近 20 包或 7 天；截断或缺项时 complete:false。
+  hs2-pilot dev inventory [--json]   # hs2_runtime_inventory（dev scope + devEnabled=true，只读）
+      输出 {available, runtimeId, buildId, ready, resources:[{id,kind,description,registeredAt,triggerCount,lastTriggeredAt,active}], counts:{hotkey,watcher,timer}, coverage:"instrumented resources only"}。
+      coverage 明确只覆盖测试项目 SDK（register/markTriggered/emit/stop）显式登记的资源，不宣称自动发现业务脚本直接创建的所有 HS2 对象；counts 统计 active=true 的资源。重复 id 登记会明确报错而非静默叠加。
+  hs2-pilot dev events [--after <cursor>] [--limit 20] [--type hotkey] [--json]   # hs2_event_tail（dev scope + devEnabled=true，只读）
+      读取增量语义业务事件：每项含 cursor、ts、runtimeId、buildId、type、name、data、source（physical=物理热键回调，direct=测试直接触发，script=脚本主动 emit）。
+      --type 可重复或逗号分隔；limit 1–100。游标语义同 dev diagnostics：同 runtime 续读不重复、跨重载 reset:true、biz 环形缓冲溢出看 dropped（及 droppedSinceAfter）。
 `
 	case "notify":
 		return `hs2-pilot notify — P5 本地 Agent 通知与常驻回调模块

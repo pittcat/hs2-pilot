@@ -17,10 +17,13 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const entry = path.resolve(opt('--entry', path.join(root, 'examples/test-config/src/bundle.ts')));
 const out = path.resolve(opt('--out', path.join(root, 'build/dev/dist/bundle.js')));
 const buildId = opt('--build-id', 'b' + Date.now().toString(36));
-const projectDir = path.resolve(opt('--project-dir', path.dirname(path.dirname(entry))));
+const rawProjectDir = path.resolve(opt('--project-dir', path.dirname(path.dirname(entry))));
+let projectDir = rawProjectDir;
+try { projectDir = fs.realpathSync(rawProjectDir); } catch (_) {}
 
 function relName(f) {
-  const abs = path.resolve(f);
+  let abs = path.resolve(f);
+  try { abs = fs.realpathSync(abs); } catch (_) {}
   const rel = path.relative(projectDir, abs);
   if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) return rel.split(path.sep).join('/');
   return path.basename(abs);

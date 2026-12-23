@@ -1,0 +1,62 @@
+{"cmd": ["dev", "setup", "--test-dir", "/var/folders/7y/2grn5mbd2db8q044ms_1kt_80000gn/T/hs2p-devtest-6_6fst27"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["config", "set", "--dev-enabled=true"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165013-56982eb1"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165015-cc551faa"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165015-608f269c"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165016-cde1e6f6"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165017-2b0376c4"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165018-1f9087d4"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165019-3f0afa9f"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165020-7e92c4de"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165021-4d97c2c1"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165021-169cd8b0"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "diagnostics", "--limit", "50"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "diagnostics", "--limit", "50", "--stage", "event", "--after", "rt-my0dce2a-2z0hzt:1"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "diagnostics", "--limit", "50", "--stage", "event", "--after", "rt-my0dce2a-2z0hzt:2"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "diagnostics", "--limit", "50", "--stage", "event", "--after", "rt-my0dce2a-2z0hzt:3"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "diagnostics", "--limit", "50", "--stage", "event", "--after", "rt-my0dce2a-2z0hzt:3"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "diagnostics", "--after", "rt-my0dce2a-2z0hzt:1", "--limit", "50", "--stage", "event"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "inventory"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "events", "--type", "hotkey", "--limit", "100"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "events", "--after", "rt-my0dce2a-2z0hzt:3", "--type", "hotkey"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "events", "--after", "rt-my0dce2a-2z0hzt:4", "--type", "hotkey"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "events", "--after", "rt-my0dce2a-2z0hzt:4", "--type", "hotkey"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "events", "--after", "rt-my0dce2a-2z0hzt:4", "--type", "hotkey"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "inventory"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--entry", "src/broken.ts"], "exit": 1, "code": "CONFIG_BUILD_FAILED", "ok": false}
+{"cmd": ["dev", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--entry", "../outside.ts"], "exit": 2, "code": "INVALID_ARGUMENT", "ok": false}
+{"cmd": ["dev", "reload", "--expected-build-id", "bad-syntax-js"], "exit": 1, "code": "SYNTAX_CHECK_FAILED", "ok": false}
+{"cmd": ["dev", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--entry", "src/fail_init.ts"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165026-0eb722f7"], "exit": 1, "code": "RUNTIME_INIT_FAILED", "ok": false}
+{"cmd": ["dev", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "expected-build-id-X"], "exit": 1, "code": "BUILD_ID_MISMATCH", "ok": false}
+{"cmd": ["dev", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--entry", "src/fail_cb.ts"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165029-87f8804e"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "diagnostics", "--level", "error", "--stage", "callback"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "diagnose", "--build-id", "b-20261223T165029-87f8804e", "--include-state"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "debug", "export"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165031-6604ac7e"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "build", "--entry", "src/fail_ipc.ts"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["dev", "reload", "--expected-build-id", "b-20261223T165032-c0e308df"], "exit": 1, "code": "IPC_UNREACHABLE", "ok": false}
+{"cmd": ["dev", "status"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["window", "list"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "save", "--window-ids", "2321,2322"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "split", "--left", "2321", "--right", "2322", "--ratio", "0.55", "--snapshot-id", "snp_c67ee6badb2e57f8"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["layout", "restore", "--snapshot-id", "snp_c67ee6badb2e57f8"], "exit": 0, "code": null, "ok": true}
+{"cmd": ["config", "set", "--dev-enabled=false"], "exit": 0, "code": null, "ok": true}

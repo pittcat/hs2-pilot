@@ -38,17 +38,20 @@ func inventoryFromStatus(st *statusPayload) map[string]any {
 	counts := map[string]int{}
 	for _, r := range st.Resources {
 		kind := asString(r["kind"])
-		counts[kind]++
+		isActive, _ := r["active"].(bool)
+		if isActive {
+			counts[kind]++
+		}
 		res = append(res, map[string]any{
 			"id": r["id"], "kind": kind, "description": redact(asString(r["description"])),
 			"registeredAt": r["registeredAt"], "triggerCount": toInt(r["triggerCount"], 0),
-			"lastTriggeredAt": r["lastTriggeredAt"], "active": r["active"],
+			"lastTriggeredAt": r["lastTriggeredAt"], "active": isActive,
 		})
 	}
 	outCounts := map[string]int{"hotkey": counts["hotkey"], "watcher": counts["watcher"], "timer": counts["timer"]}
 	return map[string]any{
 		"available": true, "runtimeId": st.RuntimeID, "buildId": buildIDOf(st), "ready": st.Ready,
-		"resources": res, "counts": outCounts, "coverage": "instrumented resources only (SDK-registered hotkey/watcher/timer)",
+		"resources": res, "counts": outCounts, "coverage": "instrumented resources only",
 	}
 }
 

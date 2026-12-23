@@ -395,6 +395,25 @@ func (c *cliCtx) cmdDev(args []string) int {
 			m["runId"] = *runID
 		}
 		return c.output(c.callTool("hs2_dev_debug_export", m, "dev"))
+	case "inventory":
+		return c.callAndPrint(args[1:], "dev inventory", "hs2_runtime_inventory", map[string]any{}, "dev")
+	case "events":
+		fs := newFlagSet("dev events")
+		after := fs.String("after", "", "")
+		limit := fs.Int("limit", 20, "")
+		var types multiFlag
+		fs.Var(&types, "type", "repeatable or comma-separated event type")
+		if err := fs.Parse(args[1:]); err != nil || *limit < 1 || *limit > 100 || fs.NArg() > 0 {
+			return c.output(nil, protocol.E("INVALID_ARGUMENT", "limit must be in [1,100] and no positional args allowed", "see dev --help"))
+		}
+		m := map[string]any{"limit": *limit}
+		if *after != "" {
+			m["after"] = *after
+		}
+		if len(types) > 0 {
+			m["types"] = []string(types)
+		}
+		return c.output(c.callTool("hs2_event_tail", m, "dev"))
 	}
 	return c.output(nil, protocol.E("INVALID_ARGUMENT", "unknown dev subcommand", ""))
 }
