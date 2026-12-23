@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 1. **Document sync**: `CLAUDE.md` and `AGENTS.md` must always have identical content. Whenever either file is updated for any reason (including this rule, commands, architecture, or deployment steps), immediately copy the exact same content to the other file. Never leave one stale or edit only one.
 2. **Local deployment after every update**: after any code/runtime/help/SKILL change, rebuild and replace the local binary, service, and skill (see the next section). Overwrite the old installed skill with the new one ("以旧换新").
 3. **CLI–Skill adaptation**: whenever CLI commands, flags, defaults, JSON output, exit codes, error codes, permissions, or recovery workflows change, review and update `skills/hs2-pilot/SKILL.md` in the same change. All affected examples and procedures must work against the updated CLI; regenerate the embedded skill with `make runtime` and replace the installed skill before completion. If a CLI change genuinely has no Agent-visible effect, record that conclusion in the change summary.
+4. **No unauthorized branch creation**: never create a git branch without the user's explicit permission. Do not proactively create branches; work on the current branch unless the user explicitly asks for a new one.
 
 ## Project Overview
 
